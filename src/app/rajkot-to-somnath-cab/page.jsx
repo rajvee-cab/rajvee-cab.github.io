@@ -9,17 +9,21 @@ export const metadata = {
   alternates: {
     canonical: 'https://rajvee-cab.github.io/rajkot-to-somnath-cab/',
   },
-  title: 'Rajkot to Somnath Cab @ ₹2,499 | Jyotirlinga Darshan Taxi - Rajvee Cab',
-  description: 'Book Rajkot to Somnath Cab & Somnath to Rajkot taxi with Rajvee Cab starting @ ₹2,499. Virpur & Junagadh stops, Somnath temple drop, clean AC Swift Dzire, Ertiga & Innova. 24x7 doorstep pickup. Call +91 97378 72972.',
+  title: 'Rajkot to Somnath Cab @ ₹2,499 | One-Way Taxi Fare & Jyotirlinga Darshan - Rajvee Cab',
+  description: 'Book Rajkot to Somnath Cab & one-way taxi starting @ ₹2,499. Transparent taxi fare, AC Dzire, Ertiga & Innova. Virpur & Junagadh stops, Somnath temple drop, 24x7 doorstep pickup & zero return fare. Call +91 97378 72972.',
   keywords: [
     'Rajkot to Somnath cab',
     'Rajkot to Somnath taxi fare',
     'one way cab Rajkot to Somnath',
+    'taxi from Rajkot to Somnath',
+    'Rajkot to Somnath taxi',
     'Somnath to Rajkot cab',
+    'Somnath to Rajkot taxi',
     'Rajkot to Somnath car rental',
     'Somnath temple taxi from Rajkot',
     'Virpur stop cab Rajkot to Somnath',
     'Rajkot to Somnath Ertiga taxi',
+    'Rajkot to Somnath Innova cab',
     'Somnath Jyotirlinga cab service',
   ],
 };
@@ -28,7 +32,7 @@ export default function RajkotToSomnathPage() {
   const routeSchema = {
     '@context': 'https://schema.org',
     '@type': 'TaxiService',
-    name: 'Rajkot to Somnath Cab Service - Rajvee Cab',
+    name: 'Rajkot to Somnath Cab & Taxi Service - Rajvee Cab',
     url: 'https://rajvee-cab.github.io/rajkot-to-somnath-cab/',
     telephone: '+919737872972',
     priceRange: '₹₹',
@@ -46,12 +50,19 @@ export default function RajkotToSomnathPage() {
         addressCountry: 'IN',
       },
     },
+    areaServed: [
+      { '@type': 'City', name: 'Rajkot' },
+      { '@type': 'City', name: 'Somnath' },
+      { '@type': 'City', name: 'Veraval' },
+      { '@type': 'City', name: 'Junagadh' },
+      { '@type': 'AdministrativeArea', name: 'Gujarat' },
+    ],
     offers: {
       '@type': 'Offer',
       priceCurrency: 'INR',
       price: '2499',
       availability: 'https://schema.org/InStock',
-      description: 'One way sedan cab from Rajkot to Somnath Jyotirlinga',
+      description: 'One way sedan taxi from Rajkot to Somnath Jyotirlinga',
     },
   };
 
@@ -91,6 +102,14 @@ export default function RajkotToSomnathPage() {
         acceptedAnswer: {
           '@type': 'Answer',
           text: 'Yes! Our chauffeurs are happy to accommodate darshan stops at Virpur (Shree Jalaram Bapa Mandir), Gondal BAPS Akshar Mandir, or Junagadh Girnar foothills along the pilgrimage route with zero hassle.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What is the Ertiga and Innova fare from Rajkot to Somnath for family groups?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'For family pilgrimage groups, a 6-seater AC Maruti Ertiga is ₹3,600 to ₹3,900, and a 7-seater Toyota Innova Crysta is ₹4,800 to ₹5,200. Both provide extra boot space for senior citizens and pooja luggage.',
         },
       },
       {
@@ -221,7 +240,7 @@ export default function RajkotToSomnathPage() {
               </p>
 
               {/* Route Quick Stats */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 bg-white rounded-xl border border-slate-200 shadow-sm mb-6 sm:mb-8 text-center">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 bg-white rounded-xl border border-slate-200 shadow-sm mb-4 sm:mb-6 text-center">
                 <div>
                   <span className="block text-[10px] sm:text-xs text-slate-600 font-semibold">Highway Distance</span>
                   <span className="text-sm sm:text-base lg:text-lg font-black text-slate-900">~195 KM (NH 27)</span>
@@ -234,6 +253,12 @@ export default function RajkotToSomnathPage() {
                   <span className="block text-[10px] sm:text-xs text-slate-600 font-semibold">Starting One-Way</span>
                   <span className="text-sm sm:text-base lg:text-lg font-black text-emerald-600">From ₹2,499</span>
                 </div>
+              </div>
+
+              {/* AEO Quick Route Answer Box */}
+              <div className="p-3.5 bg-amber-50/90 rounded-xl border border-amber-200 text-xs text-slate-800 leading-relaxed mb-6">
+                <span className="font-extrabold text-slate-900 block mb-0.5">Quick Route Answer:</span>
+                Rajkot to Somnath taxi fare starts at <strong>₹2,499</strong> (one-way AC Sedan Dzire/Aura) and <strong>₹3,600</strong> (6-seater Ertiga SUV). Highway distance is <strong>195 KM</strong> via NH 27 & NH 151 (Gondal–Virpur–Junagadh), taking <strong>3.5 to 4 hours</strong>. Optional darshan stop at Virpur Jalaram Bapa Temple included at no extra charge. 100% doorstep pickup in Rajkot and direct drop at Somnath Temple or hotel with zero return fare.
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -275,8 +300,60 @@ export default function RajkotToSomnathPage() {
             </p>
           </div>
 
+          {/* Mobile Card View (For Phones - Clean & No Horizontal Scroll) */}
+          <div className="block md:hidden space-y-3.5">
+            {[
+              {
+                car: 'Maruti Swift Dzire / Aura',
+                shortName: 'Dzire',
+                capacity: '4 + 1 Passengers',
+                fare: '₹2,499 - ₹2,700',
+                rate: '₹11 / KM',
+              },
+              {
+                car: 'Maruti Ertiga (SUV)',
+                shortName: 'Ertiga',
+                capacity: '6 + 1 Passengers',
+                fare: '₹3,600 - ₹3,900',
+                rate: '₹14 / KM',
+              },
+              {
+                car: 'Toyota Innova Crysta',
+                shortName: 'Innova',
+                capacity: '7 + 1 Passengers',
+                fare: '₹4,800 - ₹5,200',
+                rate: '₹18 / KM',
+              },
+            ].map((v, i) => (
+              <div key={i} className="p-4 rounded-2xl border border-slate-200 bg-slate-50 shadow-sm flex flex-col justify-between">
+                <div className="flex items-start justify-between gap-3 mb-3">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900 flex items-center gap-1.5">
+                      <Car className="w-4 h-4 text-amber-500 shrink-0" />
+                      <span>{v.car}</span>
+                    </h3>
+                    <span className="text-xs text-slate-600 font-semibold">{v.capacity}</span>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-base font-black text-emerald-600 block">{v.fare}</span>
+                    <span className="text-[11px] font-bold text-slate-600">{v.rate}</span>
+                  </div>
+                </div>
+                <a
+                  href={formatWhatsAppRouteCar({ from: 'Rajkot', to: 'Somnath', car: v.car, fare: v.fare })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition min-h-[42px]"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>Book {v.shortName} via WhatsApp</span>
+                </a>
+              </div>
+            ))}
+          </div>
+
           {/* Desktop/Tablet Table View */}
-          <div className="overflow-x-auto shadow-sm rounded-2xl border border-slate-200">
+          <div className="hidden md:block overflow-x-auto shadow-sm rounded-2xl border border-slate-200">
             <table className="w-full text-left text-sm text-slate-700">
               <thead className="bg-slate-900 text-white text-xs uppercase font-bold tracking-wider">
                 <tr>

@@ -9,18 +9,22 @@ export const metadata = {
   alternates: {
     canonical: 'https://rajvee-cab.github.io/rajkot-to-dwarka-cab/',
   },
-  title: 'Rajkot to Dwarka Cab @ ₹2,899 | Dwarkadhish Darshan Taxi - Rajvee Cab',
-  description: 'Book Rajkot to Dwarka Cab & Dwarka to Rajkot taxi with Rajvee Cab starting @ ₹2,899. Jamnagar & Khambhalia stops, Bet Dwarka, Nageshwar Jyotirlinga, AC Dzire, Ertiga & Innova. 24x7 doorstep pickup. Call +91 97378 72972.',
+  title: 'Rajkot to Dwarka Cab @ ₹2,899 | One-Way Taxi Fare & Dwarkadhish Darshan - Rajvee Cab',
+  description: 'Book Rajkot to Dwarka Cab & one-way taxi starting @ ₹2,899. Transparent taxi fare, AC Dzire, Ertiga & Innova. Jamnagar stop, Bet Dwarka, Nageshwar Jyotirlinga, 24x7 doorstep pickup & zero return fare. Call +91 97378 72972.',
   keywords: [
     'Rajkot to Dwarka cab',
     'Rajkot to Dwarka taxi fare',
     'one way cab Rajkot to Dwarka',
+    'taxi from Rajkot to Dwarka',
+    'Rajkot to Dwarka taxi',
     'Dwarka to Rajkot cab',
+    'Dwarka to Rajkot taxi',
     'Rajkot to Dwarka car rental',
     'Dwarkadhish temple taxi from Rajkot',
     'Bet Dwarka cab from Rajkot',
     'Nageshwar Jyotirlinga taxi',
     'Rajkot to Dwarka Ertiga taxi',
+    'Rajkot to Dwarka Innova cab',
   ],
 };
 
@@ -28,7 +32,7 @@ export default function RajkotToDwarkaPage() {
   const routeSchema = {
     '@context': 'https://schema.org',
     '@type': 'TaxiService',
-    name: 'Rajkot to Dwarka Cab Service - Rajvee Cab',
+    name: 'Rajkot to Dwarka Cab & Taxi Service - Rajvee Cab',
     url: 'https://rajvee-cab.github.io/rajkot-to-dwarka-cab/',
     telephone: '+919737872972',
     priceRange: '₹₹',
@@ -46,12 +50,18 @@ export default function RajkotToDwarkaPage() {
         addressCountry: 'IN',
       },
     },
+    areaServed: [
+      { '@type': 'City', name: 'Rajkot' },
+      { '@type': 'City', name: 'Dwarka' },
+      { '@type': 'City', name: 'Jamnagar' },
+      { '@type': 'AdministrativeArea', name: 'Gujarat' },
+    ],
     offers: {
       '@type': 'Offer',
       priceCurrency: 'INR',
       price: '2899',
       availability: 'https://schema.org/InStock',
-      description: 'One way sedan cab from Rajkot to Dwarkadhish Jagat Mandir',
+      description: 'One way sedan taxi from Rajkot to Dwarkadhish Jagat Mandir',
     },
   };
 
@@ -91,6 +101,22 @@ export default function RajkotToDwarkaPage() {
         acceptedAnswer: {
           '@type': 'Answer',
           text: 'Yes! We provide complete Dwarka pilgrimage packages covering Dwarkadhish Jagat Mandir, Okha jetty for Bet Dwarka, Nageshwar Jyotirlinga, Rukmini Devi Temple, and Shivrajpur Blue Flag Beach.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can we stop in Jamnagar for Bala Hanuman Temple darshan?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes! Our chauffeurs gladly provide an optional stop in Jamnagar at the world-renowned Shri Bala Hanuman Temple (famous for non-stop Ram Dhun since 1964) or for highway tea and breakfast at no extra hassle.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What is the Ertiga and Innova cab rate from Rajkot to Dwarka for families?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'For family pilgrimage trips, a 6-passenger AC Maruti Ertiga is ₹4,200 to ₹4,500, and a 7-passenger Toyota Innova Crysta is ₹5,500. Both provide plenty of luggage capacity and superior comfort for senior citizens.',
         },
       },
       {
@@ -221,7 +247,7 @@ export default function RajkotToDwarkaPage() {
               </p>
 
               {/* Route Quick Stats */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 bg-white rounded-xl border border-slate-200 shadow-sm mb-6 sm:mb-8 text-center">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 bg-white rounded-xl border border-slate-200 shadow-sm mb-4 sm:mb-6 text-center">
                 <div>
                   <span className="block text-[10px] sm:text-xs text-slate-600 font-semibold">Highway Distance</span>
                   <span className="text-sm sm:text-base lg:text-lg font-black text-slate-900">~225 KM (NH 927D)</span>
@@ -234,6 +260,12 @@ export default function RajkotToDwarkaPage() {
                   <span className="block text-[10px] sm:text-xs text-slate-600 font-semibold">Starting One-Way</span>
                   <span className="text-sm sm:text-base lg:text-lg font-black text-emerald-600">From ₹2,899</span>
                 </div>
+              </div>
+
+              {/* AEO Quick Route Answer Box */}
+              <div className="p-3.5 bg-amber-50/90 rounded-xl border border-amber-200 text-xs text-slate-800 leading-relaxed mb-6">
+                <span className="font-extrabold text-slate-900 block mb-0.5">Quick Route Answer:</span>
+                Rajkot to Dwarka taxi fare starts at <strong>₹2,899</strong> (one-way AC Sedan Dzire/Aura) and <strong>₹4,200</strong> (6-seater Ertiga SUV). Highway distance is <strong>225 KM</strong> via NH 927D (Dhrol–Jamnagar–Khambhalia), taking <strong>4 to 4.5 hours</strong>. 100% doorstep pickup anywhere in Rajkot and direct hotel/temple drop in Dwarka with zero return charges.
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -275,7 +307,60 @@ export default function RajkotToDwarkaPage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto shadow-sm rounded-2xl border border-slate-200">
+          {/* Mobile Card View (For Phones - Clean & No Horizontal Scroll) */}
+          <div className="block md:hidden space-y-3.5">
+            {[
+              {
+                car: 'Maruti Swift Dzire / Aura',
+                shortName: 'Dzire',
+                capacity: '4 + 1 Passengers',
+                fare: '₹2,899 - ₹3,200',
+                rate: '₹11 / KM',
+              },
+              {
+                car: 'Maruti Ertiga (SUV)',
+                shortName: 'Ertiga',
+                capacity: '6 + 1 Passengers',
+                fare: '₹4,200 - ₹4,500',
+                rate: '₹14 / KM',
+              },
+              {
+                car: 'Toyota Innova Crysta',
+                shortName: 'Innova',
+                capacity: '7 + 1 Passengers',
+                fare: '₹5,500 - ₹5,900',
+                rate: '₹18 / KM',
+              },
+            ].map((v, i) => (
+              <div key={i} className="p-4 rounded-2xl border border-slate-200 bg-slate-50 shadow-sm flex flex-col justify-between">
+                <div className="flex items-start justify-between gap-3 mb-3">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900 flex items-center gap-1.5">
+                      <Car className="w-4 h-4 text-amber-500 shrink-0" />
+                      <span>{v.car}</span>
+                    </h3>
+                    <span className="text-xs text-slate-600 font-semibold">{v.capacity}</span>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-base font-black text-emerald-600 block">{v.fare}</span>
+                    <span className="text-[11px] font-bold text-slate-600">{v.rate}</span>
+                  </div>
+                </div>
+                <a
+                  href={formatWhatsAppRouteCar({ from: 'Rajkot', to: 'Dwarka', car: v.car, fare: v.fare })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition min-h-[42px]"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>Book {v.shortName} via WhatsApp</span>
+                </a>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop/Tablet Table View */}
+          <div className="hidden md:block overflow-x-auto shadow-sm rounded-2xl border border-slate-200">
             <table className="w-full text-left text-sm text-slate-700">
               <thead className="bg-slate-900 text-white text-xs uppercase font-bold tracking-wider">
                 <tr>

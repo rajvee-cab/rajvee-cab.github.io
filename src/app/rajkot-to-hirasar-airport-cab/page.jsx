@@ -9,16 +9,20 @@ export const metadata = {
   alternates: {
     canonical: 'https://rajvee-cab.github.io/rajkot-to-hirasar-airport-cab/',
   },
-  title: 'Rajkot to Hirasar Airport Cab @ ₹699 Fixed | 24x7 Airport Taxi - Rajvee Cab',
-  description: 'Book Rajkot to Hirasar International Airport Cab (HSR) starting @ ₹699 fixed fare. 24x7 doorstep flight pickup & drop with live flight tracking. AC Dzire, Ertiga, and Innova Crysta. Call +91 97378 72972.',
+  title: 'Rajkot to Hirasar Airport Cab @ ₹699 Fixed | Taxi Service & Airport Drop - Rajvee Cab',
+  description: 'Book Rajkot to Hirasar Airport Cab & taxi service starting @ ₹699 fixed fare. 24x7 doorstep flight pickup & drop at Rajkot International Airport (HSR) with live flight tracking. Clean AC Dzire, Ertiga, and Innova Crysta. Call +91 97378 72972.',
   keywords: [
     'Rajkot to Hirasar airport cab',
+    'rajkot hirasar airport taxi service',
+    'hirasar airport taxi service',
+    'rajkot to hirasar airport taxi',
     'Hirasar airport taxi Rajkot',
     'Rajkot international airport cab booking',
     'Hirasar taxi fare',
     'cab to Hirasar airport',
     'Rajkot airport pickup taxi',
     'Hirasar to Rajkot city taxi',
+    'rajkot airport cab service',
   ],
 };
 
@@ -26,7 +30,7 @@ export default function RajkotToHirasarAirportPage() {
   const routeSchema = {
     '@context': 'https://schema.org',
     '@type': 'TaxiService',
-    name: 'Rajkot to Hirasar Airport Cab Service - Rajvee Cab',
+    name: 'Rajkot to Hirasar Airport Cab & Taxi Service - Rajvee Cab',
     url: 'https://rajvee-cab.github.io/rajkot-to-hirasar-airport-cab/',
     telephone: '+919737872972',
     priceRange: '₹₹',
@@ -44,6 +48,11 @@ export default function RajkotToHirasarAirportPage() {
         addressCountry: 'IN',
       },
     },
+    areaServed: [
+      { '@type': 'City', name: 'Rajkot' },
+      { '@type': 'Airport', name: 'Rajkot International Airport (Hirasar - HSR)' },
+      { '@type': 'AdministrativeArea', name: 'Gujarat' },
+    ],
     offers: {
       '@type': 'Offer',
       priceCurrency: 'INR',
@@ -186,7 +195,7 @@ export default function RajkotToHirasarAirportPage() {
                 Catch your flight on time without anxiety. Rajvee Cab delivers prompt doorstep pickup from any corner of Rajkot City directly to Hirasar International Airport (HSR) terminal gates in ~30 minutes starting @ ₹699 fixed fare.
               </p>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 mb-6 sm:mb-8">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 mb-4 sm:mb-6">
                 <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
                   <div className="text-[11px] sm:text-xs text-slate-600 font-semibold">Highway Distance</div>
                   <div className="text-base sm:text-lg font-black text-slate-900">~30 KM</div>
@@ -203,6 +212,12 @@ export default function RajkotToHirasarAirportPage() {
                   <div className="text-[11px] sm:text-xs text-slate-600 font-semibold">Flight Delay</div>
                   <div className="text-base sm:text-lg font-black text-emerald-600">Free Waiting</div>
                 </div>
+              </div>
+
+              {/* AEO Quick Route Answer Box */}
+              <div className="p-3.5 bg-amber-50/90 rounded-xl border border-amber-200 text-xs text-slate-800 leading-relaxed mb-6">
+                <span className="font-extrabold text-slate-900 block mb-0.5">Quick Airport Taxi Answer:</span>
+                Rajkot to Hirasar International Airport (HSR) taxi fare is <strong>₹699 flat fixed</strong> for AC Sedan (Swift Dzire/Aura) and <strong>₹1,199</strong> for 6-seater Ertiga SUV with zero surge pricing. Distance is <strong>30 KM</strong> via NH 27 (~30-35 mins). We provide 24x7 doorstep flight pickups & drops with live flight tracking and free waiting if your flight is delayed.
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
@@ -245,7 +260,60 @@ export default function RajkotToHirasarAirportPage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto shadow-sm rounded-2xl border border-slate-200">
+          {/* Mobile Card View (For Phones - Clean & No Horizontal Scroll) */}
+          <div className="block md:hidden space-y-3.5">
+            {[
+              {
+                car: 'Maruti Swift Dzire / Aura (AC)',
+                shortName: 'Dzire',
+                capacity: '4 + 1 Passengers',
+                dropFare: '₹699 Flat',
+                roundFare: '₹1,399 Round Trip',
+              },
+              {
+                car: 'Maruti Ertiga (SUV)',
+                shortName: 'Ertiga',
+                capacity: '6 + 1 Passengers',
+                dropFare: '₹1,199 Flat',
+                roundFare: '₹2,299 Round Trip',
+              },
+              {
+                car: 'Toyota Innova Crysta',
+                shortName: 'Innova',
+                capacity: '7 + 1 Passengers',
+                dropFare: '₹1,799 Flat',
+                roundFare: '₹3,499 Round Trip',
+              },
+            ].map((v, i) => (
+              <div key={i} className="p-4 rounded-2xl border border-slate-200 bg-slate-50 shadow-sm flex flex-col justify-between">
+                <div className="flex items-start justify-between gap-3 mb-3">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900 flex items-center gap-1.5">
+                      <Car className="w-4 h-4 text-amber-500 shrink-0" />
+                      <span>{v.car}</span>
+                    </h3>
+                    <span className="text-xs text-slate-600 font-semibold">{v.capacity}</span>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-base font-black text-emerald-600 block">{v.dropFare}</span>
+                    <span className="text-[11px] font-bold text-slate-600">{v.roundFare}</span>
+                  </div>
+                </div>
+                <a
+                  href={formatWhatsAppRouteCar({ from: 'Rajkot', to: 'Hirasar Airport', car: v.car, fare: v.dropFare })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition min-h-[42px]"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>Book {v.shortName} via WhatsApp</span>
+                </a>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop/Tablet Table View */}
+          <div className="hidden md:block overflow-x-auto shadow-sm rounded-2xl border border-slate-200">
             <table className="w-full text-left text-sm text-slate-700">
               <thead className="bg-slate-900 text-white text-xs uppercase font-bold tracking-wider">
                 <tr>

@@ -9,17 +9,21 @@ export const metadata = {
   alternates: {
     canonical: 'https://rajvee-cab.github.io/rajkot-to-ahmedabad-cab/',
   },
-  title: 'Rajkot to Ahmedabad Cab @ ₹2,299 | One-Way Taxi & Airport Drop - Rajvee Cab',
-  description: 'Book Rajkot to Ahmedabad Cab & Ahmedabad to Rajkot taxi with Rajvee Cab starting @ ₹2,299. Clean AC Swift Dzire, Ertiga & Innova. Toll details, Chotila stop, SVPI Airport drop & 24x7 doorstep pickup. Call +91 97378 72972.',
+  title: 'Rajkot to Ahmedabad Cab @ ₹2,299 | One-Way Taxi Fare & Airport Drop - Rajvee Cab',
+  description: 'Book Rajkot to Ahmedabad Cab & one-way taxi starting @ ₹2,299. Transparent taxi fare, AC Dzire, Ertiga & Innova. Toll details, Chotila stop, SVPI Airport drop & 24x7 doorstep pickup. Call +91 97378 72972.',
   keywords: [
     'Rajkot to Ahmedabad cab',
     'Rajkot to Ahmedabad taxi fare',
     'one way cab Rajkot to Ahmedabad',
+    'taxi from Rajkot to Ahmedabad',
+    'Rajkot to Ahmedabad taxi',
     'Ahmedabad to Rajkot cab',
+    'Ahmedabad to Rajkot taxi',
     'Rajkot to Ahmedabad car rental',
     'Rajkot to Ahmedabad Dzire taxi',
     'Rajkot to Ahmedabad Ertiga cab',
     'Rajkot to Ahmedabad airport taxi',
+    'Rajkot to Ahmedabad airport cab',
     'Rajkot Ahmedabad toll tax by car',
     'Chotila stop cab Rajkot to Ahmedabad',
     'Rajkot to Ahmedabad one way taxi rate',
@@ -30,7 +34,7 @@ export default function RajkotToAhmedabadPage() {
   const routeSchema = {
     '@context': 'https://schema.org',
     '@type': 'TaxiService',
-    name: 'Rajkot to Ahmedabad Cab Service - Rajvee Cab',
+    name: 'Rajkot to Ahmedabad Cab & Taxi Service - Rajvee Cab',
     url: 'https://rajvee-cab.github.io/rajkot-to-ahmedabad-cab/',
     telephone: '+919737872972',
     priceRange: '₹₹',
@@ -48,6 +52,12 @@ export default function RajkotToAhmedabadPage() {
         addressCountry: 'IN',
       },
     },
+    areaServed: [
+      { '@type': 'City', name: 'Rajkot' },
+      { '@type': 'City', name: 'Ahmedabad' },
+      { '@type': 'City', name: 'Gandhinagar' },
+      { '@type': 'AdministrativeArea', name: 'Gujarat' },
+    ],
     offers: {
       '@type': 'Offer',
       priceCurrency: 'INR',
@@ -249,7 +259,7 @@ export default function RajkotToAhmedabadPage() {
               </p>
 
               {/* Route Quick Stats */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 bg-white rounded-xl border border-slate-200 shadow-sm mb-6 sm:mb-8 text-center">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 bg-white rounded-xl border border-slate-200 shadow-sm mb-4 sm:mb-6 text-center">
                 <div>
                   <span className="block text-[10px] sm:text-xs text-slate-600 font-semibold">Highway Distance</span>
                   <span className="text-sm sm:text-base lg:text-lg font-black text-slate-900">~215 KM (NH 47)</span>
@@ -262,6 +272,12 @@ export default function RajkotToAhmedabadPage() {
                   <span className="block text-[10px] sm:text-xs text-slate-600 font-semibold">Starting One-Way</span>
                   <span className="text-sm sm:text-base lg:text-lg font-black text-emerald-600">From ₹2,299</span>
                 </div>
+              </div>
+
+              {/* AEO Quick Route Answer Box */}
+              <div className="p-3.5 bg-amber-50/90 rounded-xl border border-amber-200 text-xs text-slate-800 leading-relaxed mb-6">
+                <span className="font-extrabold text-slate-900 block mb-0.5">Quick Route Answer:</span>
+                Rajkot to Ahmedabad taxi fare starts at <strong>₹2,299</strong> (one-way AC Sedan Dzire/Aura) and <strong>₹3,400</strong> (6-seater Ertiga SUV). Highway distance is <strong>215 KM</strong> via NH 47 (Chotila–Limbdi–Bagodara), taking <strong>3.5 to 4 hours</strong>. Zero return charges, Fastag toll support, optional Chotila Chamunda Mata Temple darshan stop, and 24x7 direct drop at SVPI Airport (Terminal 1 & 2) or anywhere in Ahmedabad.
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">

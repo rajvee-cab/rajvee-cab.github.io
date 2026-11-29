@@ -185,42 +185,23 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaTaxiService) }}
         />
-        {/* Google Analytics (gtag.js) - High Performance Deferred Execution */}
+        {/* Google Analytics (gtag.js) - Reliable Asynchronous Tracking */}
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q158Y8TLVZ" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
-              window.gtag = function(){window.dataLayer.push(arguments);};
-              window.gtag('js', new Date());
-              window.gtag('config', 'G-Q158Y8TLVZ', {
+              function gtag(){dataLayer.push(arguments);}
+              window.gtag = gtag;
+              gtag('js', new Date());
+              gtag('config', 'G-Q158Y8TLVZ', {
                 page_path: window.location.pathname,
               });
-
-              function loadGtag() {
-                if (window.__gtagLoaded) return;
-                window.__gtagLoaded = true;
-                var s = document.createElement('script');
-                s.async = true;
-                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-Q158Y8TLVZ';
-                document.head.appendChild(s);
-              }
-              function initSW() {
-                if ('serviceWorker' in navigator) {
-                  navigator.serviceWorker.register('/sw.js').catch(function(){});
-                }
-              }
-              if (document.readyState === 'complete') {
-                loadGtag();
-                initSW();
-              } else {
+              if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
                 window.addEventListener('load', function() {
-                  initSW();
-                  if ('requestIdleCallback' in window) {
-                    requestIdleCallback(loadGtag);
-                  } else {
-                    setTimeout(loadGtag, 1200);
-                  }
+                  navigator.serviceWorker.register('/sw.js').catch(function(){});
                 });
               }
             `,
