@@ -1285,9 +1285,9 @@ export const allRoutesData = [
     "distanceKm": 30,
     "durationText": "36 Mins",
     "fares": {
-      "sedan": "₹999",
-      "suv": "₹1,499",
-      "luxury": "₹1,999",
+      "sedan": "₹699",
+      "suv": "₹1,199",
+      "luxury": "₹1,799",
       "ratePerKmSedan": "₹11 - ₹12 / KM",
       "ratePerKmSuv": "₹14 - ₹15 / KM",
       "ratePerKmLuxury": "₹18 - ₹20 / KM"
@@ -5059,9 +5059,9 @@ export const allRoutesData = [
     "distanceKm": 215,
     "durationText": "3.5 Hours",
     "fares": {
-      "sedan": "₹2,350",
-      "suv": "₹3,000",
-      "luxury": "₹3,850",
+      "sedan": "₹2,299",
+      "suv": "₹3,400",
+      "luxury": "₹4,500",
       "ratePerKmSedan": "₹11 - ₹12 / KM",
       "ratePerKmSuv": "₹14 - ₹15 / KM",
       "ratePerKmLuxury": "₹18 - ₹20 / KM"
@@ -5348,9 +5348,9 @@ export const allRoutesData = [
     "distanceKm": 225,
     "durationText": "4 Hours",
     "fares": {
-      "sedan": "₹2,500",
-      "suv": "₹3,150",
-      "luxury": "₹4,050",
+      "sedan": "₹2,899",
+      "suv": "₹4,200",
+      "luxury": "₹5,500",
       "ratePerKmSedan": "₹11 - ₹12 / KM",
       "ratePerKmSuv": "₹14 - ₹15 / KM",
       "ratePerKmLuxury": "₹18 - ₹20 / KM"
@@ -5415,23 +5415,6 @@ export const allRoutesData = [
     "label": "Rajkot to Gondal Cab Service",
     "distanceKm": 40,
     "durationText": "48 Mins",
-    "fares": {
-      "sedan": "₹999",
-      "suv": "₹1,499",
-      "luxury": "₹1,999",
-      "ratePerKmSedan": "₹11 - ₹12 / KM",
-      "ratePerKmSuv": "₹14 - ₹15 / KM",
-      "ratePerKmLuxury": "₹18 - ₹20 / KM"
-    },
-    "isExistingFolder": false
-  },
-  {
-    "origin": "Rajkot",
-    "destination": "Hirasar Airport Rajkot",
-    "slug": "rajkot-to-hirasar-airport-rajkot-cab",
-    "label": "Rajkot to Hirasar Airport Rajkot Cab Service",
-    "distanceKm": 30,
-    "durationText": "36 Mins",
     "fares": {
       "sedan": "₹999",
       "suv": "₹1,499",
@@ -6062,9 +6045,9 @@ export const allRoutesData = [
     "distanceKm": 195,
     "durationText": "3.5 Hours",
     "fares": {
-      "sedan": "₹2,150",
-      "suv": "₹2,750",
-      "luxury": "₹3,500",
+      "sedan": "₹2,499",
+      "suv": "₹3,600",
+      "luxury": "₹4,800",
       "ratePerKmSedan": "₹11 - ₹12 / KM",
       "ratePerKmSuv": "₹14 - ₹15 / KM",
       "ratePerKmLuxury": "₹18 - ₹20 / KM"

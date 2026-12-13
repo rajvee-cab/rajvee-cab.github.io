@@ -75,7 +75,7 @@ export const metadata = {
         alt: 'Rajvee Cab Gujarat',
       },
     ],
-    locale: 'gu_IN',
+    locale: 'en_IN',
     type: 'website',
   },
   twitter: {

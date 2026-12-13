@@ -1,5 +1,6 @@
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
+import CityHubDetails from '@/components/CityHubDetails';
 import HyperLocalSection from '@/components/HyperLocalSection';
 import { formatWhatsAppCity } from '@/utils/whatsapp';
 import { Phone, MessageCircle, MapPin, CheckCircle2, Plane, Building2, Landmark } from 'lucide-react';
@@ -213,6 +214,12 @@ export default function VadodaraCabPage() {
       </section>
 
       <HyperLocalSection cityKey="vadodara" />
+
+      <CityHubDetails
+        cityName="Vadodara"
+        faqs={faqSchema.mainEntity}
+        quickAnswer="Rajvee Cab delivers 24x7 cab service in Vadodara covering Alkapuri, Gotri, Waghodia, Makarpura GIDC, Vadodara Airport (BDQ), and Railway Station. Book one-way cabs to Ahmedabad (from ₹1,499), Statue of Unity (Kevadia), Surat, and Rajkot starting at ₹11–₹12/KM with zero return fare."
+      />
 
       <FleetSection />
     </>

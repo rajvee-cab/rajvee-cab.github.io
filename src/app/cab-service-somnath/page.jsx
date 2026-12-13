@@ -1,5 +1,6 @@
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
+import CityHubDetails from '@/components/CityHubDetails';
 import { formatWhatsAppCity } from '@/utils/whatsapp';
 import { Phone, MessageCircle, MapPin, CheckCircle2, Landmark, Waves, Sun } from 'lucide-react';
 
@@ -200,6 +201,12 @@ export default function SomnathCabPage() {
           </div>
         </div>
       </section>
+
+      <CityHubDetails
+        cityName="Somnath"
+        faqs={faqSchema.mainEntity}
+        quickAnswer="Rajvee Cab offers 24x7 pilgrimage and outstation cab booking in Somnath & Veraval covering Somnath Jyotirlinga Mandir, Triveni Sangam, Bhalka Tirth, Diu, Sasan Gir, and Junagadh. One-way AC Sedan cabs between Somnath and Rajkot start at ₹2,499 with direct hotel and temple gate drop-off."
+      />
 
       <FleetSection />
     </>

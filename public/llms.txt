@@ -23,11 +23,11 @@
 
 ## Major Popular Routes
 - Rajkot to Ahmedabad Cab: https://rajvee-cab.github.io/rajkot-to-ahmedabad-cab/ (Starting ₹2,299 - ₹2,500)
-- Rajkot to Hirasar Airport Cab: https://rajvee-cab.github.io/rajkot-to-hirasar-airport-cab/
-- Rajkot to Surat Cab: https://rajvee-cab.github.io/rajkot-to-surat-cab/
+- Rajkot to Hirasar Airport Cab: https://rajvee-cab.github.io/rajkot-to-hirasar-airport-cab/ (₹699 Fixed)
+- Rajkot to Surat Cab: https://rajvee-cab.github.io/rajkot-to-surat-cab/ (Starting ₹4,699)
 - Rajkot to Vadodara Cab: https://rajvee-cab.github.io/rajkot-to-vadodara-cab/
-- Rajkot to Somnath Cab: https://rajvee-cab.github.io/rajkot-to-somnath-cab/
-- Rajkot to Dwarka Cab: https://rajvee-cab.github.io/rajkot-to-dwarka-cab/
+- Rajkot to Somnath Cab: https://rajvee-cab.github.io/rajkot-to-somnath-cab/ (Starting ₹2,499)
+- Rajkot to Dwarka Cab: https://rajvee-cab.github.io/rajkot-to-dwarka-cab/ (Starting ₹2,899)
 - Rajkot to Jamnagar Cab: https://rajvee-cab.github.io/rajkot-to-jamnagar-cab/
 - Rajkot to Morbi Cab: https://rajvee-cab.github.io/rajkot-to-morbi-cab/
 - Ahmedabad to Surat Cab: https://rajvee-cab.github.io/ahmedabad-to-surat-cab/

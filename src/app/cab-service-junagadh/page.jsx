@@ -1,5 +1,6 @@
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
+import CityHubDetails from '@/components/CityHubDetails';
 import { formatWhatsAppCity } from '@/utils/whatsapp';
 import { Phone, MessageCircle, MapPin, CheckCircle2, Landmark, Compass, Trees } from 'lucide-react';
 
@@ -200,6 +201,12 @@ export default function JunagadhCabPage() {
           </div>
         </div>
       </section>
+
+      <CityHubDetails
+        cityName="Junagadh"
+        faqs={faqSchema.mainEntity}
+        quickAnswer="Rajvee Cab provides 24x7 cab booking in Junagadh covering Girnar Taleti ropeway base, Moti Baug, and Junagadh Railway Station. Direct taxis to Sasan Gir National Park, Somnath Jyotirlinga, Virpur, and Rajkot Hirasar Airport start at ₹11–₹12/KM with verified local drivers."
+      />
 
       <FleetSection />
     </>

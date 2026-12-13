@@ -1,5 +1,6 @@
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
+import CityHubDetails from '@/components/CityHubDetails';
 import HyperLocalSection from '@/components/HyperLocalSection';
 import { formatWhatsAppCity } from '@/utils/whatsapp';
 import { Phone, MessageCircle, MapPin, CheckCircle2, Plane, Building2, Train } from 'lucide-react';
@@ -222,6 +223,12 @@ export default function RajkotCabPage() {
       </section>
 
       <HyperLocalSection cityKey="rajkot" />
+
+      <CityHubDetails
+        cityName="Rajkot"
+        faqs={faqSchema.mainEntity}
+        quickAnswer="Rajvee Cab is headquartered at Greenland Chokdi, Rajkot, offering 24x7 doorstep taxi pickup across Kalawad Road, 150ft Ring Road, Yagnik Road, and Metoda/Shapar GIDC. Fixed Rajkot to Hirasar Airport (HSR) drops start at ₹699, Rajkot to Ahmedabad one-way Sedan cabs start at ₹2,299, and outstation per-KM rates start at ₹11–₹12/KM with zero return fare."
+      />
 
       <FleetSection />
     </>

@@ -1,5 +1,6 @@
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
+import CityHubDetails from '@/components/CityHubDetails';
 import { formatWhatsAppCity } from '@/utils/whatsapp';
 import { Phone, MessageCircle, MapPin, CheckCircle2, Plane, Building2, Landmark } from 'lucide-react';
 
@@ -200,6 +201,12 @@ export default function JamnagarCabPage() {
           </div>
         </div>
       </section>
+
+      <CityHubDetails
+        cityName="Jamnagar"
+        faqs={faqSchema.mainEntity}
+        quickAnswer="Rajvee Cab operates 24x7 taxi service across Jamnagar, Moti Khavdi Reliance Refinery, Sikka, Digjam Circle, and Jamnagar Airport (JGA). One-way cabs to Rajkot (from ₹1,299), Hirasar Airport, Dwarka, and Ahmedabad start at ₹11–₹12/KM for AC Sedan and ₹14–₹15/KM for Ertiga SUV."
+      />
 
       <FleetSection />
     </>

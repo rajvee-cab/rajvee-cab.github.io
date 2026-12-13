@@ -1,5 +1,6 @@
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
+import CityHubDetails from '@/components/CityHubDetails';
 import HyperLocalSection from '@/components/HyperLocalSection';
 import { formatWhatsAppCity } from '@/utils/whatsapp';
 import { Phone, MessageCircle, MapPin, CheckCircle2, Plane, Building2, Train } from 'lucide-react';
@@ -217,6 +218,12 @@ export default function AhmedabadCabPage() {
       </section>
 
       <HyperLocalSection cityKey="ahmedabad" />
+
+      <CityHubDetails
+        cityName="Ahmedabad"
+        faqs={faqSchema.mainEntity}
+        quickAnswer="Rajvee Cab provides 24x7 doorstep cab service across Ahmedabad including SVPI Airport (Terminal 1 & 2), SG Highway, Prahlad Nagar, Bopal, Vastrapur, GIFT City, and Kalupur Railway Station. One-way AC Sedan taxis start at ₹11–₹12/KM (zero return fare) to Rajkot (from ₹2,299), Vadodara (from ₹1,499), and Surat (from ₹3,499)."
+      />
 
       <FleetSection />
     </>

@@ -1,5 +1,6 @@
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
+import CityHubDetails from '@/components/CityHubDetails';
 import { formatWhatsAppCity } from '@/utils/whatsapp';
 import { Phone, MessageCircle, MapPin, CheckCircle2, Plane, Building2, Landmark } from 'lucide-react';
 
@@ -200,6 +201,12 @@ export default function BhavnagarCabPage() {
           </div>
         </div>
       </section>
+
+      <CityHubDetails
+        cityName="Bhavnagar"
+        faqs={faqSchema.mainEntity}
+        quickAnswer="Rajvee Cab offers 24x7 cab service and car rental in Bhavnagar covering Takhteshwar, Bhavnagar Airport (BHU), Alang, Palitana Jain Temples, and Velavadar National Park. Direct highway cabs to Ahmedabad (via Dholera Expressway), Surat, and Rajkot start at ₹11–₹12/KM with zero return fare."
+      />
 
       <FleetSection />
     </>

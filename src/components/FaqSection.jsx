@@ -6,7 +6,7 @@ import { formatWhatsAppGeneral } from '@/utils/whatsapp';
 const faqs = [
   {
     q: 'What is the cab fare from Rajkot to Ahmedabad?',
-    a: 'Rajkot to Ahmedabad one-way AC sedan (Swift Dzire / Hyundai Aura) taxi fare starts at ₹2,199 to ₹2,499 with Rajvee Cab. For family group travel, 7-seater Maruti Ertiga starts at ₹3,499 and Toyota Innova Crysta starts at ₹4,499. All fares are transparent with zero return fare charges.',
+    a: 'Rajkot to Ahmedabad one-way AC sedan (Swift Dzire / Hyundai Aura) taxi fare starts at ₹2,299 to ₹2,500 with Rajvee Cab. For family group travel, 6-seater Maruti Ertiga starts at ₹3,400 to ₹3,600 and Toyota Innova Crysta starts at ₹4,500. All fares are transparent with zero return fare charges.',
   },
   {
     q: 'How much is the taxi fare from Rajkot to Hirasar Airport (HSR)?',

@@ -1,5 +1,6 @@
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
+import CityHubDetails from '@/components/CityHubDetails';
 import { formatWhatsAppCity } from '@/utils/whatsapp';
 import { Phone, MessageCircle, MapPin, CheckCircle2, Plane, Building2, ShieldCheck } from 'lucide-react';
 
@@ -200,6 +201,12 @@ export default function MorbiCabPage() {
           </div>
         </div>
       </section>
+
+      <CityHubDetails
+        cityName="Morbi"
+        faqs={faqSchema.mainEntity}
+        quickAnswer="Rajvee Cab serves Morbi's Ceramic Industrial Corridor (8-A National Highway, Pipali, Jetpar, Wankaner, and Matel) with 24x7 executive AC cabs. Book direct transfers to Rajkot Hirasar Airport (~60 mins), Rajkot City (from ₹999), Ahmedabad, and Mundra Port starting at ₹11–₹12/KM for Sedan and ₹14–₹15/KM for Ertiga SUV."
+      />
 
       <FleetSection />
     </>

@@ -1,5 +1,6 @@
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
+import CityHubDetails from '@/components/CityHubDetails';
 import HyperLocalSection from '@/components/HyperLocalSection';
 import { formatWhatsAppCity } from '@/utils/whatsapp';
 import { Phone, MessageCircle, MapPin, CheckCircle2, Plane, Building2, Train } from 'lucide-react';
@@ -213,6 +214,12 @@ export default function SuratCabPage() {
       </section>
 
       <HyperLocalSection cityKey="surat" />
+
+      <CityHubDetails
+        cityName="Surat"
+        faqs={faqSchema.mainEntity}
+        quickAnswer="Rajvee Cab offers 24x7 cab booking and car rental in Surat across Vesu, Adajan, Varachha, Piplod, Surat Airport (STV), and Hazira GIDC. Book one-way AC Sedan cabs to Mumbai (from ₹4,499), Ahmedabad (from ₹3,499), Vadodara, and Rajkot (from ₹4,699) with zero return charges."
+      />
 
       <FleetSection />
     </>

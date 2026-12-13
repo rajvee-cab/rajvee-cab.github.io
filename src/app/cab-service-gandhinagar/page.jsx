@@ -1,5 +1,6 @@
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
+import CityHubDetails from '@/components/CityHubDetails';
 import { formatWhatsAppCity } from '@/utils/whatsapp';
 import { Phone, MessageCircle, MapPin, CheckCircle2, Building2, Landmark, Plane } from 'lucide-react';
 
@@ -200,6 +201,12 @@ export default function GandhinagarCabPage() {
           </div>
         </div>
       </section>
+
+      <CityHubDetails
+        cityName="Gandhinagar"
+        faqs={faqSchema.mainEntity}
+        quickAnswer="Rajvee Cab serves Gandhinagar including GIFT City, Infocity, Secretariat Sectors, and Akshardham Temple with 24x7 doorstep taxi pickups. Quick transfers to Ahmedabad SVPI Airport and outstation one-way drops across Gujarat start at ₹11–₹12/KM with zero return charges."
+      />
 
       <FleetSection />
     </>

@@ -1,5 +1,6 @@
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
+import CityHubDetails from '@/components/CityHubDetails';
 import { formatWhatsAppCity } from '@/utils/whatsapp';
 import { Phone, MessageCircle, MapPin, CheckCircle2, Landmark, Compass, Waves } from 'lucide-react';
 
@@ -200,6 +201,12 @@ export default function DwarkaCabPage() {
           </div>
         </div>
       </section>
+
+      <CityHubDetails
+        cityName="Dwarka"
+        faqs={faqSchema.mainEntity}
+        quickAnswer="Rajvee Cab provides 24x7 cab service in Dwarka covering Dwarkadhish Jagat Mandir, Bet Dwarka (Okha Jetty), Nageshwar Jyotirlinga, Rukmini Devi Temple, and Shivrajpur Blue Flag Beach. One-way AC Sedan cabs between Dwarka and Rajkot start at ₹2,899 with zero return kilometer charges."
+      />
 
       <FleetSection />
     </>

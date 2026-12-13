@@ -1,5 +1,6 @@
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
+import CityHubDetails from '@/components/CityHubDetails';
 import { formatWhatsAppCity } from '@/utils/whatsapp';
 import { Phone, MessageCircle, MapPin, CheckCircle2, Compass, Sun, Ship } from 'lucide-react';
 
@@ -200,6 +201,12 @@ export default function BhujCabPage() {
           </div>
         </div>
       </section>
+
+      <CityHubDetails
+        cityName="Bhuj"
+        faqs={faqSchema.mainEntity}
+        quickAnswer="Rajvee Cab provides 24x7 taxi service across Bhuj, White Rann of Kutch (Dhordo), Mandvi Beach, Gandhidham, and Mundra Port. Reliable AC Sedan, Ertiga SUV, and Innova Crysta cabs are available for Bhuj Airport (BHJ) transfers, Rann Utsav packages, and one-way trips to Rajkot or Ahmedabad."
+      />
 
       <FleetSection />
     </>
