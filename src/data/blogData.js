@@ -7,8 +7,8 @@ export const blogPosts = [
   {
     slug: 'rajkot-to-hirasar-airport-cab-guide',
     title: 'Rajkot to Hirasar Airport Cab Guide: Distance, Travel Time, Fares & Pickup Tips',
-    metaTitle: 'Rajkot to Hirasar Airport Taxi Guide @ ₹899 | Distance & Travel Time - Rajvee Cab',
-    metaDescription: 'Complete travel guide for Rajkot to Hirasar International Airport (HSR). Distance ~30 km, travel time 40 mins, 24x7 cab fare from ₹899. Terminal pickup tips & advance booking guide.',
+    metaTitle: 'Rajkot to Hirasar Airport Taxi Guide @ ₹699 | Distance & Travel Time - Rajvee Cab',
+    metaDescription: 'Complete travel guide for Rajkot to Hirasar International Airport (HSR). Distance ~30 km, travel time 40 mins, 24x7 cab fare from ₹699. Terminal pickup tips & advance booking guide.',
     category: 'Airport Transfer',
     readTime: '4 min read',
     publishedDate: 'October 2026',
@@ -18,8 +18,8 @@ export const blogPosts = [
       distance: '30 km',
       drivingTime: '35 to 45 minutes',
       highway: 'NH-27 (Rajkot - Ahmedabad Highway)',
-      sedanFare: '₹899 (All-Inclusive)',
-      suvFare: '₹1,499 (All-Inclusive)',
+      sedanFare: '₹699 Fixed',
+      suvFare: '₹1,199 (Fixed One-Way)',
       bestPickupBuffer: '2.5 hours before flight departure',
     },
     highlights: [
@@ -41,10 +41,10 @@ Because the route follows the wide 6-lane NH-27, traffic moves swiftly outside c
       },
       {
         heading: 'Taxi Fare Chart: Rajkot to Hirasar Airport (One-Way & Round Trip)',
-        content: `Rajvee Cab offers guaranteed flat fares with zero surge pricing and transparent billing:
-- **Sedan (Swift Dzire / Hyundai Aura):** ₹899 one-way. Ideal for 1-4 passengers with up to 2-3 standard suitcases.
-- **SUV (Maruti Ertiga / Triber):** ₹1,499 one-way. Perfect for families (up to 6 passengers) or travelers carrying 4+ suitcases.
-- **Premium MUV (Toyota Innova Crysta):** ₹2,199 one-way. Executive comfort, leather seating, and generous legroom for VIP and business flyers.
+        content: `Rajvee Cab offers guaranteed fixed fares with zero surge pricing and transparent billing:
+- **Sedan (Swift Dzire / Hyundai Aura):** ₹699 one-way fixed. Ideal for 1-4 passengers with up to 2-3 standard suitcases.
+- **SUV (Maruti Ertiga / Triber):** ₹1,199 one-way. Perfect for families (up to 6 passengers) or travelers carrying 4+ suitcases.
+- **Premium MUV (Toyota Innova Crysta):** ₹1,799 one-way. Executive comfort, leather seating, and generous legroom for VIP and business flyers.
 
 Unlike metered auto-rickshaws or app-based aggregator cabs which frequently apply 1.5x to 2x peak surges, Rajvee Cab locks your fare upon phone or WhatsApp confirmation.`,
       },
@@ -67,7 +67,7 @@ Unlike metered auto-rickshaws or app-based aggregator cabs which frequently appl
     faqs: [
       {
         question: 'What is the taxi fare from Rajkot to Hirasar Airport?',
-        answer: 'Rajvee Cab offers flat-rate one-way taxi fares starting at ₹899 for a comfortable AC Sedan (Dzire/Aura) and ₹1,499 for a spacious 6-seater Ertiga SUV. There are zero hidden costs.',
+        answer: 'Rajvee Cab offers fixed one-way taxi fares starting at ₹699 for a comfortable AC Sedan (Dzire/Aura), ₹1,199 for a spacious 6-seater Ertiga SUV, and ₹1,799 for Innova Crysta. There are zero hidden costs.',
       },
       {
         question: 'How early should I book a cab for Hirasar Airport?',

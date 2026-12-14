@@ -92,52 +92,57 @@ export default function GujaratNetworkSection() {
           ))}
         </div>
 
-        {/* Cities Grid for Selected Region */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {regionsData[activeTab].cities.map((city, cIdx) => (
-            <div
-              key={cIdx}
-              className="bg-white p-5 rounded-xl border border-slate-200 hover:border-amber-400 hover:shadow-md transition duration-200 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 px-2 py-0.5 rounded">
-                    {city.tag}
-                  </span>
-                  <MapPin className="w-3.5 h-3.5 text-amber-500" />
+        {/* Cities Grid for All Regions (rendered in DOM for SEO/GEO crawlability, toggled via tabs) */}
+        {regionsData.map((reg, rIdx) => (
+          <div
+            key={rIdx}
+            className={activeTab === rIdx ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4' : 'hidden'}
+          >
+            {reg.cities.map((city, cIdx) => (
+              <div
+                key={cIdx}
+                className="bg-white p-5 rounded-xl border border-slate-200 hover:border-amber-400 hover:shadow-md transition duration-200 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 px-2 py-0.5 rounded">
+                      {city.tag}
+                    </span>
+                    <MapPin className="w-3.5 h-3.5 text-amber-500" />
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900 mb-1">
+                    {city.name}
+                  </h3>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    <span className="font-semibold text-slate-700">Routes:</span> {city.popularTo}
+                  </p>
                 </div>
-                <h3 className="text-base font-bold text-slate-900 mb-1">
-                  {city.name}
-                </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  <span className="font-semibold text-slate-700">Routes:</span> {city.popularTo}
-                </p>
-              </div>
 
-              <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                <Link
-                  href={city.link || '/routes/'}
-                  prefetch={false}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-slate-900 hover:text-amber-600 transition"
-                  title={`View taxi & cab services in ${city.name}`}
-                >
-                  <span>Explore Cabs</span>
-                  <ArrowRight className="w-3 h-3 text-amber-500" />
-                </Link>
-                <a
-                  href={formatWhatsAppCity(city.name)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Book cab pickup in ${city.name} on WhatsApp`}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span>WhatsApp</span>
-                </a>
+                <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <Link
+                    href={city.link || '/routes/'}
+                    prefetch={false}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-slate-900 hover:text-amber-600 transition"
+                    title={`View taxi & cab services in ${city.name}`}
+                  >
+                    <span>Explore Cabs</span>
+                    <ArrowRight className="w-3 h-3 text-amber-500" />
+                  </Link>
+                  <a
+                    href={formatWhatsAppCity(city.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Book cab pickup in ${city.name} on WhatsApp`}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ))}
 
         {/* Bottom Banner */}
         <div className="mt-10 sm:mt-12 bg-slate-900 rounded-2xl p-5 sm:p-8 text-white flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5 sm:gap-6">

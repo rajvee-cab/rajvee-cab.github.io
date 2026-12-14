@@ -125,7 +125,7 @@ export default function Footer() {
             <p className="text-white text-sm font-bold uppercase tracking-wider mb-4">
               Major Gujarat Hubs
             </p>
-            <ul className="space-y-2 text-xs sm:text-sm">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 text-xs sm:text-sm">
               <li>
                 <Link href="/cab-service-rajkot/" className="hover:text-amber-400 transition">
                   Cab Service in Rajkot
@@ -148,7 +148,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/cab-service-gandhinagar/" className="hover:text-amber-400 transition">
-                  Cab Service in Gandhinagar / GIFT City
+                  Cab Service in Gandhinagar
                 </Link>
               </li>
               <li>
@@ -162,8 +162,28 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/cab-service-bhavnagar/" className="hover:text-amber-400 transition">
+                  Cab Service in Bhavnagar
+                </Link>
+              </li>
+              <li>
+                <Link href="/cab-service-junagadh/" className="hover:text-amber-400 transition">
+                  Cab Service in Junagadh
+                </Link>
+              </li>
+              <li>
+                <Link href="/cab-service-bhuj/" className="hover:text-amber-400 transition">
+                  Cab Service in Bhuj
+                </Link>
+              </li>
+              <li>
                 <Link href="/cab-service-somnath/" className="hover:text-amber-400 transition">
-                  Cab Service in Somnath / Dwarka
+                  Cab Service in Somnath
+                </Link>
+              </li>
+              <li>
+                <Link href="/cab-service-dwarka/" className="hover:text-amber-400 transition">
+                  Cab Service in Dwarka
                 </Link>
               </li>
             </ul>
@@ -234,7 +254,7 @@ export default function Footer() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 text-xs">
             <Link href="/blog/rajkot-to-hirasar-airport-cab-guide/" className="p-2.5 rounded-xl bg-slate-900 border border-slate-800/80 hover:border-amber-500/50 hover:text-amber-400 transition block">
               <span className="font-bold text-slate-200 block mb-0.5">Hirasar Airport Cab Guide</span>
-              <span className="text-[11px] text-slate-400">Distance, time &amp; flat ₹899 fare</span>
+              <span className="text-[11px] text-slate-400">Distance, time &amp; fixed ₹699 fare</span>
             </Link>
             <Link href="/blog/dwarka-somnath-3-day-pilgrim-tour-guide/" className="p-2.5 rounded-xl bg-slate-900 border border-slate-800/80 hover:border-amber-500/50 hover:text-amber-400 transition block">
               <span className="font-bold text-slate-200 block mb-0.5">Dwarka &amp; Somnath Tour</span>

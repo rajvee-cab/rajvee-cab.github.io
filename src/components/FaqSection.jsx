@@ -113,11 +113,13 @@ export default function FaqSection() {
                   />
                 </button>
 
-                {isOpen && (
-                  <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-1 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100">
-                    <p className="m-0 pl-0 sm:pl-10">{faq.a}</p>
-                  </div>
-                )}
+                <div
+                  className={`${
+                    isOpen ? 'block' : 'hidden'
+                  } px-4 sm:px-6 pb-4 sm:pb-6 pt-1 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100`}
+                >
+                  <p className="m-0 pl-0 sm:pl-10">{faq.a}</p>
+                </div>
               </div>
             );
           })}

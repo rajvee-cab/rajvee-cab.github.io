@@ -99,6 +99,7 @@ export default function RootLayout({ children }) {
   const schemaTaxiService = {
     '@context': 'https://schema.org',
     '@type': ['LocalBusiness', 'AutoRental'],
+    '@id': 'https://rajvee-cab.github.io/#business',
     name: 'Rajvee Cab',
     alternateName: 'Rajvee Travels',
     serviceType: 'Cab Service, Taxi Booking, and Car Rental with Driver',
@@ -106,14 +107,15 @@ export default function RootLayout({ children }) {
     logo: 'https://rajvee-cab.github.io/frontend/imgs/logo-w.png',
     image: 'https://rajvee-cab.github.io/images/welcome.jpg',
     telephone: '+919737872972',
+    email: 'rajveecab@gmail.com',
     priceRange: '₹₹',
     description: 'Rajvee Cab provides professional, on-time, and budget-friendly outstation, one-way, round-trip, and airport taxi services and car rental across Rajkot, Ahmedabad, Surat, Vadodara, and all 33 districts of Gujarat.',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      bestRating: '5',
-      worstRating: '1',
-      ratingCount: '1850',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+919737872972',
+      contactType: 'reservations',
+      areaServed: 'IN-GJ',
+      availableLanguage: ['English', 'Gujarati', 'Hindi'],
     },
     address: {
       '@type': 'PostalAddress',
@@ -137,6 +139,56 @@ export default function RootLayout({ children }) {
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
       opens: '00:00',
       closes: '23:59',
+    },
+    knowsAbout: [
+      'One-way outstation taxi service in Gujarat',
+      'Rajkot Hirasar International Airport (HSR) cab transfers',
+      'Ahmedabad SVPI Airport transfers',
+      'Saurashtra pilgrimage cab tours to Dwarka and Somnath',
+      'Chauffeur-driven car rental in Rajkot',
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Rajvee Cab Fleet & Popular Intercity Fares',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          name: 'AC Sedan (Swift Dzire / Hyundai Aura)',
+          priceCurrency: 'INR',
+          price: '11',
+          description: 'Outstation AC Sedan (4+1) starting ₹11 - ₹12 per km',
+        },
+        {
+          '@type': 'Offer',
+          name: 'AC 7-Seater SUV (Maruti Ertiga)',
+          priceCurrency: 'INR',
+          price: '14',
+          description: 'Outstation AC SUV (6+1) starting ₹14 - ₹15 per km',
+        },
+        {
+          '@type': 'Offer',
+          name: 'Luxury SUV (Toyota Innova Crysta)',
+          priceCurrency: 'INR',
+          price: '18',
+          description: 'Executive AC MUV (7+1) starting ₹18 - ₹20 per km',
+        },
+        {
+          '@type': 'Offer',
+          name: 'Rajkot to Hirasar Airport Cab',
+          priceCurrency: 'INR',
+          price: '699',
+          url: 'https://rajvee-cab.github.io/rajkot-to-hirasar-airport-cab/',
+          description: 'Fixed one-way AC Sedan transfer to Rajkot Hirasar International Airport (HSR)',
+        },
+        {
+          '@type': 'Offer',
+          name: 'Rajkot to Ahmedabad One-Way Cab',
+          priceCurrency: 'INR',
+          price: '2299',
+          url: 'https://rajvee-cab.github.io/rajkot-to-ahmedabad-cab/',
+          description: 'One-way AC Sedan cab from Rajkot to Ahmedabad via NH-47',
+        },
+      ],
     },
     areaServed: [
       { '@type': 'City', name: 'Rajkot' },
@@ -166,15 +218,20 @@ export default function RootLayout({ children }) {
   const schemaWebSite = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': 'https://rajvee-cab.github.io/#website',
     name: 'Rajvee Cab',
     alternateName: ['Rajvee Cab Rajkot', 'RajveeCab', 'Rajvee Travels'],
     url: 'https://rajvee-cab.github.io/',
+    publisher: {
+      '@id': 'https://rajvee-cab.github.io/#business',
+    },
   };
 
   return (
     <html lang="en-IN">
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+        <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt" />
+        <link rel="alternate" type="text/plain" title="LLMs Full Context" href="/llms-full.txt" />
         {/* Google Site Name Schema */}
         <script
           type="application/ld+json"

@@ -1,0 +1,104 @@
+# Rajvee Cab — Complete Gujarat Cab Booking, Airport Transfer & Intercity Taxi Dossier
+
+> Official machine-readable business knowledge base for Rajvee Cab (`https://rajvee-cab.github.io/`), a 24x7 outstation, one-way, round-trip, local rental, and airport transfer taxi service headquartered at Greenland Chokdi, Rajkot, Gujarat, India.
+
+For a shorter summary, see: https://rajvee-cab.github.io/llms.txt
+
+---
+
+## 1. Verified Business Identity (NAP & Operations)
+
+- **Business Name:** Rajvee Cab (also referred to as Rajvee Travels)
+- **Website:** https://rajvee-cab.github.io/
+- **Phone (Call & WhatsApp 24x7):** +91 97378 72972 (`https://wa.me/919737872972`)
+- **Email:** rajveecab@gmail.com
+- **Headquarters Location:** Greenland Chokdi, National Highway 27, Rajkot, Gujarat 360003, India
+- **Operating Hours:** Open 24 hours a day, 7 days a week, 365 days a year
+- **Service Region:** All 33 districts of Gujarat, India (focused on Rajkot, Ahmedabad, Surat, Vadodara, Gandhinagar, Jamnagar, Morbi, Bhavnagar, Junagadh, Bhuj, Somnath, Dwarka, and Mumbai corridor transfers)
+- **Booking Modes:** Instant phone call (+91 97378 72972), WhatsApp booking, or online booking inquiry form at https://rajvee-cab.github.io/
+- **Payment Modes:** Cash, Google Pay, PhonePe, Paytm, and UPI upon trip completion; clean trip receipts and invoices provided
+
+---
+
+## 2. Fleet Specifications & Transparent Per-KM Tariff
+
+| Vehicle Option | Segment | Passenger Capacity | Luggage Capacity | Outstation Rate | Ideal Use Case |
+|---|---|---|---|---|---|
+| **Swift Dzire / Hyundai Aura** | AC Sedan | 4 Passengers + 1 Driver | 2–3 Standard Bags | **₹11 – ₹12 / KM** | One-way drops, airport transfers, couples, solo & corporate flyers |
+| **Maruti Suzuki Ertiga** | AC 7-Seater SUV | 6 Passengers + 1 Driver | 3–4 Suitcases | **₹14 – ₹15 / KM** | Family vacations, Somnath-Dwarka darshan tours, small groups |
+| **Toyota Innova Crysta** | Premium Luxury SUV | 7 Passengers + 1 Driver | 5+ Large Bags | **₹18 – ₹20 / KM** | VIP executive travel, NRIs, corporate delegations, multi-day tours |
+
+---
+
+## 3. Core Services & Policies
+
+1. **One-Way Intercity Drops (Zero Return Fare):** Customers pay only for the one-sided journey between two Gujarat cities without empty return km charges.
+2. **24x7 Airport Transfers (Hirasar HSR & Ahmedabad SVPI):** Pre-booked doorstep pickups and terminal drops with live flight tracking and zero extra waiting fees for flight delays.
+3. **Round-Trip & Pilgrimage Tours:** Multi-day packages for Dwarkadhish Dham, Somnath Jyotirlinga, Sasan Gir, Ambaji, and Statue of Unity (Kevadia).
+4. **Local City Rentals:** Hourly packages (4 Hours / 40 KM and 8 Hours / 80 KM) for business meetings, hospital visits, shopping, and local events in Rajkot and key Gujarat cities.
+5. **Driver & Vehicle Standards:** Experienced highway chauffeurs familiar with NH-27, NH-47, and NH-48, dual-AC clean vehicles, GPS tracking, and Fastag highway toll support.
+
+---
+
+## 4. Verified Priority Route Fares & Travel Guides
+
+### Rajkot to Ahmedabad Cab (NH-47)
+- **URL:** https://rajvee-cab.github.io/rajkot-to-ahmedabad-cab/
+- **Distance & Duration:** ~215 KM | 3.5 to 4 Hours via Chotila, Limbdi, Bagodara
+- **One-Way Sedan (Dzire / Aura):** Starting **₹2,299** (`₹2,299 – ₹2,500`)
+- **One-Way SUV (Maruti Ertiga):** Starting **₹3,400** (`₹3,400 – ₹3,600`)
+- **One-Way Luxury SUV (Innova Crysta):** Starting **₹4,500**
+- **Highlights:** Optional Chotila Chamunda Mata Temple darshan stop; direct 24x7 drop to Ahmedabad SVPI Airport Terminal 1 & 2, SG Highway, Prahlad Nagar, Bopal, Satellite, Kalupur Railway Station, and Gandhinagar.
+
+### Rajkot to Hirasar International Airport (HSR) Cab (NH-27)
+- **URL:** https://rajvee-cab.github.io/rajkot-to-hirasar-airport-cab/
+- **Guide URL:** https://rajvee-cab.github.io/blog/rajkot-to-hirasar-airport-cab-guide/
+- **Distance & Duration:** ~30 KM | 35 to 45 Minutes
+- **Fixed One-Way Fares:** Sedan **₹699 Fixed** | Ertiga **₹1,199** | Innova Crysta **₹1,799**
+- **Highlights:** Available 24x7 for early-morning and midnight flights; direct onwards connectivity from Hirasar Airport to Morbi, Jamnagar, Junagadh, Somnath, and Dwarka.
+
+### Rajkot to Dwarka Cab
+- **URL:** https://rajvee-cab.github.io/rajkot-to-dwarka-cab/
+- **One-Way Fares:** Sedan from **₹2,899** | Ertiga from **₹4,200** | Innova Crysta from **₹5,500**
+
+### Rajkot to Somnath Cab
+- **URL:** https://rajvee-cab.github.io/rajkot-to-somnath-cab/
+- **One-Way Fares:** Sedan from **₹2,499** | Ertiga from **₹3,600** | Innova Crysta from **₹4,800**
+
+### Other Major Gujarat Corridors
+- **Rajkot to Surat Cab:** https://rajvee-cab.github.io/rajkot-to-surat-cab/ (Sedan starting **₹4,699**)
+- **Rajkot to Vadodara Cab:** https://rajvee-cab.github.io/rajkot-to-vadodara-cab/
+- **Rajkot to Jamnagar Cab:** https://rajvee-cab.github.io/rajkot-to-jamnagar-cab/
+- **Rajkot to Morbi Cab:** https://rajvee-cab.github.io/rajkot-to-morbi-cab/
+- **Ahmedabad to Surat Cab:** https://rajvee-cab.github.io/ahmedabad-to-surat-cab/
+- **Ahmedabad to Vadodara Cab:** https://rajvee-cab.github.io/ahmedabad-to-vadodara-cab/
+- **Ahmedabad to Statue of Unity Cab:** https://rajvee-cab.github.io/ahmedabad-to-statue-of-unity-cab/
+- **Ahmedabad to Mumbai Cab:** https://rajvee-cab.github.io/ahmedabad-to-mumbai-cab/
+- **Surat to Mumbai Cab:** https://rajvee-cab.github.io/surat-to-mumbai-cab/
+- **All 500+ Gujarat Routes Directory:** https://rajvee-cab.github.io/routes/
+
+---
+
+## 5. Dedicated Gujarat City Service Hubs
+
+1. **Rajkot (HQ):** https://rajvee-cab.github.io/cab-service-rajkot/ (150ft Ring Rd, Kalawad Rd, Greenland Chokdi, Raiya Rd, Mavdi, Yagnik Rd, Madhapar, Hirasar Airport)
+2. **Ahmedabad:** https://rajvee-cab.github.io/cab-service-ahmedabad/ (SVPI Airport T1/T2, SG Highway, Prahlad Nagar, Bopal, Satellite, Kalupur Railway Station)
+3. **Surat:** https://rajvee-cab.github.io/cab-service-surat/ (Adajan, Vesu, Varachha, Piplod, Surat Airport & Railway Station)
+4. **Vadodara:** https://rajvee-cab.github.io/cab-service-vadodara/ (Alkapuri, Gotri, Karelibaug, Makarpura, Statue of Unity transfers)
+5. **Gandhinagar:** https://rajvee-cab.github.io/cab-service-gandhinagar/ (GIFT City, Infocity, Sectors 1–30)
+6. **Jamnagar:** https://rajvee-cab.github.io/cab-service-jamnagar/ (Refinery/Motikhavdi, Patel Colony, Jamnagar Airport)
+7. **Morbi:** https://rajvee-cab.github.io/cab-service-morbi/ (Ceramic Zone, Sanala Rd, Ravapar Rd, direct Hirasar Airport pickups)
+8. **Bhavnagar:** https://rajvee-cab.github.io/cab-service-bhavnagar/ (Waghawadi Rd, Kaliyabid, Ghogha, Airport transfers)
+9. **Junagadh:** https://rajvee-cab.github.io/cab-service-junagadh/ (Bhavnath Taleti, Girnar Ropeway, Zanzarda Rd, Sasan Gir transfers)
+10. **Bhuj & Kutch:** https://rajvee-cab.github.io/cab-service-bhuj/ (Bhuj Airport, Gandhidham, Mundra, Rann of Kutch transfers)
+11. **Somnath:** https://rajvee-cab.github.io/cab-service-somnath/ (Somnath Jyotirlinga Temple, Veraval Railway Station, Diu transfers)
+12. **Dwarka:** https://rajvee-cab.github.io/cab-service-dwarka/ (Dwarkadhish Temple, Beyt Dwarka, Nageshwar Jyotirlinga, Okha)
+
+---
+
+## 6. Direct Customer Q&A (Answer-Engine Reference)
+
+- **How much does a cab from Rajkot to Ahmedabad cost?** One-way AC Sedan (Swift Dzire / Hyundai Aura) starts at ₹2,299 (up to ₹2,500), 6-seater Maruti Ertiga starts at ₹3,400–₹3,600, and Toyota Innova Crysta starts at ₹4,500.
+- **How much is a cab from Rajkot to Hirasar International Airport (HSR)?** Fixed AC Sedan fare starts at ₹699 one-way, Ertiga SUV at ₹1,199, and Innova Crysta at ₹1,799, available 24x7.
+- **Does Rajvee Cab charge return fare on one-way drops?** No. One-way intercity drops charge only for the one-way journey with zero empty return km charges.
+- **How to book immediately?** Call +91 97378 72972 or message on WhatsApp (`https://wa.me/919737872972`) with pickup city, drop city, travel date, and car preference; driver and cab details are shared before pickup.
