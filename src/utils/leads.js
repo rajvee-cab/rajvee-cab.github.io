@@ -8,6 +8,7 @@
 
 import { SITE_CONFIG } from '@/config/site';
 import { LOCAL_LEADS_STORAGE_KEY } from '@/utils/siteRuntime';
+import { isPwaStandalone } from '@/utils/analytics';
 
 function sendToEndpoint(url, jsonBody, isSameOriginJson = false) {
   if (!url) return;
@@ -86,7 +87,7 @@ export function recordLeadToGoogleSheet(payload = {}) {
       contactNo: payload.contactNo || payload.phone || savedPhone || 'WhatsApp Lead',
       pageUrl: pageUrl,
       pageLink: pageUrl,
-      utmSource: utmSource || (referrer.includes('google') ? 'google' : referrer ? referrer : 'direct'),
+      utmSource: utmSource || (isPwaStandalone() ? 'pwa_app' : referrer.includes('google') ? 'google' : referrer ? referrer : 'direct'),
     };
 
     const data = JSON.stringify(enrichedPayload);

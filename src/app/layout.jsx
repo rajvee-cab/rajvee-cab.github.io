@@ -108,7 +108,6 @@ export default function RootLayout({ children }) {
     '@id': `${SITE_CONFIG.domain}/#business`,
     name: 'Rajvee Cab',
     alternateName: 'Rajvee Travels',
-    serviceType: 'Cab Service, Taxi Booking, and Car Rental with Driver',
     url: `${SITE_CONFIG.domain}/`,
     logo: `${SITE_CONFIG.domain}/frontend/imgs/logo-w.png`,
     image: `${SITE_CONFIG.domain}/images/welcome.jpg`,

@@ -84,19 +84,37 @@ export function applyDynamicSettingsToDom(settings) {
   const defaultDisplay = SITE_CONFIG.phoneDisplay;
   const defaultDigits = SITE_CONFIG.whatsappDigits;
 
-  // 1. Update tel: links & visible phone labels
-  document.querySelectorAll('a[href^="tel:"]').forEach((el) => {
-    el.setAttribute('href', `tel:${settings.phoneE164}`);
-    if (el.innerHTML.includes(defaultDisplay)) {
-      el.innerHTML = el.innerHTML.split(defaultDisplay).join(settings.phoneDisplay);
-    } else if (el.innerHTML.includes(defaultShort)) {
-      el.innerHTML = el.innerHTML.split(defaultShort).join(settings.phoneShort);
-    }
-    const aria = el.getAttribute('aria-label');
-    if (aria && aria.includes(defaultDisplay)) {
-      el.setAttribute('aria-label', aria.split(defaultDisplay).join(settings.phoneDisplay));
-    }
-  });
+  const phoneChanged =
+    settings.phoneE164 !== SITE_CONFIG.phoneE164 ||
+    settings.phoneDisplay !== defaultDisplay;
+  const whatsappChanged = settings.whatsappDigits !== defaultDigits;
+  const emailChanged = Boolean(settings.email && settings.email !== SITE_CONFIG.email);
+
+  if (!phoneChanged && !whatsappChanged && !emailChanged) return;
+
+  // 1. Update tel: links & visible phone labels safely without destroying React DOM nodes
+  if (phoneChanged) {
+    document.querySelectorAll('a[href^="tel:"]').forEach((el) => {
+      el.setAttribute('href', `tel:${settings.phoneE164}`);
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let textNode;
+      while ((textNode = walker.nextNode())) {
+        const val = textNode.nodeValue;
+        if (!val) continue;
+        if (val.includes(defaultDisplay)) {
+          textNode.nodeValue = val.split(defaultDisplay).join(settings.phoneDisplay);
+        } else if (val.includes(defaultShort)) {
+          textNode.nodeValue = val.split(defaultShort).join(settings.phoneShort);
+        }
+      }
+      const aria = el.getAttribute('aria-label');
+      if (aria && aria.includes(defaultDisplay)) {
+        el.setAttribute('aria-label', aria.split(defaultDisplay).join(settings.phoneDisplay));
+      } else if (aria && aria.includes(defaultShort)) {
+        el.setAttribute('aria-label', aria.split(defaultShort).join(settings.phoneShort));
+      }
+    });
+  }
 
   // 2. Update WhatsApp links (wa.me/...)
   document.querySelectorAll('a[href*="wa.me/"]').forEach((el) => {

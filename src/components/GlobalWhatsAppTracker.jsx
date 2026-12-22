@@ -1,7 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import { recordLeadToGoogleSheet } from '@/utils/leads';
-import { trackWhatsAppClick, trackCallClick } from '@/utils/analytics';
+import { trackWhatsAppClick, trackCallClick, trackPwaInstalled, trackPwaAppOpen } from '@/utils/analytics';
 import { syncDynamicSiteSettings } from '@/utils/siteRuntime';
 
 /**
@@ -14,6 +14,12 @@ export default function GlobalWhatsAppTracker() {
   useEffect(() => {
     // Sync dynamic phone/WhatsApp/email overrides cleanly in background
     syncDynamicSiteSettings();
+    trackPwaAppOpen();
+
+    const handleAppInstalled = () => {
+      trackPwaInstalled();
+    };
+    window.addEventListener('appinstalled', handleAppInstalled);
 
     const handleDocumentClick = (e) => {
       // Find closest anchor tag clicked
@@ -121,6 +127,7 @@ export default function GlobalWhatsAppTracker() {
 
     document.addEventListener('click', handleDocumentClick, { capture: true });
     return () => {
+      window.removeEventListener('appinstalled', handleAppInstalled);
       document.removeEventListener('click', handleDocumentClick, { capture: true });
     };
   }, []);
