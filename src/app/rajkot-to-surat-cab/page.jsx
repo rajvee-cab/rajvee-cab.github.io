@@ -115,12 +115,12 @@ export default function RajkotToSuratPage() {
             
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs sm:text-sm font-bold mb-4 sm:mb-6">
-                <ArrowRightLeft className="w-4 h-4 text-amber-600 shrink-0" />
+                <ArrowRightLeft className="w-4 h-4 text-amber-700 shrink-0" />
                 <span className="truncate sm:whitespace-normal">Rajkot Headquarters Hub - 24x7 Direct Highway Service</span>
               </div>
 
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-slate-900 mb-4 sm:mb-6">
-                Rajkot to Surat <span className="text-amber-600">Cab & One-Way Taxi</span>
+                Rajkot to Surat <span className="text-amber-700">Cab & One-Way Taxi</span>
               </h1>
 
               <p className="text-sm sm:text-base lg:text-lg text-slate-600 mb-6 sm:mb-8 leading-relaxed">
@@ -138,11 +138,11 @@ export default function RajkotToSuratPage() {
                 </div>
                 <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
                   <div className="text-[11px] sm:text-xs text-slate-500 font-semibold">Sedan Fare</div>
-                  <div className="text-base sm:text-lg font-black text-amber-600">₹4,699 Onwards</div>
+                  <div className="text-base sm:text-lg font-black text-amber-700">₹4,699 Onwards</div>
                 </div>
                 <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
                   <div className="text-[11px] sm:text-xs text-slate-500 font-semibold">Return Charge</div>
-                  <div className="text-base sm:text-lg font-black text-emerald-600">₹0 (Zero)</div>
+                  <div className="text-base sm:text-lg font-black text-emerald-700">₹0 (Zero)</div>
                 </div>
               </div>
 
@@ -158,7 +158,7 @@ export default function RajkotToSuratPage() {
                   href={formatWhatsAppRoute({ from: 'Rajkot', to: 'Surat', fare: '₹4,699' })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 sm:px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition transform hover:-translate-y-0.5 text-center"
+                  className="px-5 sm:px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition transform hover:-translate-y-0.5 text-center"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>WhatsApp Booking</span>

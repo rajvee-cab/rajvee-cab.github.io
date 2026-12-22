@@ -363,7 +363,7 @@ export default function RoutesSection() {
                     <ArrowRightLeft className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                     <span>{route.to}</span>
                   </h3>
-                  <div className="text-xs font-black text-amber-600 mt-1">
+                  <div className="text-xs font-black text-amber-700 mt-1">
                     {route.fare}
                   </div>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed">
@@ -387,7 +387,7 @@ export default function RoutesSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`WhatsApp fare inquiry for cab from ${route.from} to ${route.to}`}
-                  className="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1"
+                  className="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1"
                 >
                   WhatsApp Fare
                 </a>
@@ -395,7 +395,7 @@ export default function RoutesSection() {
                 <Link
                   href={route.link}
                   aria-label={`Book cab from ${route.from} to ${route.to}`}
-                  className="text-xs font-bold text-slate-900 hover:text-amber-600 flex items-center gap-0.5 transition"
+                  className="text-xs font-bold text-slate-900 hover:text-amber-700 flex items-center gap-0.5 transition"
                 >
                   <span>Book</span>
                   <ChevronRight className="w-3.5 h-3.5" />

@@ -378,7 +378,7 @@ export default function DynamicRoutePage({ params }) {
                   <h3 className="text-lg font-black text-slate-900 mb-1">
                     {car.vehicle}
                   </h3>
-                  <p className="text-2xl font-black text-amber-600 mb-1">
+                  <p className="text-2xl font-black text-amber-700 mb-1">
                     {car.price}
                   </p>
                   <p className="text-xs font-semibold text-slate-500 mb-4">
@@ -388,7 +388,7 @@ export default function DynamicRoutePage({ params }) {
                   <ul className="space-y-2 text-xs text-slate-700 py-3 border-y border-slate-200 mb-6">
                     {car.features.map((feat, fIdx) => (
                       <li key={fIdx} className="flex items-center gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -439,27 +439,27 @@ export default function DynamicRoutePage({ params }) {
               <tbody className="divide-y divide-slate-200 text-slate-700">
                 <tr>
                   <td className="p-3.5 sm:p-4 font-bold text-slate-900">Pickup &amp; Drop</td>
-                  <td className="p-3.5 sm:p-4 font-bold text-emerald-600">100% Doorstep Pickup &amp; Direct Drop</td>
+                  <td className="p-3.5 sm:p-4 font-bold text-emerald-700">100% Doorstep Pickup &amp; Direct Drop</td>
                   <td className="p-3.5 sm:p-4">Travel to bus station with luggage</td>
                 </tr>
                 <tr className="bg-slate-50">
                   <td className="p-3.5 sm:p-4 font-bold text-slate-900">Travel Time</td>
-                  <td className="p-3.5 sm:p-4 font-bold text-emerald-600">{route.durationText} direct highway drive</td>
+                  <td className="p-3.5 sm:p-4 font-bold text-emerald-700">{route.durationText} direct highway drive</td>
                   <td className="p-3.5 sm:p-4">1.5x longer with multi-city stops</td>
                 </tr>
                 <tr>
                   <td className="p-3.5 sm:p-4 font-bold text-slate-900">Comfort &amp; AC</td>
-                  <td className="p-3.5 sm:p-4 font-bold text-emerald-600">Chilled private AC car, family privacy</td>
+                  <td className="p-3.5 sm:p-4 font-bold text-emerald-700">Chilled private AC car, family privacy</td>
                   <td className="p-3.5 sm:p-4">Shared crowded seats &amp; fixed stops</td>
                 </tr>
                 <tr className="bg-slate-50">
                   <td className="p-3.5 sm:p-4 font-bold text-slate-900">Return Fare Policy</td>
-                  <td className="p-3.5 sm:p-4 font-bold text-emerald-600">Pay only one-way: {route.fares.sedan} (Zero return)</td>
+                  <td className="p-3.5 sm:p-4 font-bold text-emerald-700">Pay only one-way: {route.fares.sedan} (Zero return)</td>
                   <td className="p-3.5 sm:p-4">Individual tickets per seat + local autos</td>
                 </tr>
                 <tr>
                   <td className="p-3.5 sm:p-4 font-bold text-slate-900">Departure Flexibility</td>
-                  <td className="p-3.5 sm:p-4 font-bold text-emerald-600">24x7 instant dispatch at your chosen time</td>
+                  <td className="p-3.5 sm:p-4 font-bold text-emerald-700">24x7 instant dispatch at your chosen time</td>
                   <td className="p-3.5 sm:p-4">Strict fixed bus timetable</td>
                 </tr>
               </tbody>
@@ -486,13 +486,13 @@ export default function DynamicRoutePage({ params }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="bg-amber-50/50 p-6 rounded-2xl border border-amber-200 shadow-sm">
               <h3 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-amber-600" />
+                <MapPin className="w-4 h-4 text-amber-700" />
                 <span>Pickup Across {route.origin} (24x7)</span>
               </h3>
               <div className="space-y-2 text-xs font-medium text-slate-700">
                 {originZones.map((zone, i) => (
                   <div key={i} className="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-slate-200/70">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                     <span>{zone}</span>
                   </div>
                 ))}
@@ -501,13 +501,13 @@ export default function DynamicRoutePage({ params }) {
 
             <div className="bg-emerald-50/50 p-6 rounded-2xl border border-emerald-200 shadow-sm">
               <h3 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-emerald-600" />
+                <MapPin className="w-4 h-4 text-emerald-700" />
                 <span>Direct Drops Across {route.destination}</span>
               </h3>
               <div className="space-y-2 text-xs font-medium text-slate-700">
                 {destinationZones.map((zone, i) => (
                   <div key={i} className="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-slate-200/70">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                     <span>{zone}</span>
                   </div>
                 ))}

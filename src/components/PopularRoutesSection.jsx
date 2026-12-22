@@ -45,13 +45,13 @@ export default function PopularRoutesSection() {
           <div className="w-16 h-1 bg-slate-950 mx-auto mt-2.5 rounded-full opacity-30"></div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-2.5 text-xs sm:text-[13px] font-semibold text-slate-900 mb-8">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-1 text-xs sm:text-[13px] font-semibold text-slate-900 mb-8">
           {popularCities.map((city, idx) => (
             <Link
               key={idx}
               href={city.link}
               prefetch={false}
-              className="hover:text-black hover:underline transition truncate"
+              className="hover:text-black hover:underline transition truncate py-1.5 min-h-[28px] flex items-center"
               title={`Cab hire in ${city.name}`}
             >
               Cab hire in {city.name}
@@ -89,13 +89,13 @@ export default function PopularRoutesSection() {
             isExpanded ? 'max-h-[9999px]' : 'max-h-[380px]'
           }`}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-2 text-[11px] sm:text-xs font-medium text-slate-900 leading-snug">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-1 text-[11px] sm:text-xs font-medium text-slate-900 leading-snug">
             {allRoutesData.map((route, idx) => (
               <Link
                 key={idx}
                 href={`/${route.slug}/`}
                 prefetch={false}
-                className="hover:text-black hover:underline transition truncate"
+                className="hover:text-black hover:underline transition truncate py-1.5 min-h-[28px] flex items-center"
                 title={`${route.origin} To ${route.destination} Taxi Service`}
               >
                 {route.origin} To {route.destination} Taxi Service

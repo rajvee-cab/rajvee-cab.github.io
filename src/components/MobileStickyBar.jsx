@@ -10,7 +10,7 @@ export default function MobileStickyBar() {
       <a
         href={`tel:${SITE_CONFIG.phoneE164}`}
         onClick={() => trackCallClick('mobile_sticky_bar')}
-        aria-label={`Call Rajvee Cab now at ${SITE_CONFIG.phoneDisplay}`}
+        aria-label={`Call: ${SITE_CONFIG.phoneShort} — Rajvee Cab 24x7`}
         className="flex-1 py-3 px-2 rounded-xl bg-slate-950 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow transition active:scale-95 min-h-[44px]"
       >
         <Phone className="w-4 h-4 text-amber-400 shrink-0" />
@@ -22,8 +22,8 @@ export default function MobileStickyBar() {
         onClick={() => trackWhatsAppClick('mobile_sticky_bar')}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp with Rajvee Cab"
-        className="flex-1 py-3 px-2 rounded-xl bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-600/30 transition active:scale-95 min-h-[44px]"
+        aria-label="Book WhatsApp — Chat with Rajvee Cab"
+        className="flex-1 py-3 px-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-700/30 transition active:scale-95 min-h-[44px]"
       >
         <MessageCircle className="w-4 h-4 shrink-0" />
         <span>Book WhatsApp</span>

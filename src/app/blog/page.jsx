@@ -125,7 +125,7 @@ export default function BlogHubPage() {
                   href={formatWhatsAppGeneral('Custom Tour Planning Request')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow hover:bg-emerald-500 transition"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-xs shadow hover:bg-emerald-500 transition"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Plan Tour on WhatsApp</span>

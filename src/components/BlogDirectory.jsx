@@ -49,7 +49,7 @@ export default function BlogDirectory() {
             </div>
 
             <div className="text-xs sm:text-sm text-slate-500 font-semibold">
-              Showing <span className="text-amber-600 font-bold">{filteredPosts.length}</span> curated travel guides
+              Showing <span className="text-amber-700 font-bold">{filteredPosts.length}</span> curated travel guides
             </div>
           </div>
 
@@ -62,7 +62,7 @@ export default function BlogDirectory() {
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-amber-500 text-slate-950 shadow-sm'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:border-amber-400 hover:text-amber-600'
+                    : 'bg-white text-slate-600 border border-slate-200 hover:border-amber-400 hover:text-amber-700'
                 }`}
               >
                 {cat}
@@ -93,7 +93,7 @@ export default function BlogDirectory() {
                       </span>
                     </div>
 
-                    <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-amber-600 transition leading-snug line-clamp-2">
+                    <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-amber-700 transition leading-snug line-clamp-2">
                       <Link href={`/blog/${post.slug}`}>
                         {post.title}
                       </Link>
@@ -119,7 +119,7 @@ export default function BlogDirectory() {
                       {post.keyFacts.sedanFare && (
                         <div className="flex items-center justify-between border-t border-slate-200/60 pt-1">
                           <span className="text-slate-500">Sedan Rate:</span>
-                          <span className="font-extrabold text-amber-600">{post.keyFacts.sedanFare}</span>
+                          <span className="font-extrabold text-amber-700">{post.keyFacts.sedanFare}</span>
                         </div>
                       )}
                     </div>
@@ -135,7 +135,7 @@ export default function BlogDirectory() {
                     </span>
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 group-hover:text-amber-700 transition"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 group-hover:text-amber-700 transition"
                     >
                       <span>Read Full Guide</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />

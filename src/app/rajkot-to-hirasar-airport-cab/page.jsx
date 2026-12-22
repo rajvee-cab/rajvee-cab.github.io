@@ -173,9 +173,9 @@ export default function RajkotToHirasarAirportPage() {
           
           {/* Breadcrumb Navigation */}
           <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6 font-medium">
-            <Link href="/" className="hover:text-amber-600 transition">Home</Link>
+            <Link href="/" className="hover:text-amber-700 transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <Link href="/routes/" className="hover:text-amber-600 transition">Routes</Link>
+            <Link href="/routes/" className="hover:text-amber-700 transition">Routes</Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
             <span className="text-amber-700 font-bold">Rajkot to Hirasar Airport</span>
           </nav>
@@ -184,12 +184,12 @@ export default function RajkotToHirasarAirportPage() {
             
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs sm:text-sm font-bold mb-4 sm:mb-6">
-                <Plane className="w-4 h-4 text-amber-600 shrink-0" />
+                <Plane className="w-4 h-4 text-amber-700 shrink-0" />
                 <span className="truncate sm:whitespace-normal">Dedicated Airport Shuttle - Flight On-Time Guarantee</span>
               </div>
 
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-slate-900 mb-4 sm:mb-6">
-                Rajkot to Hirasar Airport <span className="text-amber-600">Cab & Taxi Service</span>
+                Rajkot to Hirasar Airport <span className="text-amber-700">Cab & Taxi Service</span>
               </h1>
 
               <p className="text-sm sm:text-base lg:text-lg text-slate-600 mb-6 sm:mb-8 leading-relaxed font-normal">
@@ -207,11 +207,11 @@ export default function RajkotToHirasarAirportPage() {
                 </div>
                 <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
                   <div className="text-[11px] sm:text-xs text-slate-600 font-semibold">Fixed Sedan Fare</div>
-                  <div className="text-base sm:text-lg font-black text-amber-600">₹699 Flat</div>
+                  <div className="text-base sm:text-lg font-black text-amber-700">₹699 Flat</div>
                 </div>
                 <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
                   <div className="text-[11px] sm:text-xs text-slate-600 font-semibold">Flight Delay</div>
-                  <div className="text-base sm:text-lg font-black text-emerald-600">Free Waiting</div>
+                  <div className="text-base sm:text-lg font-black text-emerald-700">Free Waiting</div>
                 </div>
               </div>
 
@@ -233,7 +233,7 @@ export default function RajkotToHirasarAirportPage() {
                   href={formatWhatsAppRoute({ from: 'Rajkot', to: 'Hirasar Airport', fare: '₹699' })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 sm:px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition transform hover:-translate-y-0.5 text-center min-h-[48px]"
+                  className="px-5 sm:px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition transform hover:-translate-y-0.5 text-center min-h-[48px]"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>WhatsApp Booking</span>
@@ -296,7 +296,7 @@ export default function RajkotToHirasarAirportPage() {
                     <span className="text-xs text-slate-600 font-semibold">{v.capacity}</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-base font-black text-emerald-600 block">{v.dropFare}</span>
+                    <span className="text-base font-black text-emerald-700 block">{v.dropFare}</span>
                     <span className="text-[11px] font-bold text-slate-600">{v.roundFare}</span>
                   </div>
                 </div>
@@ -304,7 +304,7 @@ export default function RajkotToHirasarAirportPage() {
                   href={formatWhatsAppRouteCar({ from: 'Rajkot', to: 'Hirasar Airport', car: v.car, fare: v.dropFare })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition min-h-[42px]"
+                  className="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition min-h-[42px]"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span>Book {v.shortName} via WhatsApp</span>
@@ -332,14 +332,14 @@ export default function RajkotToHirasarAirportPage() {
                     <span>Maruti Swift Dzire / Aura (AC)</span>
                   </td>
                   <td className="p-4">4 + 1 Driver</td>
-                  <td className="p-4 font-bold text-emerald-600">₹699 Flat</td>
+                  <td className="p-4 font-bold text-emerald-700">₹699 Flat</td>
                   <td className="p-4 font-bold text-slate-900">₹1,399 Both Ways</td>
                   <td className="p-4 text-center">
                     <a
                       href={formatWhatsAppRouteCar({ from: 'Rajkot', to: 'Hirasar Airport', car: 'Maruti Swift Dzire', fare: '₹699' })}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-block"
+                      className="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white font-bold text-xs inline-block"
                     >
                       Book Now
                     </a>
@@ -351,14 +351,14 @@ export default function RajkotToHirasarAirportPage() {
                     <span>Maruti Ertiga (SUV)</span>
                   </td>
                   <td className="p-4">6 + 1 Driver</td>
-                  <td className="p-4 font-bold text-emerald-600">₹1,199 Flat</td>
+                  <td className="p-4 font-bold text-emerald-700">₹1,199 Flat</td>
                   <td className="p-4 font-bold text-slate-900">₹2,299 Both Ways</td>
                   <td className="p-4 text-center">
                     <a
                       href={formatWhatsAppRouteCar({ from: 'Rajkot', to: 'Hirasar Airport', car: 'Maruti Ertiga', fare: '₹1,199' })}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-block"
+                      className="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white font-bold text-xs inline-block"
                     >
                       Book Now
                     </a>
@@ -370,14 +370,14 @@ export default function RajkotToHirasarAirportPage() {
                     <span>Toyota Innova Crysta</span>
                   </td>
                   <td className="p-4">7 + 1 Driver</td>
-                  <td className="p-4 font-bold text-emerald-600">₹1,799 Flat</td>
+                  <td className="p-4 font-bold text-emerald-700">₹1,799 Flat</td>
                   <td className="p-4 font-bold text-slate-900">₹3,499 Both Ways</td>
                   <td className="p-4 text-center">
                     <a
                       href={formatWhatsAppRouteCar({ from: 'Rajkot', to: 'Hirasar Airport', car: 'Toyota Innova Crysta', fare: '₹1,799' })}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-block"
+                      className="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white font-bold text-xs inline-block"
                     >
                       Book Now
                     </a>

@@ -69,11 +69,11 @@ export default function FaqSection() {
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-xs font-bold uppercase tracking-wider mb-3 sm:mb-4">
-            <HelpCircle className="w-4 h-4 text-amber-600" />
+            <HelpCircle className="w-4 h-4 text-amber-700" />
             <span>Got Questions?</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Frequently Asked <span className="text-amber-600">Questions</span>
+            Frequently Asked <span className="text-amber-700">Questions</span>
           </h2>
           <p className="text-sm sm:text-base text-slate-600 mt-2.5 sm:mt-3 leading-relaxed">
             Quick, transparent answers about outstation taxi fares, airport drops, and car rental with driver in Gujarat.
@@ -109,7 +109,7 @@ export default function FaqSection() {
                   </span>
                   <ChevronDown
                     className={`w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-200 shrink-0 text-slate-600 ${
-                      isOpen ? 'rotate-180 text-amber-600' : ''
+                      isOpen ? 'rotate-180 text-amber-700' : ''
                     }`}
                   />
                 </button>
@@ -137,7 +137,7 @@ export default function FaqSection() {
               href={`tel:${SITE_CONFIG.phoneE164}`}
               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-950 text-xs font-bold hover:bg-slate-100 transition shadow-sm w-full sm:w-auto whitespace-nowrap min-h-[42px]"
             >
-              <PhoneCall className="w-4 h-4 text-amber-600 shrink-0" />
+              <PhoneCall className="w-4 h-4 text-amber-700 shrink-0" />
               <span>{SITE_CONFIG.phoneDisplay}</span>
             </a>
             <a

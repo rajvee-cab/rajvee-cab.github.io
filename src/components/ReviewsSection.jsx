@@ -165,7 +165,7 @@ export default function ReviewsSection() {
             <span>Verified Customer Feedback</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Trusted by Over <span className="text-amber-600">15,000+ Travelers</span> Across Gujarat
+            Trusted by Over <span className="text-amber-700">15,000+ Travelers</span> Across Gujarat
           </h2>
           <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
             Real experiences from corporate professionals, families, and daily highway commuters.
@@ -196,13 +196,13 @@ export default function ReviewsSection() {
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-semibold text-slate-700">
             <span className="inline-flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-full">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" /> 100% Verified Chauffeurs
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" /> 100% Verified Chauffeurs
             </span>
             <span className="inline-flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-full">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" /> Transparent Per KM Tariffs
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" /> Transparent Per KM Tariffs
             </span>
             <span className="inline-flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-full">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" /> Transparent Corporate Billing
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" /> Transparent Corporate Billing
             </span>
           </div>
         </div>
@@ -276,19 +276,23 @@ export default function ReviewsSection() {
           {/* Slider Navigation Arrows */}
           <div className="flex items-center justify-between mt-6">
             {/* Dots Pagination */}
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-0.5">
               {Array.from({ length: maxIndex + 1 }).map((_, dotIdx) => (
                 <button
                   key={dotIdx}
                   type="button"
                   onClick={() => setCurrentIndex(dotIdx)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    currentIndex === dotIdx
-                      ? 'w-6 bg-amber-500'
-                      : 'w-2 bg-slate-300 hover:bg-slate-400'
-                  }`}
+                  className="min-w-[28px] min-h-[28px] flex items-center justify-center cursor-pointer"
                   aria-label={`Go to slide ${dotIdx + 1}`}
-                />
+                >
+                  <span
+                    className={`block h-2 rounded-full transition-all duration-300 ${
+                      currentIndex === dotIdx
+                        ? 'w-6 bg-amber-600'
+                        : 'w-2 bg-slate-300 hover:bg-slate-400'
+                    }`}
+                  />
+                </button>
               ))}
             </div>
 

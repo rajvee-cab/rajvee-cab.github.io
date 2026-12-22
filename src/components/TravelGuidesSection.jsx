@@ -66,11 +66,11 @@ export default function TravelGuidesSection() {
                 {/* Key Facts Pill */}
                 <div className="p-3 bg-slate-900 rounded-xl border border-slate-800/80 space-y-1 text-xs text-slate-300">
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500">Distance:</span>
+                    <span className="text-slate-400">Distance:</span>
                     <span className="font-bold text-white">{post.keyFacts.distance}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500">Driving Time:</span>
+                    <span className="text-slate-400">Driving Time:</span>
                     <span className="font-bold text-white">{post.keyFacts.drivingTime}</span>
                   </div>
                 </div>
@@ -78,7 +78,7 @@ export default function TravelGuidesSection() {
 
               <div className="p-6 pt-0 border-t border-slate-900 mt-2">
                 <div className="flex items-center justify-between pt-4">
-                  <span className="text-[11px] text-slate-500 font-medium">
+                  <span className="text-[11px] text-slate-400 font-medium">
                     {post.publishedDate}
                   </span>
                   <Link

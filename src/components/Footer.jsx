@@ -92,8 +92,8 @@ export default function Footer() {
                 href={formatWhatsAppGeneral('WhatsApp Desk Support')}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Chat with Rajvee Cab WhatsApp desk"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600/20 text-emerald-400 border border-emerald-600/40 text-xs font-bold hover:bg-emerald-600/30 transition"
+                aria-label="WhatsApp Desk — Chat with Rajvee Cab"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-700/20 text-emerald-400 border border-emerald-600/40 text-xs font-bold hover:bg-emerald-700/30 transition"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>WhatsApp Desk</span>
@@ -321,7 +321,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
           <p className="m-0">
             © {new Date().getFullYear()} <span className="text-slate-300 font-semibold">Rajvee Cab</span>. All Rights Reserved.
           </p>

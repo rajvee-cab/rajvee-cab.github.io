@@ -123,7 +123,7 @@ export default function CityHubDetails({
                     </span>
                   </div>
                   <div className="text-right shrink-0">
-                    <span className="text-sm font-black text-emerald-600 block">
+                    <span className="text-sm font-black text-emerald-700 block">
                       {v.outstationRate}
                     </span>
                   </div>
@@ -137,7 +137,7 @@ export default function CityHubDetails({
                   })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition min-h-[42px]"
+                  className="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition min-h-[42px]"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span>Book {v.shortName} in {cityName}</span>
@@ -166,10 +166,10 @@ export default function CityHubDetails({
                       <span>{v.car}</span>
                     </td>
                     <td className="p-4">{v.category}</td>
-                    <td className="p-4 font-bold text-emerald-600">{v.outstationRate}</td>
+                    <td className="p-4 font-bold text-emerald-700">{v.outstationRate}</td>
                     <td className="p-4 text-xs font-semibold text-slate-700">
                       <span className="inline-flex items-center gap-1">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                         {v.oneWayNote}
                       </span>
                     </td>
@@ -182,7 +182,7 @@ export default function CityHubDetails({
                         })}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-block transition"
+                        className="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white font-bold text-xs inline-block transition"
                       >
                         Book Now
                       </a>
@@ -229,7 +229,7 @@ export default function CityHubDetails({
                     </div>
                   </div>
                   <div className="flex items-center justify-between pt-2.5 border-t border-slate-200/80 text-xs">
-                    <span className="font-black text-emerald-600">From {route.fares.sedan}</span>
+                    <span className="font-black text-emerald-700">From {route.fares.sedan}</span>
                     <span className="text-slate-600 group-hover:text-amber-700 font-bold inline-flex items-center gap-0.5">
                       View <ChevronRight className="w-3.5 h-3.5" />
                     </span>
@@ -303,7 +303,7 @@ export default function CityHubDetails({
                   href={formatWhatsAppCity(cityName)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase tracking-wider transition"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold uppercase tracking-wider transition"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span>Book {cityName} Cab on WhatsApp</span>

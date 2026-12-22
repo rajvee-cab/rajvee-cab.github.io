@@ -66,7 +66,7 @@ export default function ConnectedRoutesSilo({ currentSlug = '' }) {
                 </div>
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="font-bold text-emerald-400">{c.fare}</span>
-                  <span className="text-slate-500 group-hover:text-slate-300 transition flex items-center gap-0.5">
+                  <span className="text-slate-400 group-hover:text-slate-200 transition flex items-center gap-0.5">
                     View <ChevronRight className="w-3 h-3" />
                   </span>
                 </div>

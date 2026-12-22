@@ -57,7 +57,7 @@ export default function WhyUsSection() {
                 key={idx}
                 className="p-5 sm:p-8 rounded-2xl bg-white border border-slate-200 hover:border-amber-500 shadow-sm hover:shadow-md transition duration-300 hover:-translate-y-1"
               >
-                <div className="w-14 h-14 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mb-6">
+                <div className="w-14 h-14 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 mb-6">
                   <Icon className="w-7 h-7" />
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 mb-2">

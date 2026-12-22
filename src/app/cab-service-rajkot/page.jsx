@@ -144,12 +144,12 @@ export default function RajkotCabPage() {
             
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs sm:text-sm font-bold mb-4 sm:mb-6 max-w-full truncate">
-                <MapPin className="w-4 h-4 text-amber-600 shrink-0" />
+                <MapPin className="w-4 h-4 text-amber-700 shrink-0" />
                 <span className="truncate">Rajkot Main Headquarters - 24x7 Cab & Car Rental</span>
               </div>
 
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-slate-900 mb-4 sm:mb-6">
-                Best Cab Service & <span className="text-amber-600">Car Rental in Rajkot</span>
+                Best Cab Service & <span className="text-amber-700">Car Rental in Rajkot</span>
               </h1>
 
               <p className="text-sm sm:text-base lg:text-lg text-slate-600 mb-6 sm:mb-8 leading-relaxed">
@@ -157,12 +157,12 @@ export default function RajkotCabPage() {
               </p>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 mb-6 sm:mb-8 text-[11px] sm:text-xs font-bold text-slate-700">
-                <div className="flex items-center gap-1.5 bg-white p-2 sm:p-2.5 rounded-xl border border-slate-200 shadow-sm"><CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" /> <span className="truncate">Greenland Chokdi</span></div>
-                <div className="flex items-center gap-1.5 bg-white p-2 sm:p-2.5 rounded-xl border border-slate-200 shadow-sm"><CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" /> <span className="truncate">Hirasar Airport</span></div>
-                <div className="flex items-center gap-1.5 bg-white p-2 sm:p-2.5 rounded-xl border border-slate-200 shadow-sm"><CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" /> <span className="truncate">Kalawad Road</span></div>
-                <div className="flex items-center gap-1.5 bg-white p-2 sm:p-2.5 rounded-xl border border-slate-200 shadow-sm"><CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" /> <span className="truncate">150ft Ring Road</span></div>
-                <div className="flex items-center gap-1.5 bg-white p-2 sm:p-2.5 rounded-xl border border-slate-200 shadow-sm"><CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" /> <span className="truncate">Somnath-Dwarka</span></div>
-                <div className="flex items-center gap-1.5 bg-white p-2 sm:p-2.5 rounded-xl border border-slate-200 shadow-sm"><CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" /> <span className="truncate">Ahmedabad Drops</span></div>
+                <div className="flex items-center gap-1.5 bg-white p-2 sm:p-2.5 rounded-xl border border-slate-200 shadow-sm"><CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 shrink-0" /> <span className="truncate">Greenland Chokdi</span></div>
+                <div className="flex items-center gap-1.5 bg-white p-2 sm:p-2.5 rounded-xl border border-slate-200 shadow-sm"><CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 shrink-0" /> <span className="truncate">Hirasar Airport</span></div>
+                <div className="flex items-center gap-1.5 bg-white p-2 sm:p-2.5 rounded-xl border border-slate-200 shadow-sm"><CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 shrink-0" /> <span className="truncate">Kalawad Road</span></div>
+                <div className="flex items-center gap-1.5 bg-white p-2 sm:p-2.5 rounded-xl border border-slate-200 shadow-sm"><CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 shrink-0" /> <span className="truncate">150ft Ring Road</span></div>
+                <div className="flex items-center gap-1.5 bg-white p-2 sm:p-2.5 rounded-xl border border-slate-200 shadow-sm"><CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 shrink-0" /> <span className="truncate">Somnath-Dwarka</span></div>
+                <div className="flex items-center gap-1.5 bg-white p-2 sm:p-2.5 rounded-xl border border-slate-200 shadow-sm"><CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 shrink-0" /> <span className="truncate">Ahmedabad Drops</span></div>
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -177,7 +177,7 @@ export default function RajkotCabPage() {
                   href={formatWhatsAppCity('Rajkot')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition min-h-[48px]"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition min-h-[48px]"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>WhatsApp Inquiry</span>
@@ -197,7 +197,7 @@ export default function RajkotCabPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
             <div className="p-5 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 bg-slate-50 hover:border-amber-500 transition">
-              <Plane className="w-8 h-8 sm:w-10 sm:h-10 text-amber-600 mb-3 sm:mb-4" />
+              <Plane className="w-8 h-8 sm:w-10 sm:h-10 text-amber-700 mb-3 sm:mb-4" />
               <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 mb-2">Hirasar Airport Taxi</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 24x7 fixed-fare transfers to and from Rajkot Hirasar International Airport. Never miss a flight with our punctuality guarantee.
@@ -205,7 +205,7 @@ export default function RajkotCabPage() {
             </div>
 
             <div className="p-5 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 bg-slate-50 hover:border-amber-500 transition">
-              <Train className="w-8 h-8 sm:w-10 sm:h-10 text-amber-600 mb-3 sm:mb-4" />
+              <Train className="w-8 h-8 sm:w-10 sm:h-10 text-amber-700 mb-3 sm:mb-4" />
               <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 mb-2">Railway Station Pickup</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Direct transfers from Rajkot Junction and Bhaktinagar Station with generous luggage assistance and clean AC sedans.
@@ -213,7 +213,7 @@ export default function RajkotCabPage() {
             </div>
 
             <div className="p-5 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 bg-slate-50 hover:border-amber-500 transition">
-              <Building2 className="w-8 h-8 sm:w-10 sm:h-10 text-amber-600 mb-3 sm:mb-4" />
+              <Building2 className="w-8 h-8 sm:w-10 sm:h-10 text-amber-700 mb-3 sm:mb-4" />
               <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 mb-2">Greenland Chokdi Hub</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Centrally stationed cabs on National Highway for rapid departures to Morbi, Jamnagar, Junagadh, and Ahmedabad.

@@ -68,7 +68,7 @@ export default function GujaratNetworkSection() {
             <span>State-Wide Network</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Serving Every Corner of <span className="text-amber-600">Gujarat</span>
+            Serving Every Corner of <span className="text-amber-700">Gujarat</span>
           </h2>
           <p className="text-base text-slate-600 mt-2.5 leading-relaxed">
             From Saurashtra to South Gujarat, North Gujarat to sacred pilgrimage routes — verified drivers and doorstep pickup wherever you are.
@@ -123,7 +123,7 @@ export default function GujaratNetworkSection() {
                   <Link
                     href={city.link || '/routes/'}
                     prefetch={false}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-slate-900 hover:text-amber-600 transition"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-slate-900 hover:text-amber-700 transition"
                     title={`View taxi & cab services in ${city.name}`}
                   >
                     <span>Explore Cabs</span>
@@ -134,7 +134,7 @@ export default function GujaratNetworkSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Book cab pickup in ${city.name} on WhatsApp`}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-800 transition"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     <span>WhatsApp</span>
@@ -159,7 +159,7 @@ export default function GujaratNetworkSection() {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
             <a
               href={`tel:${SITE_CONFIG.phoneE164}`}
-              aria-label={`Call Rajvee Cab at ${SITE_CONFIG.phoneDisplay}`}
+              aria-label={`Call ${SITE_CONFIG.phoneDisplay} — Rajvee Cab`}
               className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white text-slate-950 text-xs font-bold hover:bg-slate-100 transition shadow-sm text-center"
             >
               Call {SITE_CONFIG.phoneDisplay}
@@ -168,7 +168,7 @@ export default function GujaratNetworkSection() {
               href={formatWhatsAppGeneral('Gujarat Doorstep Pickup')}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Chat with Rajvee Cab Gujarat WhatsApp support"
+              aria-label="WhatsApp Support — Chat with Rajvee Cab Gujarat"
               className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold hover:bg-amber-400 transition shadow-sm text-center"
             >
               WhatsApp Support

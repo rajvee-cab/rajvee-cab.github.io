@@ -226,13 +226,13 @@ export default function BlogPostPage({ params }) {
               {post.keyFacts.sedanFare && (
                 <div>
                   <span className="text-slate-400 block text-[11px] font-bold uppercase">Sedan AC Fare</span>
-                  <span className="font-extrabold text-amber-600 text-sm sm:text-base">{post.keyFacts.sedanFare}</span>
+                  <span className="font-extrabold text-amber-700 text-sm sm:text-base">{post.keyFacts.sedanFare}</span>
                 </div>
               )}
               {post.keyFacts.suvFare && (
                 <div>
                   <span className="text-slate-400 block text-[11px] font-bold uppercase">Ertiga SUV Fare</span>
-                  <span className="font-extrabold text-emerald-600 text-sm sm:text-base">{post.keyFacts.suvFare}</span>
+                  <span className="font-extrabold text-emerald-700 text-sm sm:text-base">{post.keyFacts.suvFare}</span>
                 </div>
               )}
               {post.keyFacts.bestTimeToVisit && (
@@ -247,13 +247,13 @@ export default function BlogPostPage({ params }) {
           {/* Highlights Box */}
           <div className="bg-amber-50/60 rounded-2xl border border-amber-200/70 p-6 mb-10">
             <h3 className="text-sm font-bold text-amber-900 uppercase tracking-wider mb-3 flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-amber-600" />
+              <ShieldCheck className="w-4 h-4 text-amber-700" />
               <span>Key Route Highlights</span>
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
               {post.highlights.map((h, i) => (
                 <li key={i} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                   <span>{h}</span>
                 </li>
               ))}
@@ -299,7 +299,7 @@ export default function BlogPostPage({ params }) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow hover:bg-emerald-500 transition"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 text-white font-bold text-xs shadow hover:bg-emerald-500 transition"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Instant WhatsApp Booking</span>
@@ -346,14 +346,14 @@ export default function BlogPostPage({ params }) {
                     <span className="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-amber-700">
                       {r.name}
                     </span>
-                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-1 transition shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-amber-700 group-hover:translate-x-1 transition shrink-0" />
                   </Link>
                 ))}
               </div>
               <div className="mt-5 text-center">
                 <Link
                   href="/routes/"
-                  className="text-xs font-extrabold text-amber-600 hover:text-amber-700 transition inline-flex items-center gap-1"
+                  className="text-xs font-extrabold text-amber-700 hover:text-amber-700 transition inline-flex items-center gap-1"
                 >
                   <span>Explore all 500+ Gujarat commercial routes directory</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -366,7 +366,7 @@ export default function BlogPostPage({ params }) {
           <div className="mt-8 text-center">
             <Link
               href="/blog/"
-              className="text-xs sm:text-sm font-bold text-slate-600 hover:text-amber-600 transition inline-flex items-center gap-1.5"
+              className="text-xs sm:text-sm font-bold text-slate-600 hover:text-amber-700 transition inline-flex items-center gap-1.5"
             >
               <span>← Back to all Gujarat Travel Guides</span>
             </Link>

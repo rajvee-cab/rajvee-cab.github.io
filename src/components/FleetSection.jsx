@@ -91,7 +91,7 @@ export default function FleetSection() {
                 </div>
 
                 <div className="p-4 sm:p-5">
-                  <span className="text-[11px] sm:text-xs font-bold text-amber-600 uppercase tracking-wider block mb-1">
+                  <span className="text-[11px] sm:text-xs font-bold text-amber-700 uppercase tracking-wider block mb-1">
                     {car.category}
                   </span>
                   <h3 className="text-base sm:text-lg font-extrabold text-slate-900 mb-2">

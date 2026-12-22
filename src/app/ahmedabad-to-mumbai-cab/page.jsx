@@ -115,12 +115,12 @@ export default function AhmedabadToMumbaiPage() {
             
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs sm:text-sm font-bold mb-4 sm:mb-6 max-w-full truncate">
-                <ArrowRightLeft className="w-4 h-4 text-amber-600 shrink-0" />
+                <ArrowRightLeft className="w-4 h-4 text-amber-700 shrink-0" />
                 <span className="truncate">Interstate Highway Express - 24x7 Reliable Journey</span>
               </div>
 
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-slate-900 mb-4 sm:mb-6">
-                Ahmedabad to Mumbai <span className="text-amber-600">Cab & Airport Taxi</span>
+                Ahmedabad to Mumbai <span className="text-amber-700">Cab & Airport Taxi</span>
               </h1>
 
               <p className="text-sm sm:text-base lg:text-lg text-slate-600 mb-6 sm:mb-8 leading-relaxed">
@@ -138,11 +138,11 @@ export default function AhmedabadToMumbaiPage() {
                 </div>
                 <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
                   <div className="text-[11px] sm:text-xs text-slate-500 font-semibold">Sedan Fare</div>
-                  <div className="text-base sm:text-lg font-black text-amber-600">₹7,499 Onwards</div>
+                  <div className="text-base sm:text-lg font-black text-amber-700">₹7,499 Onwards</div>
                 </div>
                 <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
                   <div className="text-[11px] sm:text-xs text-slate-500 font-semibold">Return Charge</div>
-                  <div className="text-base sm:text-lg font-black text-emerald-600">₹0 (Zero)</div>
+                  <div className="text-base sm:text-lg font-black text-emerald-700">₹0 (Zero)</div>
                 </div>
               </div>
 
@@ -158,7 +158,7 @@ export default function AhmedabadToMumbaiPage() {
                   href={formatWhatsAppRoute({ from: 'Ahmedabad', to: 'Mumbai', fare: '₹7,499' })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition min-h-[48px]"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition min-h-[48px]"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>WhatsApp Booking</span>

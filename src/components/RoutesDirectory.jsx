@@ -175,7 +175,7 @@ export default function RoutesDirectory() {
                         <Link
                           href={`/${route.slug}/`}
                           prefetch={false}
-                          className="group-hover:text-amber-600 transition"
+                          className="group-hover:text-amber-700 transition"
                         >
                           <h3 className="text-base sm:text-lg font-black text-slate-900 leading-snug m-0 flex items-center gap-1.5 flex-wrap">
                             <span>{route.origin}</span>
@@ -207,7 +207,7 @@ export default function RoutesDirectory() {
                           <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
                             Sedan (Dzire/Aura)
                           </span>
-                          <span className="text-base font-black text-emerald-600">
+                          <span className="text-base font-black text-emerald-700">
                             {sedanFare}
                           </span>
                         </div>
@@ -237,7 +237,7 @@ export default function RoutesDirectory() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Book ${route.origin} to ${route.destination} cab on WhatsApp`}
-                        className="p-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center justify-center min-h-[40px] min-w-[40px] shadow-sm"
+                        className="p-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white transition flex items-center justify-center min-h-[40px] min-w-[40px] shadow-sm"
                         title="Book via WhatsApp"
                       >
                         <MessageCircle className="w-4 h-4" />

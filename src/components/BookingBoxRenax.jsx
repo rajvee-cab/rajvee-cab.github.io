@@ -111,7 +111,7 @@ export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop 
       {/* Header */}
       <div className="mb-3 sm:mb-4">
         <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-1">
-          <Zap className="w-3 h-3 text-amber-600" />
+          <Zap className="w-3 h-3 text-amber-700" />
           <span>Quick Fare & Booking</span>
         </div>
         <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight m-0">
@@ -171,7 +171,7 @@ export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop 
             <button
               type="button"
               onClick={handleSwap}
-              className="w-7 h-7 rounded-full bg-white border border-slate-300 shadow-sm text-slate-600 hover:text-amber-600 flex items-center justify-center transition active:rotate-180 cursor-pointer"
+              className="w-8 h-8 rounded-full bg-white border border-slate-300 shadow-sm text-slate-600 hover:text-amber-700 flex items-center justify-center transition active:rotate-180 cursor-pointer"
               title="Swap pickup and drop"
               aria-label="Swap pickup and drop cities"
             >
@@ -185,7 +185,7 @@ export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop 
               Destination / Drop City
             </label>
             <div className="relative">
-              <Navigation className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-600" />
+              <Navigation className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-700" />
               <input
                 id="bookingDrop"
                 name="drop"
@@ -208,29 +208,29 @@ export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop 
         </datalist>
 
         {/* Quick Route Shortcuts for Mobile */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-          <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Quick:</span>
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <span className="text-[10px] text-slate-600 font-bold uppercase tracking-wider">Quick:</span>
           <button
             type="button"
             onClick={() => { setPickup('Rajkot'); setDrop('Ahmedabad'); }}
-            aria-label="Set route from Rajkot to Ahmedabad"
-            className="text-[10px] font-semibold bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 px-2 py-0.5 rounded-md border border-slate-200 transition cursor-pointer"
+            aria-label="Rajkot ➔ Ahmd — Quick fill Rajkot to Ahmedabad route"
+            className="text-[11px] font-semibold bg-slate-100 hover:bg-amber-100 text-slate-800 hover:text-amber-900 px-2.5 py-1.5 min-h-[28px] rounded-md border border-slate-200 transition cursor-pointer"
           >
             Rajkot ➔ Ahmd
           </button>
           <button
             type="button"
             onClick={() => { setPickup('Rajkot City'); setDrop('Rajkot Hirasar Airport'); }}
-            aria-label="Set route to Rajkot Hirasar Airport"
-            className="text-[10px] font-semibold bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 px-2 py-0.5 rounded-md border border-slate-200 transition cursor-pointer"
+            aria-label="Hirasar Airport — Quick fill Rajkot to Hirasar Airport route"
+            className="text-[11px] font-semibold bg-slate-100 hover:bg-amber-100 text-slate-800 hover:text-amber-900 px-2.5 py-1.5 min-h-[28px] rounded-md border border-slate-200 transition cursor-pointer"
           >
             Hirasar Airport
           </button>
           <button
             type="button"
             onClick={() => { setPickup('Ahmedabad'); setDrop('Surat'); }}
-            aria-label="Set route from Ahmedabad to Surat"
-            className="text-[10px] font-semibold bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 px-2 py-0.5 rounded-md border border-slate-200 transition cursor-pointer"
+            aria-label="Ahmd ➔ Surat — Quick fill Ahmedabad to Surat route"
+            className="text-[11px] font-semibold bg-slate-100 hover:bg-amber-100 text-slate-800 hover:text-amber-900 px-2.5 py-1.5 min-h-[28px] rounded-md border border-slate-200 transition cursor-pointer"
           >
             Ahmd ➔ Surat
           </button>
@@ -301,7 +301,7 @@ export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop 
               name="phone"
               type="tel"
               inputMode="tel"
-              autoComplete="tel tel-national"
+              autoComplete="tel"
               autoCapitalize="off"
               autoCorrect="off"
               maxLength={10}
@@ -331,7 +331,7 @@ export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop 
         </div>
 
         <div className="flex items-center justify-center gap-1.5 text-[10px] sm:text-[11px] font-semibold text-slate-600 pt-0.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
           <span>No prepayment required • Direct payment to driver</span>
         </div>
 

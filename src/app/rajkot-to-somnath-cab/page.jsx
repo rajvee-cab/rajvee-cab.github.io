@@ -216,9 +216,9 @@ export default function RajkotToSomnathPage() {
           
           {/* Breadcrumb Navigation */}
           <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6 font-medium">
-            <Link href="/" className="hover:text-amber-600 transition">Home</Link>
+            <Link href="/" className="hover:text-amber-700 transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <Link href="/routes/" className="hover:text-amber-600 transition">Routes</Link>
+            <Link href="/routes/" className="hover:text-amber-700 transition">Routes</Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
             <span className="text-amber-700 font-bold">Rajkot to Somnath Cab</span>
           </nav>
@@ -227,13 +227,13 @@ export default function RajkotToSomnathPage() {
             
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs sm:text-sm font-bold mb-4 sm:mb-6 max-w-full truncate">
-                <Sun className="w-4 h-4 text-amber-600 shrink-0" />
+                <Sun className="w-4 h-4 text-amber-700 shrink-0" />
                 <span className="truncate">Sacred Jyotirlinga Pilgrim Highway - 24x7 Guaranteed Dispatch</span>
               </div>
 
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-slate-900 mb-4 sm:mb-6">
                 Rajkot to Somnath <br />
-                <span className="text-amber-600">Cab & One-Way Taxi</span>
+                <span className="text-amber-700">Cab & One-Way Taxi</span>
               </h1>
 
               <p className="text-sm sm:text-base lg:text-lg text-slate-600 mb-6 sm:mb-8 leading-relaxed font-normal">
@@ -252,7 +252,7 @@ export default function RajkotToSomnathPage() {
                 </div>
                 <div>
                   <span className="block text-[10px] sm:text-xs text-slate-600 font-semibold">Starting One-Way</span>
-                  <span className="text-sm sm:text-base lg:text-lg font-black text-emerald-600">From ₹2,499</span>
+                  <span className="text-sm sm:text-base lg:text-lg font-black text-emerald-700">From ₹2,499</span>
                 </div>
               </div>
 
@@ -274,7 +274,7 @@ export default function RajkotToSomnathPage() {
                   href={formatWhatsAppRoute({ from: 'Rajkot', to: 'Somnath', fare: '₹2,499' })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition min-h-[48px]"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition min-h-[48px]"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>Book via WhatsApp</span>
@@ -336,7 +336,7 @@ export default function RajkotToSomnathPage() {
                     <span className="text-xs text-slate-600 font-semibold">{v.capacity}</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-base font-black text-emerald-600 block">{v.fare}</span>
+                    <span className="text-base font-black text-emerald-700 block">{v.fare}</span>
                     <span className="text-[11px] font-bold text-slate-600">{v.rate}</span>
                   </div>
                 </div>
@@ -344,7 +344,7 @@ export default function RajkotToSomnathPage() {
                   href={formatWhatsAppRouteCar({ from: 'Rajkot', to: 'Somnath', car: v.car, fare: v.fare })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition min-h-[42px]"
+                  className="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition min-h-[42px]"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span>Book {v.shortName} via WhatsApp</span>
@@ -372,14 +372,14 @@ export default function RajkotToSomnathPage() {
                     <span>Maruti Swift Dzire / Aura</span>
                   </td>
                   <td className="p-4">4 + 1 Driver</td>
-                  <td className="p-4 font-bold text-emerald-600">₹2,499 - ₹2,700</td>
+                  <td className="p-4 font-bold text-emerald-700">₹2,499 - ₹2,700</td>
                   <td className="p-4 font-bold text-slate-900">₹11 / KM</td>
                   <td className="p-4 text-center">
                     <a
                       href={formatWhatsAppRouteCar({ from: 'Rajkot', to: 'Somnath', car: 'Maruti Swift Dzire', fare: '₹2,499 - ₹2,700' })}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-block"
+                      className="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white font-bold text-xs inline-block"
                     >
                       Book Now
                     </a>
@@ -391,14 +391,14 @@ export default function RajkotToSomnathPage() {
                     <span>Maruti Ertiga (SUV)</span>
                   </td>
                   <td className="p-4">6 + 1 Driver</td>
-                  <td className="p-4 font-bold text-emerald-600">₹3,600 - ₹3,900</td>
+                  <td className="p-4 font-bold text-emerald-700">₹3,600 - ₹3,900</td>
                   <td className="p-4 font-bold text-slate-900">₹14 / KM</td>
                   <td className="p-4 text-center">
                     <a
                       href={formatWhatsAppRouteCar({ from: 'Rajkot', to: 'Somnath', car: 'Maruti Ertiga', fare: '₹3,600 - ₹3,900' })}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-block"
+                      className="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white font-bold text-xs inline-block"
                     >
                       Book Now
                     </a>
@@ -410,14 +410,14 @@ export default function RajkotToSomnathPage() {
                     <span>Toyota Innova Crysta</span>
                   </td>
                   <td className="p-4">7 + 1 Driver</td>
-                  <td className="p-4 font-bold text-emerald-600">₹4,800 - ₹5,200</td>
+                  <td className="p-4 font-bold text-emerald-700">₹4,800 - ₹5,200</td>
                   <td className="p-4 font-bold text-slate-900">₹18 / KM</td>
                   <td className="p-4 text-center">
                     <a
                       href={formatWhatsAppRouteCar({ from: 'Rajkot', to: 'Somnath', car: 'Toyota Innova Crysta', fare: '₹4,800 - ₹5,200' })}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-block"
+                      className="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white font-bold text-xs inline-block"
                     >
                       Book Now
                     </a>
@@ -523,13 +523,13 @@ export default function RajkotToSomnathPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="bg-amber-50/50 p-6 rounded-2xl border border-amber-200 shadow-sm">
               <h3 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-amber-600" />
+                <MapPin className="w-4 h-4 text-amber-700" />
                 <span>Rajkot Pickup Zones (24x7)</span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-slate-700">
                 {rajkotPickupAreas.map((area, i) => (
                   <div key={i} className="flex items-center gap-2 p-2 rounded-lg bg-white border border-slate-200/70">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                     <span className="truncate">{area}</span>
                   </div>
                 ))}
@@ -538,13 +538,13 @@ export default function RajkotToSomnathPage() {
 
             <div className="bg-emerald-50/50 p-6 rounded-2xl border border-emerald-200 shadow-sm">
               <h3 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-emerald-600" />
+                <MapPin className="w-4 h-4 text-emerald-700" />
                 <span>Somnath & Veraval Drop Points</span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-slate-700">
                 {somnathDropAreas.map((area, i) => (
                   <div key={i} className="flex items-center gap-2 p-2 rounded-lg bg-white border border-slate-200/70">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                     <span className="truncate">{area}</span>
                   </div>
                 ))}
@@ -574,22 +574,22 @@ export default function RajkotToSomnathPage() {
               <tbody className="divide-y divide-slate-200 text-slate-700">
                 <tr>
                   <td className="p-3.5 sm:p-4 font-bold text-slate-900">Doorstep Pickup</td>
-                  <td className="p-3.5 sm:p-4 font-bold text-emerald-600">Yes, from your home in Rajkot</td>
+                  <td className="p-3.5 sm:p-4 font-bold text-emerald-700">Yes, from your home in Rajkot</td>
                   <td className="p-3.5 sm:p-4">Travel to Shastri Maidan bus station</td>
                 </tr>
                 <tr className="bg-slate-50">
                   <td className="p-3.5 sm:p-4 font-bold text-slate-900">Travel Time</td>
-                  <td className="p-3.5 sm:p-4 font-bold text-emerald-600">3.5 Hours direct</td>
+                  <td className="p-3.5 sm:p-4 font-bold text-emerald-700">3.5 Hours direct</td>
                   <td className="p-3.5 sm:p-4">5.5+ Hours with numerous stops</td>
                 </tr>
                 <tr>
                   <td className="p-3.5 sm:p-4 font-bold text-slate-900">Virpur Temple Stop</td>
-                  <td className="p-3.5 sm:p-4 font-bold text-emerald-600">Custom stop for family darshan</td>
+                  <td className="p-3.5 sm:p-4 font-bold text-emerald-700">Custom stop for family darshan</td>
                   <td className="p-3.5 sm:p-4">Not possible</td>
                 </tr>
                 <tr className="bg-slate-50">
                   <td className="p-3.5 sm:p-4 font-bold text-slate-900">Senior Citizens & Luggage</td>
-                  <td className="p-3.5 sm:p-4 font-bold text-emerald-600">100% comfortable, boot space</td>
+                  <td className="p-3.5 sm:p-4 font-bold text-emerald-700">100% comfortable, boot space</td>
                   <td className="p-3.5 sm:p-4">Crowded, difficult with elderly</td>
                 </tr>
               </tbody>
@@ -635,7 +635,7 @@ export default function RajkotToSomnathPage() {
                 href={formatWhatsAppGeneral('Rajkot to Somnath Pilgrim Cab Inquiry')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase tracking-wider transition"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold uppercase tracking-wider transition"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>Inquire on WhatsApp</span>

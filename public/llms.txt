@@ -1,58 +1,54 @@
-# Rajvee Cab - Gujarat Cab & Taxi Service
+# Rajvee Cab
 
-> Rajvee Cab is Gujarat's premier 24x7 cab and outstation taxi service, headquartered at Greenland Chokdi, Rajkot. Specializing in affordable one-way drops with ZERO return fare, round-trip intercity cabs, and reliable 24x7 airport transfers for Rajkot Hirasar International Airport and Ahmedabad SVPI Airport.
+> Rajvee Cab is Gujarat's 24x7 outstation cab and car rental service headquartered at Greenland Chokdi, Rajkot, offering one-way drops with zero return fare, round-trip taxis, and airport transfers for Rajkot Hirasar Airport (HSR) and Ahmedabad SVPI Airport (AMD).
 
-## Quick Facts
 - Business Name: Rajvee Cab (also known as Rajvee Travels)
-- Primary Phone: +91 82383 83222 (Call & WhatsApp 24x7)
-- Headquarters Address: Greenland Chokdi, Rajkot, Gujarat 360003, India
-- Hours: Open 24 Hours, 7 Days a Week, 365 Days a Year
-- Official Website: https://rajveecab.in/
-- Service Coverage: All 33 districts of Gujarat including Rajkot, Ahmedabad, Surat, Vadodara, Gandhinagar, Jamnagar, Bhavnagar, Junagadh, Morbi, Somnath, Dwarka, Bhuj, Statue of Unity, and Mumbai.
+- Primary Phone & WhatsApp: [+91 82383 83222](tel:+918238383222)
+- Email: [rajveecab@gmail.com](mailto:rajveecab@gmail.com)
+- Headquarters: Greenland Chokdi, National Highway 27, Rajkot, Gujarat 360003, India
+- Hours: Open 24x7 across all 33 districts of Gujarat
 
-## Fleet & Rates
-- Swift Dzire / Hyundai Aura (Sedan, 4+1): ₹11 - ₹12 / KM. Ideal for airport drops, couples, and small families.
-- Maruti Ertiga (SUV, 6+1): ₹14 - ₹15 / KM. Ideal for family vacations, groups, and outstation trips.
-- Toyota Innova Crysta (Premium SUV, 7+1): ₹18 - ₹20 / KM. Ideal for VIP corporate travel, executive transfers, and long luxury tours.
+## Fleet & Per-KM Rates
 
-## Core Services
-- One-Way Outstation Drops: Pay only for one-sided kilometers. Zero return fare.
-- 24x7 Airport Transfers: Punctual pickups and drops for Rajkot Hirasar Airport (HSR) and Ahmedabad Airport (AMD) with free flight tracking.
-- Round-Trip & Saurashtra Pilgrimage Tours: Dedicated chauffeurs for Somnath Jyotirlinga, Dwarka Dham, Gir National Park, and Statue of Unity.
-- Local City Rentals: Flexible hourly packages for business, hospital visits, and events in Rajkot.
+- [Fleet & Tariffs](https://rajveecab.in/#cars): Swift Dzire / Hyundai Aura (4+1 AC Sedan) at ₹11–₹12/KM; Maruti Ertiga (6+1 SUV) at ₹14–₹15/KM; Toyota Innova Crysta (7+1 Luxury SUV) at ₹18–₹20/KM.
+- [Core Taxi Services](https://rajveecab.in/#services): One-way intercity drops (zero return fare), 24x7 airport transfers, corporate executive rentals, Saurashtra pilgrimage tours, and local hourly packages.
+- [All 500+ Gujarat Routes Directory](https://rajveecab.in/routes/): Complete searchable directory of intercity one-way and round-trip taxi routes in Gujarat.
 
-## Major Popular Routes
-- Rajkot to Ahmedabad Cab: https://rajveecab.in/rajkot-to-ahmedabad-cab/ (Starting ₹2,299 - ₹2,500)
-- Rajkot to Hirasar Airport Cab: https://rajveecab.in/rajkot-to-hirasar-airport-cab/ (₹699 Fixed)
-- Rajkot to Surat Cab: https://rajveecab.in/rajkot-to-surat-cab/ (Starting ₹4,699)
-- Rajkot to Vadodara Cab: https://rajveecab.in/rajkot-to-vadodara-cab/
-- Rajkot to Somnath Cab: https://rajveecab.in/rajkot-to-somnath-cab/ (Starting ₹2,499)
-- Rajkot to Dwarka Cab: https://rajveecab.in/rajkot-to-dwarka-cab/ (Starting ₹2,899)
-- Rajkot to Jamnagar Cab: https://rajveecab.in/rajkot-to-jamnagar-cab/
-- Rajkot to Morbi Cab: https://rajveecab.in/rajkot-to-morbi-cab/
-- Ahmedabad to Surat Cab: https://rajveecab.in/ahmedabad-to-surat-cab/
-- Ahmedabad to Vadodara Cab: https://rajveecab.in/ahmedabad-to-vadodara-cab/
-- Ahmedabad to Statue of Unity Cab: https://rajveecab.in/ahmedabad-to-statue-of-unity-cab/
-- Ahmedabad to Mumbai Cab: https://rajveecab.in/ahmedabad-to-mumbai-cab/
-- Surat to Mumbai Cab: https://rajveecab.in/surat-to-mumbai-cab/
+## Popular Highway Routes
 
-## City Service Pages
-- Cab Service in Rajkot: https://rajveecab.in/cab-service-rajkot/
-- Cab Service in Ahmedabad: https://rajveecab.in/cab-service-ahmedabad/
-- Cab Service in Surat: https://rajveecab.in/cab-service-surat/
-- Cab Service in Vadodara: https://rajveecab.in/cab-service-vadodara/
-- Cab Service in Gandhinagar: https://rajveecab.in/cab-service-gandhinagar/
-- Cab Service in Jamnagar: https://rajveecab.in/cab-service-jamnagar/
-- Cab Service in Morbi: https://rajveecab.in/cab-service-morbi/
-- Cab Service in Bhavnagar: https://rajveecab.in/cab-service-bhavnagar/
-- Cab Service in Junagadh: https://rajveecab.in/cab-service-junagadh/
-- Cab Service in Bhuj: https://rajveecab.in/cab-service-bhuj/
-- Cab Service in Somnath: https://rajveecab.in/cab-service-somnath/
-- Cab Service in Dwarka: https://rajveecab.in/cab-service-dwarka/
+- [Rajkot to Ahmedabad Cab](https://rajveecab.in/rajkot-to-ahmedabad-cab/): 215 KM via NH-47, AC Sedan starting ₹2,299–₹2,500.
+- [Rajkot to Hirasar Airport Cab](https://rajveecab.in/rajkot-to-hirasar-airport-cab/): 30 KM, fixed ₹699 AC Sedan transfer 24x7.
+- [Rajkot to Surat Cab](https://rajveecab.in/rajkot-to-surat-cab/): One-way AC Sedan starting ₹4,699.
+- [Rajkot to Vadodara Cab](https://rajveecab.in/rajkot-to-vadodara-cab/): Direct NH-47 / NE-1 one-way highway cab.
+- [Rajkot to Somnath Cab](https://rajveecab.in/rajkot-to-somnath-cab/): Jyotirlinga pilgrimage cab starting ₹2,499.
+- [Rajkot to Dwarka Cab](https://rajveecab.in/rajkot-to-dwarka-cab/): Dwarkadhish tour & one-way drop starting ₹2,899.
+- [Rajkot to Jamnagar Cab](https://rajveecab.in/rajkot-to-jamnagar-cab/): Highway cab for Jamnagar & Reliance Greens.
+- [Rajkot to Morbi Cab](https://rajveecab.in/rajkot-to-morbi-cab/): Ceramic hub & Hirasar Airport direct taxi.
+- [Ahmedabad to Surat Cab](https://rajveecab.in/ahmedabad-to-surat-cab/): Express highway one-way taxi via NE-1 & NH-48.
+- [Ahmedabad to Vadodara Cab](https://rajveecab.in/ahmedabad-to-vadodara-cab/): Fast Expressway (NE-1) cab transfer.
+- [Ahmedabad to Statue of Unity Cab](https://rajveecab.in/ahmedabad-to-statue-of-unity-cab/): Kevadia day-trip and weekend tour taxi.
+- [Ahmedabad to Mumbai Cab](https://rajveecab.in/ahmedabad-to-mumbai-cab/): Intercity & Mumbai Airport (BOM) chauffeur cab.
+- [Surat to Mumbai Cab](https://rajveecab.in/surat-to-mumbai-cab/): NH-48 door-to-door outstation & airport taxi.
 
-## Booking & Contact
-- Instant Phone Booking: +91 82383 83222
-- Instant WhatsApp Booking: https://wa.me/918238383222
-- Official Facebook: https://www.facebook.com/rajveecab/
-- Official Instagram: https://www.instagram.com/rajveecab/
-- Full AI Knowledge Base: https://rajveecab.in/llms-full.txt
+## City Service Hubs
+
+- [Cab Service in Rajkot](https://rajveecab.in/cab-service-rajkot/): Main headquarters, Greenland Chokdi & Hirasar Airport dispatch.
+- [Cab Service in Ahmedabad](https://rajveecab.in/cab-service-ahmedabad/): SVPI Airport T1/T2, SG Highway, Prahlad Nagar & Kalupur pickups.
+- [Cab Service in Surat](https://rajveecab.in/cab-service-surat/): Adajan, Vesu, Varachha & Surat Airport cabs.
+- [Cab Service in Vadodara](https://rajveecab.in/cab-service-vadodara/): Alkapuri, Gotri & Statue of Unity corridor taxis.
+- [Cab Service in Gandhinagar](https://rajveecab.in/cab-service-gandhinagar/): GIFT City, Infocity & capital sector rides.
+- [Cab Service in Jamnagar](https://rajveecab.in/cab-service-jamnagar/): Motikhavdi refinery, airport & city cabs.
+- [Cab Service in Morbi](https://rajveecab.in/cab-service-morbi/): Sanala Road, ceramic industrial zone & airport transfers.
+- [Cab Service in Bhavnagar](https://rajveecab.in/cab-service-bhavnagar/): City, airport & Palitana taxi service.
+- [Cab Service in Junagadh](https://rajveecab.in/cab-service-junagadh/): Girnar Ropeway & Sasan Gir safari cabs.
+- [Cab Service in Bhuj](https://rajveecab.in/cab-service-bhuj/): Kutch, White Rann, Mandvi & Kandla taxis.
+- [Cab Service in Somnath](https://rajveecab.in/cab-service-somnath/): Somnath Temple, Veraval & Diu transfers.
+- [Cab Service in Dwarka](https://rajveecab.in/cab-service-dwarka/): Dwarkadhish Temple, Beyt Dwarka & Nageshwar cabs.
+
+## Optional
+
+- [Full AI Knowledge Base (llms-full.txt)](https://rajveecab.in/llms-full.txt): Detailed fleet specs, verified route fares, Q&A, and booking guidelines.
+- [Gujarat Travel Guides & Blog](https://rajveecab.in/blog/): Detailed highway travel itineraries and airport transfer guides.
+- [Instant WhatsApp Booking](https://wa.me/918238383222): 24x7 live dispatch desk on WhatsApp.
+- [Rajvee Cab Facebook](https://www.facebook.com/rajveecab/): Official Facebook page.
+- [Rajvee Cab Instagram](https://www.instagram.com/rajveecab/): Official Instagram profile.

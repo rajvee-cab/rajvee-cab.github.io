@@ -161,10 +161,11 @@ export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'A
         {/* Pickup & Drop with Swap Button */}
         <div className="relative space-y-2.5 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-3">
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0" /> Pickup Location
+            <label htmlFor="bfPickup" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-amber-700 shrink-0" /> Pickup Location
             </label>
             <input
+              id="bfPickup"
               type="text"
               list="cities-list"
               value={pickup}
@@ -180,7 +181,7 @@ export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'A
             <button
               type="button"
               onClick={handleSwap}
-              className="w-7 h-7 rounded-full bg-white border border-slate-300 shadow-sm text-slate-600 hover:text-amber-600 flex items-center justify-center transition active:rotate-180 cursor-pointer"
+              className="w-8 h-8 rounded-full bg-white border border-slate-300 shadow-sm text-slate-600 hover:text-amber-700 flex items-center justify-center transition active:rotate-180 cursor-pointer"
               title="Swap pickup and drop"
               aria-label="Swap pickup and drop locations"
             >
@@ -189,10 +190,11 @@ export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'A
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-              <Navigation className="w-3.5 h-3.5 text-emerald-600 shrink-0" /> Drop Location
+            <label htmlFor="bfDrop" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+              <Navigation className="w-3.5 h-3.5 text-emerald-700 shrink-0" /> Drop Location
             </label>
             <input
+              id="bfDrop"
               type="text"
               list="cities-list"
               value={drop}
@@ -213,10 +215,11 @@ export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'A
         {/* Date and Car Selection */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-slate-500 shrink-0" /> Journey Date
+            <label htmlFor="bfDate" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 text-slate-600 shrink-0" /> Journey Date
             </label>
             <input
+              id="bfDate"
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
@@ -226,10 +229,11 @@ export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'A
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-              <Car className="w-3.5 h-3.5 text-slate-500 shrink-0" /> Vehicle Model
+            <label htmlFor="bfCar" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+              <Car className="w-3.5 h-3.5 text-slate-600 shrink-0" /> Vehicle Model
             </label>
             <select
+              id="bfCar"
               value={carType}
               onChange={(e) => setCarType(e.target.value)}
               className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm font-semibold text-slate-800 bg-white"
@@ -263,7 +267,7 @@ export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'A
             type="tel"
             id="phone"
             name="phone"
-            autoComplete="tel tel-national"
+            autoComplete="tel"
             inputMode="tel"
             autoCapitalize="off"
             autoCorrect="off"
@@ -285,7 +289,7 @@ export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'A
         {/* Submit */}
         <button
           type="submit"
-          className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition min-h-[48px]"
+          className="w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-emerald-700/20 transition min-h-[48px]"
         >
           <Send className="w-4 h-4 shrink-0" />
           <span>Get Quote & Book via WhatsApp</span>

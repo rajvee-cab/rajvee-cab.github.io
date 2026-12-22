@@ -176,7 +176,7 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
                 <a
                   href={`tel:${SITE_CONFIG.phoneE164}`}
-                  aria-label={`Call Rajvee Cab at ${SITE_CONFIG.phoneDisplay}`}
+                  aria-label={`Call: ${SITE_CONFIG.phoneDisplay} — Rajvee Cab`}
                   className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2 whitespace-nowrap min-h-[48px]"
                 >
                   <Phone className="w-4 h-4 shrink-0" />
@@ -186,7 +186,7 @@ export default function HomePage() {
                   href={formatWhatsAppGeneral('Outstation & Airport Cab')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Chat with Rajvee Cab on WhatsApp"
+                  aria-label="WhatsApp Inquiry — Chat with Rajvee Cab"
                   className="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-slate-700 bg-slate-900/90 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center gap-2 whitespace-nowrap min-h-[48px]"
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -249,7 +249,7 @@ export default function HomePage() {
               </div>
               
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Your Dedicated Travel Partner Across <span className="text-amber-600">Rajkot & All Gujarat</span>
+                Your Dedicated Travel Partner Across <span className="text-amber-700">Rajkot & All Gujarat</span>
               </h2>
 
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
@@ -278,7 +278,7 @@ export default function HomePage() {
                   href={formatWhatsAppGeneral('Rajvee Cab Services & Corporate Booking')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Inquire about Rajvee Cab services on WhatsApp"
+                  aria-label="Inquire on WhatsApp — Rajvee Cab services"
                   className="inline-flex items-center gap-2 px-5 py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider transition"
                 >
                   <span>Inquire on WhatsApp</span>
@@ -314,7 +314,7 @@ export default function HomePage() {
               <span>Car Rental &amp; Taxi Fleet</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Car Rental Options &amp; <span className="text-amber-600">Transparent Tariffs</span>
+              Car Rental Options &amp; <span className="text-amber-700">Transparent Tariffs</span>
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
               Rent Swift Dzire, Maruti Ertiga, or Innova Crysta with experienced driver. All cars commercially registered, air-conditioned &amp; sanitized.
@@ -347,7 +347,7 @@ export default function HomePage() {
                     <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1">
                       {car.name}
                     </h3>
-                    <p className="text-sm sm:text-base font-black text-amber-600 mb-2.5">
+                    <p className="text-sm sm:text-base font-black text-amber-700 mb-2.5">
                       {car.rate}
                     </p>
 
@@ -370,7 +370,7 @@ export default function HomePage() {
                     href={formatWhatsAppCar({ name: car.name, category: car.category, rate: car.rate })}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Rent or Book ${car.name} on WhatsApp`}
+                    aria-label={`Rent / Book ${car.name.split(' ')[0]} ${car.name.split(' ')[1] || ''} — ${car.name} on WhatsApp`}
                     className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition duration-150"
                   >
                     <span>Rent / Book {car.name.split(' ')[0]} {car.name.split(' ')[1] || ''}</span>
@@ -393,7 +393,7 @@ export default function HomePage() {
               <span>Mobility Services</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Comprehensive <span className="text-amber-600">Travel Solutions</span>
+              Comprehensive <span className="text-amber-700">Travel Solutions</span>
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
               Designed for individual commuters, corporate business delegations, and family vacations.
@@ -408,7 +408,7 @@ export default function HomePage() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xl sm:text-2xl font-black text-amber-600 font-mono">
+                    <span className="text-xl sm:text-2xl font-black text-amber-700 font-mono">
                       {srv.num}
                     </span>
                     <div className="w-2 h-2 rounded-full bg-amber-500"></div>
@@ -425,8 +425,8 @@ export default function HomePage() {
                   href={formatWhatsAppGeneral(srv.title)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Inquire about ${srv.title} on WhatsApp`}
-                  className="text-xs font-bold text-slate-900 hover:text-amber-600 flex items-center gap-1 transition pt-2 border-t border-slate-200/60"
+                  aria-label={`Inquire Now — ${srv.title} on WhatsApp`}
+                  className="text-xs font-bold text-slate-900 hover:text-amber-700 flex items-center gap-1 transition pt-2 border-t border-slate-200/60"
                 >
                   <span>Inquire Now</span>
                   <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
@@ -471,7 +471,7 @@ export default function HomePage() {
               href={formatWhatsAppGeneral('Immediate Cab Dispatch')}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Book cab via WhatsApp"
+              aria-label="Book via WhatsApp — Rajvee Cab"
               className="w-full sm:w-auto sm:min-w-[220px] px-6 sm:px-8 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2.5 whitespace-nowrap min-h-[50px]"
             >
               <MessageCircle className="w-4 h-4 shrink-0" />
@@ -479,7 +479,7 @@ export default function HomePage() {
             </a>
             <a
               href={`tel:${SITE_CONFIG.phoneE164}`}
-              aria-label={`Call Rajvee Cab at ${SITE_CONFIG.phoneDisplay}`}
+              aria-label={`Call: ${SITE_CONFIG.phoneDisplay} — Rajvee Cab`}
               className="w-full sm:w-auto sm:min-w-[220px] px-6 sm:px-8 py-3.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center gap-2.5 whitespace-nowrap min-h-[50px]"
             >
               <Phone className="w-4 h-4 text-amber-400 shrink-0" />

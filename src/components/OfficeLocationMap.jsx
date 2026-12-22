@@ -126,8 +126,7 @@ export default function OfficeLocationMap() {
               />
             ) : (
               <div
-                onClick={() => setIsLoaded(true)}
-                className="w-full h-full min-h-[350px] p-6 flex flex-col items-center justify-center text-center cursor-pointer group relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900"
+                className="w-full h-full min-h-[350px] p-6 flex flex-col items-center justify-center text-center group relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900"
               >
                 {/* Visual road grid backdrop */}
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
