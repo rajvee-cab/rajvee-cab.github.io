@@ -2,7 +2,12 @@
  * Generates clean, professional, and readable WhatsApp inquiry URLs for Rajvee Cab
  */
 
-const RAJVEE_PHONE = '919737872972';
+import { getActiveSiteSettings } from '@/utils/siteRuntime';
+
+function getWhatsAppBaseUrl() {
+  const active = getActiveSiteSettings();
+  return `https://wa.me/${active.whatsappDigits}`;
+}
 
 export function formatWhatsAppBooking({
   tripType = 'One Way',
@@ -29,7 +34,7 @@ export function formatWhatsAppBooking({
   parts.push('');
   parts.push('Hello Rajvee Cab! Please share the best fare quote and confirm cab availability. Thank you!');
 
-  return `https://wa.me/${RAJVEE_PHONE}?text=${encodeURIComponent(parts.join('\n'))}`;
+  return `${getWhatsAppBaseUrl()}?text=${encodeURIComponent(parts.join('\n'))}`;
 }
 
 export function formatWhatsAppRoute({ from, to, fare = '' }) {
@@ -47,7 +52,7 @@ export function formatWhatsAppRoute({ from, to, fare = '' }) {
   parts.push('');
   parts.push(`Hello! I want to inquire about a cab from ${from} to ${to}. Please share available car options and final rate.`);
 
-  return `https://wa.me/${RAJVEE_PHONE}?text=${encodeURIComponent(parts.join('\n'))}`;
+  return `${getWhatsAppBaseUrl()}?text=${encodeURIComponent(parts.join('\n'))}`;
 }
 
 export function formatWhatsAppCar({ name, category = '', rate = '' }) {
@@ -64,7 +69,7 @@ export function formatWhatsAppCar({ name, category = '', rate = '' }) {
   parts.push('');
   parts.push(`Hello! I want to book ${name}. Please confirm availability and share fare details.`);
 
-  return `https://wa.me/${RAJVEE_PHONE}?text=${encodeURIComponent(parts.join('\n'))}`;
+  return `${getWhatsAppBaseUrl()}?text=${encodeURIComponent(parts.join('\n'))}`;
 }
 
 export function formatWhatsAppCity(cityName) {
@@ -77,7 +82,7 @@ export function formatWhatsAppCity(cityName) {
     `Hello Rajvee Cab! I need a cab in/from ${cityName}. Please share available routes and fare details.`,
   ];
 
-  return `https://wa.me/${RAJVEE_PHONE}?text=${encodeURIComponent(parts.join('\n'))}`;
+  return `${getWhatsAppBaseUrl()}?text=${encodeURIComponent(parts.join('\n'))}`;
 }
 
 export function formatWhatsAppGeneral(purpose = 'Cab Booking') {
@@ -88,7 +93,7 @@ export function formatWhatsAppGeneral(purpose = 'Cab Booking') {
     'Please connect me with your 24x7 booking desk.',
   ];
 
-  return `https://wa.me/${RAJVEE_PHONE}?text=${encodeURIComponent(parts.join('\n'))}`;
+  return `${getWhatsAppBaseUrl()}?text=${encodeURIComponent(parts.join('\n'))}`;
 }
 
 export function formatWhatsAppRouteCar({ from, to, car, fare = '' }) {
@@ -106,6 +111,6 @@ export function formatWhatsAppRouteCar({ from, to, car, fare = '' }) {
   parts.push('');
   parts.push(`Hello Rajvee Cab! I want to book a ${car} from ${from} to ${to}. Please confirm cab availability and total fare.`);
 
-  return `https://wa.me/${RAJVEE_PHONE}?text=${encodeURIComponent(parts.join('\n'))}`;
+  return `${getWhatsAppBaseUrl()}?text=${encodeURIComponent(parts.join('\n'))}`;
 }
 

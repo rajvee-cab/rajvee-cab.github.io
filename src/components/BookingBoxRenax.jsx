@@ -1,4 +1,5 @@
 'use client';
+import { SITE_CONFIG } from '@/config/site';
 import { useState, useEffect } from 'react';
 import { Send, MapPin, Navigation, Calendar, Car, Phone, ShieldCheck, Zap, ArrowUpDown, ChevronDown } from 'lucide-react';
 import { formatWhatsAppBooking } from '@/utils/whatsapp';
@@ -311,7 +312,7 @@ export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop 
                   localStorage.setItem('rajvee_user_phone', e.target.value);
                 } catch (_) {}
               }}
-              placeholder="e.g. 97378 72972 (Auto-fill ready)"
+              placeholder={`e.g. ${SITE_CONFIG.phoneShort} (Auto-fill ready)`}
               className="w-full pl-9 pr-3 py-2 sm:py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-semibold text-slate-900 outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition"
             />
           </div>

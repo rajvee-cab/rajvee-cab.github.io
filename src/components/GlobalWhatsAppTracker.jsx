@@ -2,16 +2,19 @@
 import { useEffect } from 'react';
 import { recordLeadToGoogleSheet } from '@/utils/leads';
 import { trackWhatsAppClick, trackCallClick } from '@/utils/analytics';
+import { syncDynamicSiteSettings } from '@/utils/siteRuntime';
 
 /**
- * Global Lead & Click Tracker for Rajvee Cab
- * Captures 100% of Phone Calls & WhatsApp clicks across the entire site
- * (Navbar, Hero, Fleet, Routes, City pages, Sticky Bar, Footer)
- * and automatically records each lead into Google Analytics 4 (click_to_call, click_to_whatsapp)
- * and Google Sheets in real time!
+ * Global Lead, Click & Dynamic Settings Tracker for Rajvee Cab
+ * Syncs dynamic phone/WhatsApp settings from Hostinger /api/settings.php (or local preview),
+ * captures 100% of Phone Calls & WhatsApp clicks across the entire site,
+ * and records each lead into GA4, Hostinger MySQL Backend, and Google Sheets!
  */
 export default function GlobalWhatsAppTracker() {
   useEffect(() => {
+    // Sync dynamic phone/WhatsApp/email overrides cleanly in background
+    syncDynamicSiteSettings();
+
     const handleDocumentClick = (e) => {
       // Find closest anchor tag clicked
       const anchor = e.target && e.target.closest ? e.target.closest('a') : null;
@@ -21,11 +24,20 @@ export default function GlobalWhatsAppTracker() {
       const btnLabel = (anchor.innerText || anchor.getAttribute('aria-label') || '').trim();
       const pageTitle = typeof document !== 'undefined' ? document.title.split('|')[0].trim() : '';
 
-      // 1. Match Phone Call links (tel:+919737872972)
+      // 1. Match Phone Call links (tel:...)
       if (href.startsWith('tel:')) {
         try {
           const source = btnLabel ? `${btnLabel} (${pageTitle || window.location.pathname})` : (pageTitle || 'Phone Button');
           trackCallClick(source);
+          recordLeadToGoogleSheet({
+            leadSource: 'Call',
+            tripType: `Call Click (${btnLabel ? btnLabel.slice(0, 30) : 'Phone'})`,
+            pickup: pageTitle || window.location.pathname || 'Rajkot',
+            drop: 'Direct Phone Call',
+            carType: 'Phone Inquiry',
+            contactNo: 'Direct Call Click',
+            pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+          });
         } catch (_) {}
         return;
       }
@@ -90,8 +102,9 @@ export default function GlobalWhatsAppTracker() {
             pickup = pageTitle;
           }
 
-          // 1. Record lead to Google Sheets (Google Excel)
+          // 1. Record lead to Hostinger Backend & Google Sheets
           recordLeadToGoogleSheet({
+            leadSource: 'WhatsApp',
             tripType,
             pickup,
             drop,

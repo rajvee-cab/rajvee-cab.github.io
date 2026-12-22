@@ -1,0 +1,10 @@
+# Security rules for Hostinger public_html/api/
+Options -Indexes
+
+<Files "config.php">
+  Require all denied
+</Files>
+
+<FilesMatch "\.(sql|md|log)$">
+  Require all denied
+</FilesMatch>

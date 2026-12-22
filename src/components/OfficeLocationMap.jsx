@@ -1,4 +1,5 @@
 'use client';
+import { SITE_CONFIG } from '@/config/site';
 import { useState } from 'react';
 import { MapPin, Phone, MessageCircle, Clock, Navigation, ExternalLink, Star, Layers } from 'lucide-react';
 import { formatWhatsAppGeneral } from '@/utils/whatsapp';
@@ -75,10 +76,10 @@ export default function OfficeLocationMap() {
                   <div>
                     <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Direct Helpline</span>
                     <a
-                      href="tel:+919737872972"
+                      href={`tel:${SITE_CONFIG.phoneE164}`}
                       className="text-sm font-extrabold text-amber-400 hover:text-amber-300 transition block mt-0.5"
                     >
-                      +91 97378 72972
+                      {SITE_CONFIG.phoneDisplay}
                     </a>
                   </div>
                 </div>

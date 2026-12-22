@@ -1,4 +1,5 @@
 'use client';
+import { SITE_CONFIG } from '@/config/site';
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Search, MapPin, ArrowRightLeft, Clock, Phone, MessageCircle, ChevronRight, Sparkles, Navigation, X } from 'lucide-react';
@@ -151,10 +152,10 @@ export default function RoutesDirectory() {
                   Clear Filters
                 </button>
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   className="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold uppercase tracking-wider hover:bg-amber-400 transition"
                 >
-                  Call +91 97378 72972
+                  Call {SITE_CONFIG.phoneDisplay}
                 </a>
               </div>
             </div>

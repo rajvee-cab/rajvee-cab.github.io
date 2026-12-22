@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import Image from 'next/image';
 import Link from 'next/link';
 import BookingBoxRenax from '@/components/BookingBoxRenax';
@@ -174,12 +175,12 @@ export default function HomePage() {
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
                 <a
-                  href="tel:+919737872972"
-                  aria-label="Call Rajvee Cab at +91 97378 72972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
+                  aria-label={`Call Rajvee Cab at ${SITE_CONFIG.phoneDisplay}`}
                   className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2 whitespace-nowrap min-h-[48px]"
                 >
                   <Phone className="w-4 h-4 shrink-0" />
-                  <span>Call: +91 97378 72972</span>
+                  <span>Call: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={formatWhatsAppGeneral('Outstation & Airport Cab')}
@@ -477,12 +478,12 @@ export default function HomePage() {
               <span>Book via WhatsApp</span>
             </a>
             <a
-              href="tel:+919737872972"
-              aria-label="Call Rajvee Cab at +91 97378 72972"
+              href={`tel:${SITE_CONFIG.phoneE164}`}
+              aria-label={`Call Rajvee Cab at ${SITE_CONFIG.phoneDisplay}`}
               className="w-full sm:w-auto sm:min-w-[220px] px-6 sm:px-8 py-3.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center gap-2.5 whitespace-nowrap min-h-[50px]"
             >
               <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Call: +91 97378 72972</span>
+              <span>Call: {SITE_CONFIG.phoneDisplay}</span>
             </a>
           </div>
         </div>

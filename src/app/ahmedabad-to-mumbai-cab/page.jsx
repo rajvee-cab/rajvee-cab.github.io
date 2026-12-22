@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
 import { formatWhatsAppRoute } from '@/utils/whatsapp';
@@ -5,7 +6,7 @@ import { Phone, MessageCircle, ArrowRightLeft, Clock, MapPin, CheckCircle2, Shie
 
 export const metadata = {
   alternates: {
-    canonical: 'https://rajvee-cab.github.io/ahmedabad-to-mumbai-cab/',
+    canonical: `${SITE_CONFIG.domain}/ahmedabad-to-mumbai-cab/`,
   },
   title: 'Ahmedabad to Mumbai Cab @ ₹8,499 | One-Way Taxi - Rajvee Cab',
   description: 'Book Ahmedabad to Mumbai Cab & Mumbai to Ahmedabad taxi with Rajvee Cab. Lowest one-way fare starting @ ₹7499. Clean AC Swift Dzire, Ertiga, and Innova Crysta. Direct drops to Mumbai Airport & South Bombay.',
@@ -23,11 +24,11 @@ export default function AhmedabadToMumbaiPage() {
     '@context': 'https://schema.org',
     '@type': 'TaxiService',
     name: 'Ahmedabad to Mumbai Cab Service - Rajvee Cab',
-    url: 'https://rajvee-cab.github.io/ahmedabad-to-mumbai-cab/',
+    url: `${SITE_CONFIG.domain}/ahmedabad-to-mumbai-cab/`,
     provider: {
       '@type': 'LocalBusiness',
       name: 'Rajvee Cab',
-      telephone: '+919737872972',
+      telephone: SITE_CONFIG.phoneE164,
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Ahmedabad',
@@ -47,9 +48,9 @@ export default function AhmedabadToMumbaiPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rajvee-cab.github.io/' },
-      { '@type': 'ListItem', position: 2, name: 'Routes', item: 'https://rajvee-cab.github.io/routes/' },
-      { '@type': 'ListItem', position: 3, name: 'Ahmedabad to Mumbai Cab', item: 'https://rajvee-cab.github.io/ahmedabad-to-mumbai-cab/' }
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Routes', item: `${SITE_CONFIG.domain}/routes/` },
+      { '@type': 'ListItem', position: 3, name: 'Ahmedabad to Mumbai Cab', item: `${SITE_CONFIG.domain}/ahmedabad-to-mumbai-cab/` }
     ]
   };
 
@@ -86,7 +87,7 @@ export default function AhmedabadToMumbaiPage() {
         name: 'How do I book a cab from Ahmedabad to Mumbai?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Instant booking is available by calling +91 97378 72972 or messaging on WhatsApp for immediate vehicle confirmation.'
+          text: `Instant booking is available by calling ${SITE_CONFIG.phoneDisplay} or messaging on WhatsApp for immediate vehicle confirmation.`
         }
       }
     ]
@@ -147,11 +148,11 @@ export default function AhmedabadToMumbaiPage() {
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-black text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition min-h-[48px]"
                 >
                   <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Call: +91 97378 72972</span>
+                  <span>Call: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={formatWhatsAppRoute({ from: 'Ahmedabad', to: 'Mumbai', fare: '₹7,499' })}

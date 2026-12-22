@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
 import { formatWhatsAppRoute } from '@/utils/whatsapp';
@@ -5,7 +6,7 @@ import { Phone, MessageCircle, Landmark, Clock, MapPin, CheckCircle2, ShieldChec
 
 export const metadata = {
   alternates: {
-    canonical: 'https://rajvee-cab.github.io/ahmedabad-to-statue-of-unity-cab/',
+    canonical: `${SITE_CONFIG.domain}/ahmedabad-to-statue-of-unity-cab/`,
   },
   title: 'Ahmedabad to Statue of Unity Cab @ ₹2,999 | One-Way Taxi - Rajvee Cab',
   description: 'Book Ahmedabad to Statue of Unity (Kevadia) Cab & same-day return tour with Rajvee Cab. Lowest fare starting @ ₹3299. Clean AC Swift Dzire, Ertiga, and Innova Crysta. Sightseeing waiting included.',
@@ -24,11 +25,11 @@ export default function AhmedabadToStatueOfUnityPage() {
     '@context': 'https://schema.org',
     '@type': 'TaxiService',
     name: 'Ahmedabad to Statue of Unity Cab Service - Rajvee Cab',
-    url: 'https://rajvee-cab.github.io/ahmedabad-to-statue-of-unity-cab/',
+    url: `${SITE_CONFIG.domain}/ahmedabad-to-statue-of-unity-cab/`,
     provider: {
       '@type': 'LocalBusiness',
       name: 'Rajvee Cab',
-      telephone: '+919737872972',
+      telephone: SITE_CONFIG.phoneE164,
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Ahmedabad',
@@ -48,9 +49,9 @@ export default function AhmedabadToStatueOfUnityPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rajvee-cab.github.io/' },
-      { '@type': 'ListItem', position: 2, name: 'Routes', item: 'https://rajvee-cab.github.io/routes/' },
-      { '@type': 'ListItem', position: 3, name: 'Ahmedabad to Statue of Unity Cab', item: 'https://rajvee-cab.github.io/ahmedabad-to-statue-of-unity-cab/' }
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Routes', item: `${SITE_CONFIG.domain}/routes/` },
+      { '@type': 'ListItem', position: 3, name: 'Ahmedabad to Statue of Unity Cab', item: `${SITE_CONFIG.domain}/ahmedabad-to-statue-of-unity-cab/` }
     ]
   };
 
@@ -87,7 +88,7 @@ export default function AhmedabadToStatueOfUnityPage() {
         name: 'How do I book a cab from Ahmedabad to Statue of Unity?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Instant booking is available by calling +91 97378 72972 or messaging on WhatsApp for immediate vehicle confirmation.'
+          text: `Instant booking is available by calling ${SITE_CONFIG.phoneDisplay} or messaging on WhatsApp for immediate vehicle confirmation.`
         }
       }
     ]
@@ -148,11 +149,11 @@ export default function AhmedabadToStatueOfUnityPage() {
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   className="px-5 sm:px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-black text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition transform hover:-translate-y-0.5 text-center"
                 >
                   <Phone className="w-4 h-4 text-amber-400" />
-                  <span>Call: +91 97378 72972</span>
+                  <span>Call: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={formatWhatsAppRoute({ from: 'Ahmedabad', to: 'Statue of Unity', fare: '₹3,299' })}

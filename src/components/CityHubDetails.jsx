@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import Link from 'next/link';
 import {
   Car,
@@ -73,7 +74,7 @@ export default function CityHubDetails({
 
   const resolvedQuickAnswer =
     quickAnswer ||
-    `Rajvee Cab provides 24x7 doorstep taxi service and car rental with driver in ${cityName}, Gujarat. One-way outstation AC Sedan cabs start at ₹11–₹12/KM, 6-seater Ertiga SUV at ₹14–₹15/KM, and Toyota Innova Crysta at ₹18–₹20/KM with zero return kilometer charges. Instant booking is available via +91 97378 72972 or WhatsApp.`;
+    `Rajvee Cab provides 24x7 doorstep taxi service and car rental with driver in ${cityName}, Gujarat. One-way outstation AC Sedan cabs start at ₹11–₹12/KM, 6-seater Ertiga SUV at ₹14–₹15/KM, and Toyota Innova Crysta at ₹18–₹20/KM with zero return kilometer charges. Instant booking is available via ${SITE_CONFIG.phoneDisplay} or WhatsApp.`;
 
   return (
     <>
@@ -292,11 +293,11 @@ export default function CityHubDetails({
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-black text-white text-xs font-bold uppercase tracking-wider transition"
                 >
                   <Phone className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Call +91 97378 72972</span>
+                  <span>Call {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={formatWhatsAppCity(cityName)}

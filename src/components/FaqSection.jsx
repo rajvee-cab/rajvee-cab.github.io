@@ -1,4 +1,5 @@
 'use client';
+import { SITE_CONFIG } from '@/config/site';
 import { useState } from 'react';
 import { ChevronDown, HelpCircle, PhoneCall, MessageCircle } from 'lucide-react';
 import { formatWhatsAppGeneral } from '@/utils/whatsapp';
@@ -22,7 +23,7 @@ const faqs = [
   },
   {
     q: 'How do I book a cab with Rajvee Cab?',
-    a: 'You can book instantly by calling our 24x7 desk at +91 97378 72972 or by sending a message on WhatsApp. Simply share your pickup location, drop city, travel date, and preferred car type. You will receive an immediate confirmation with driver and vehicle details.',
+    a: `You can book instantly by calling our 24x7 desk at ${SITE_CONFIG.phoneDisplay} or by sending a message on WhatsApp. Simply share your pickup location, drop city, travel date, and preferred car type. You will receive an immediate confirmation with driver and vehicle details.`,
   },
   {
     q: 'Which cars are available for outstation rental with driver?',
@@ -133,11 +134,11 @@ export default function FaqSection() {
           </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
             <a
-              href="tel:+919737872972"
+              href={`tel:${SITE_CONFIG.phoneE164}`}
               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-950 text-xs font-bold hover:bg-slate-100 transition shadow-sm w-full sm:w-auto whitespace-nowrap min-h-[42px]"
             >
               <PhoneCall className="w-4 h-4 text-amber-600 shrink-0" />
-              <span>+91 97378 72972</span>
+              <span>{SITE_CONFIG.phoneDisplay}</span>
             </a>
             <a
               href={formatWhatsAppGeneral('FAQ & Pricing Inquiry')}

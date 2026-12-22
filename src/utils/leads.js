@@ -1,11 +1,55 @@
 /**
- * Guaranteed Lead Capture to Google Sheets for Rajvee Cab
+ * Guaranteed Lead Capture for Rajvee Cab
+ * 1. Sends to Hostinger MySQL/PHP Backend (/api/leads.php)
+ * 2. Preserves backup recording to Google Sheets (Apps Script)
+ * 3. Stores local preview record in localStorage when testing on localhost/file
  * Uses navigator.sendBeacon with fetch keepalive fallback
- * Ensures leads are recorded even when WhatsApp opens immediately on mobile
  */
 
-const GOOGLE_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbwoaEXOm-0jOjo_4T_tcfg5slMBHE2XFTMOHLkPFBFe_n5BB2ZJnE99Qd7RmgIVIKiNMg/exec';
+import { SITE_CONFIG } from '@/config/site';
+import { LOCAL_LEADS_STORAGE_KEY } from '@/utils/siteRuntime';
+
+function sendToEndpoint(url, jsonBody, isSameOriginJson = false) {
+  if (!url) return;
+  try {
+    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+      const mime = isSameOriginJson ? 'application/json;charset=UTF-8' : 'text/plain;charset=UTF-8';
+      const blob = new Blob([jsonBody], { type: mime });
+      const sent = navigator.sendBeacon(url, blob);
+      if (sent) return;
+    }
+
+    if (typeof fetch === 'function') {
+      fetch(url, {
+        method: 'POST',
+        mode: isSameOriginJson ? 'cors' : 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': isSameOriginJson ? 'application/json;charset=UTF-8' : 'text/plain;charset=UTF-8' },
+        body: jsonBody,
+      }).catch(() => {});
+    }
+  } catch (_) {}
+}
+
+function saveLocalPreviewLead(enrichedPayload) {
+  if (typeof window === 'undefined') return;
+  try {
+    const host = window.location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1' || window.location.protocol === 'file:') {
+      const raw = window.localStorage.getItem(LOCAL_LEADS_STORAGE_KEY);
+      const list = raw ? JSON.parse(raw) : [];
+      list.unshift({
+        id: Date.now(),
+        status: 'New',
+        quotedFare: '',
+        driverName: '',
+        notes: '',
+        ...enrichedPayload,
+      });
+      window.localStorage.setItem(LOCAL_LEADS_STORAGE_KEY, JSON.stringify(list.slice(0, 200)));
+    }
+  } catch (_) {}
+}
 
 export function recordLeadToGoogleSheet(payload = {}) {
   try {
@@ -19,10 +63,21 @@ export function recordLeadToGoogleSheet(payload = {}) {
       payload.pageLink ||
       (typeof window !== 'undefined' ? window.location.href : '');
 
+    let utmSource = payload.utmSource || '';
+    let referrer = '';
+    if (typeof window !== 'undefined') {
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        utmSource = utmSource || sp.get('utm_source') || '';
+        referrer = typeof document !== 'undefined' ? document.referrer || '' : '';
+      } catch (_) {}
+    }
+
     const enrichedPayload = {
       timestamp:
         payload.timestamp ||
         new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+      leadSource: payload.leadSource || (payload.tripType?.startsWith('Call') ? 'Call' : payload.contactNo === 'WhatsApp Lead' ? 'WhatsApp' : 'Form'),
       tripType: payload.tripType || 'One Way',
       carType: payload.carType || 'Swift Dzire (Sedan 4+1)',
       pickup: payload.pickup || payload.from || 'Rajkot',
@@ -31,29 +86,20 @@ export function recordLeadToGoogleSheet(payload = {}) {
       contactNo: payload.contactNo || payload.phone || savedPhone || 'WhatsApp Lead',
       pageUrl: pageUrl,
       pageLink: pageUrl,
+      utmSource: utmSource || (referrer.includes('google') ? 'google' : referrer ? referrer : 'direct'),
     };
 
     const data = JSON.stringify(enrichedPayload);
 
-    // 1. sendBeacon guarantees delivery even when the browser opens WhatsApp or switches apps
-    if (
-      typeof navigator !== 'undefined' &&
-      typeof navigator.sendBeacon === 'function'
-    ) {
-      const blob = new Blob([data], { type: 'text/plain;charset=UTF-8' });
-      const sent = navigator.sendBeacon(GOOGLE_SCRIPT_URL, blob);
-      if (sent) return;
+    // 1. Hostinger PHP/MySQL Backend API
+    if (typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
+      sendToEndpoint(`${SITE_CONFIG.backendApiBase}/leads.php`, data, true);
     }
 
-    // 2. Fetch with keepalive: true as reliable fallback
-    if (typeof fetch === 'function') {
-      fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        keepalive: true,
-        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-        body: data,
-      }).catch(() => {});
-    }
+    // 2. Existing Google Sheets Apps Script Backup
+    sendToEndpoint(SITE_CONFIG.googleScriptUrl, data, false);
+
+    // 3. Local Admin Preview Store (only on localhost / local file review)
+    saveLocalPreviewLead(enrichedPayload);
   } catch (_) {}
 }

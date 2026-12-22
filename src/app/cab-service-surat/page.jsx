@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
 import CityHubDetails from '@/components/CityHubDetails';
@@ -7,10 +8,10 @@ import { Phone, MessageCircle, MapPin, CheckCircle2, Plane, Building2, Train } f
 
 export const metadata = {
   alternates: {
-    canonical: 'https://rajvee-cab.github.io/cab-service-surat/',
+    canonical: `${SITE_CONFIG.domain}/cab-service-surat/`,
   },
   title: 'Cab Service & Car Rental in Surat | Rent Taxi, Airport Cab & Car Hire - Rajvee Cab',
-  description: 'Book top-rated cab service & car rental in Surat with Rajvee Cab. Rent Dzire, Ertiga & Innova Crysta with driver. 24x7 local, Surat Airport & Mumbai drops. Call +91 97378 72972.',
+  description: `Book top-rated cab service & car rental in Surat with Rajvee Cab. Rent Dzire, Ertiga & Innova Crysta with driver. 24x7 local, Surat Airport & Mumbai drops. Call ${SITE_CONFIG.phoneDisplay}.`,
   keywords: [
     'cab service in Surat',
     'taxi service Surat',
@@ -33,12 +34,12 @@ export default function SuratCabPage() {
     '@type': 'TaxiService',
     name: 'Rajvee Cab Surat',
     serviceType: 'Cab Service, Taxi Booking, and Car Rental with Driver in Surat',
-    url: 'https://rajvee-cab.github.io/cab-service-surat/',
+    url: `${SITE_CONFIG.domain}/cab-service-surat/`,
     description: 'Premier 24x7 cab service and car rental with driver in Surat covering Surat Airport, Surat Railway Station, Varachha, Ring Road, Dumas, and outstation trips to Mumbai and Ahmedabad.',
     provider: {
       '@type': 'LocalBusiness',
       name: 'Rajvee Cab',
-      telephone: '+919737872972',
+      telephone: SITE_CONFIG.phoneE164,
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Surat',
@@ -67,9 +68,9 @@ export default function SuratCabPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rajvee-cab.github.io/' },
-      { '@type': 'ListItem', position: 2, name: 'Gujarat Cities', item: 'https://rajvee-cab.github.io/#coverage' },
-      { '@type': 'ListItem', position: 3, name: 'Cab Service in Surat', item: 'https://rajvee-cab.github.io/cab-service-surat/' }
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Gujarat Cities', item: `${SITE_CONFIG.domain}/#coverage` },
+      { '@type': 'ListItem', position: 3, name: 'Cab Service in Surat', item: `${SITE_CONFIG.domain}/cab-service-surat/` }
     ]
   };
 
@@ -82,7 +83,7 @@ export default function SuratCabPage() {
         name: 'How do I book a cab in Surat with Rajvee Cab?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Booking a cab in Surat is instantaneous. Simply call our 24x7 desk at +91 97378 72972 or message on WhatsApp. Share your pickup address, travel date, and destination for immediate chauffeur and vehicle details.'
+          text: `Booking a cab in Surat is instantaneous. Simply call our 24x7 desk at ${SITE_CONFIG.phoneDisplay} or message on WhatsApp. Share your pickup address, travel date, and destination for immediate chauffeur and vehicle details.`
         }
       },
       {
@@ -157,11 +158,11 @@ export default function SuratCabPage() {
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   className="px-5 sm:px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-black text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition transform hover:-translate-y-0.5 text-center"
                 >
                   <Phone className="w-4 h-4 text-amber-400" />
-                  <span>Call: +91 97378 72972</span>
+                  <span>Call: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={formatWhatsAppCity('Surat')}

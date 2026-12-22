@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
 import CityHubDetails from '@/components/CityHubDetails';
@@ -6,10 +7,10 @@ import { Phone, MessageCircle, MapPin, CheckCircle2, Landmark, Waves, Sun } from
 
 export const metadata = {
   alternates: {
-    canonical: 'https://rajvee-cab.github.io/cab-service-somnath/',
+    canonical: `${SITE_CONFIG.domain}/cab-service-somnath/`,
   },
   title: 'Cab Service in Somnath | Somnath Temple & Diu Taxi Booking - Rajvee Cab',
-  description: 'Book reliable cab service in Somnath with Rajvee Cab. Clean AC taxis for Somnath Mahadev Jyotirlinga, Veraval Railway Station, Diu Island, Sasan Gir Safari, and one-way drops to Rajkot and Ahmedabad. Call +91 97378 72972.',
+  description: `Book reliable cab service in Somnath with Rajvee Cab. Clean AC taxis for Somnath Mahadev Jyotirlinga, Veraval Railway Station, Diu Island, Sasan Gir Safari, and one-way drops to Rajkot and Ahmedabad. Call ${SITE_CONFIG.phoneDisplay}.`,
   keywords: [
     'cab service in Somnath',
     'taxi service Somnath',
@@ -27,12 +28,12 @@ export default function SomnathCabPage() {
     '@type': 'TaxiService',
     name: 'Rajvee Cab Somnath',
     serviceType: 'Cab and Taxi Service in Somnath',
-    url: 'https://rajvee-cab.github.io/cab-service-somnath/',
+    url: `${SITE_CONFIG.domain}/cab-service-somnath/`,
     description: 'Premier pilgrimage and coastal cab service in Somnath covering Somnath Mahadev Temple, Bhalka Tirth, Veraval, Diu, and Rajkot outstation highway travel.',
     provider: {
       '@type': 'LocalBusiness',
       name: 'Rajvee Cab',
-      telephone: '+919737872972',
+      telephone: SITE_CONFIG.phoneE164,
       address: {
       '@type': 'PostalAddress',
       addressLocality: 'Somnath',
@@ -56,9 +57,9 @@ export default function SomnathCabPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rajvee-cab.github.io/' },
-      { '@type': 'ListItem', position: 2, name: 'Gujarat Cities', item: 'https://rajvee-cab.github.io/#coverage' },
-      { '@type': 'ListItem', position: 3, name: 'Cab Service in Somnath', item: 'https://rajvee-cab.github.io/cab-service-somnath/' }
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Gujarat Cities', item: `${SITE_CONFIG.domain}/#coverage` },
+      { '@type': 'ListItem', position: 3, name: 'Cab Service in Somnath', item: `${SITE_CONFIG.domain}/cab-service-somnath/` }
     ]
   };
 
@@ -71,7 +72,7 @@ export default function SomnathCabPage() {
         name: 'How do I book a cab in Somnath with Rajvee Cab?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Booking a cab in Somnath is instantaneous. Simply call our 24x7 desk at +91 97378 72972 or message on WhatsApp. Share your pickup address, travel date, and destination for immediate chauffeur and vehicle details.'
+          text: `Booking a cab in Somnath is instantaneous. Simply call our 24x7 desk at ${SITE_CONFIG.phoneDisplay} or message on WhatsApp. Share your pickup address, travel date, and destination for immediate chauffeur and vehicle details.`
         }
       },
       {
@@ -146,11 +147,11 @@ export default function SomnathCabPage() {
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   className="px-5 sm:px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-black text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition transform hover:-translate-y-0.5 text-center"
                 >
                   <Phone className="w-4 h-4 text-amber-400" />
-                  <span>Call: +91 97378 72972</span>
+                  <span>Call: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={formatWhatsAppCity('Somnath')}

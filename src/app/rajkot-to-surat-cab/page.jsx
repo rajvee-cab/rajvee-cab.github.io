@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
 import { formatWhatsAppRoute } from '@/utils/whatsapp';
@@ -5,10 +6,10 @@ import { Phone, MessageCircle, ArrowRightLeft, Clock, MapPin, CheckCircle2, Shie
 
 export const metadata = {
   alternates: {
-    canonical: 'https://rajvee-cab.github.io/rajkot-to-surat-cab/',
+    canonical: `${SITE_CONFIG.domain}/rajkot-to-surat-cab/`,
   },
   title: 'Rajkot to Surat Cab @ ₹4,699 | One-Way Taxi - Rajvee Cab',
-  description: 'Book Rajkot to Surat Cab & Surat to Rajkot taxi with Rajvee Cab. Affordable one-way taxi fare. Clean AC Swift Dzire, Hyundai Aura, Ertiga, and Innova Crysta. Doorstep pickup 24x7. Call +91 97378 72972.',
+  description: `Book Rajkot to Surat Cab & Surat to Rajkot taxi with Rajvee Cab. Affordable one-way taxi fare. Clean AC Swift Dzire, Hyundai Aura, Ertiga, and Innova Crysta. Doorstep pickup 24x7. Call ${SITE_CONFIG.phoneDisplay}.`,
   keywords: [
     'Rajkot to Surat cab',
     'Rajkot to Surat taxi fare',
@@ -23,11 +24,11 @@ export default function RajkotToSuratPage() {
     '@context': 'https://schema.org',
     '@type': 'TaxiService',
     name: 'Rajkot to Surat Cab Service - Rajvee Cab',
-    url: 'https://rajvee-cab.github.io/rajkot-to-surat-cab/',
+    url: `${SITE_CONFIG.domain}/rajkot-to-surat-cab/`,
     provider: {
       '@type': 'LocalBusiness',
       name: 'Rajvee Cab',
-      telephone: '+919737872972',
+      telephone: SITE_CONFIG.phoneE164,
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Rajkot',
@@ -47,9 +48,9 @@ export default function RajkotToSuratPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rajvee-cab.github.io/' },
-      { '@type': 'ListItem', position: 2, name: 'Routes', item: 'https://rajvee-cab.github.io/routes/' },
-      { '@type': 'ListItem', position: 3, name: 'Rajkot to Surat Cab', item: 'https://rajvee-cab.github.io/rajkot-to-surat-cab/' }
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Routes', item: `${SITE_CONFIG.domain}/routes/` },
+      { '@type': 'ListItem', position: 3, name: 'Rajkot to Surat Cab', item: `${SITE_CONFIG.domain}/rajkot-to-surat-cab/` }
     ]
   };
 
@@ -86,7 +87,7 @@ export default function RajkotToSuratPage() {
         name: 'How do I book a cab from Rajkot to Surat?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Instant booking is available by calling +91 97378 72972 or messaging on WhatsApp for immediate vehicle confirmation.'
+          text: `Instant booking is available by calling ${SITE_CONFIG.phoneDisplay} or messaging on WhatsApp for immediate vehicle confirmation.`
         }
       }
     ]
@@ -147,11 +148,11 @@ export default function RajkotToSuratPage() {
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   className="px-5 sm:px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-black text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition transform hover:-translate-y-0.5 text-center"
                 >
                   <Phone className="w-4 h-4 text-amber-400" />
-                  <span>Call: +91 97378 72972</span>
+                  <span>Call: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={formatWhatsAppRoute({ from: 'Rajkot', to: 'Surat', fare: '₹4,699' })}

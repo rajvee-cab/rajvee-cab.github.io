@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -38,8 +39,8 @@ export async function generateMetadata({ params }) {
   if (!route) return {};
 
   const title = `${route.origin} to ${route.destination} Cab @ ${route.fares.sedan} | One Way Taxi - Rajvee Cab`;
-  const description = `Book verified ${route.origin} to ${route.destination} cab with Rajvee Cab starting @ ${route.fares.sedan}. AC Swift Dzire & Ertiga, zero return fare, doorstep pickup, 24x7 booking. Call/WhatsApp +91 97378 72972.`;
-  const canonical = `https://rajvee-cab.github.io/${route.slug}/`;
+  const description = `Book verified ${route.origin} to ${route.destination} cab with Rajvee Cab starting @ ${route.fares.sedan}. AC Swift Dzire & Ertiga, zero return fare, doorstep pickup, 24x7 booking. Call/WhatsApp ${SITE_CONFIG.phoneDisplay}.`;
+  const canonical = `${SITE_CONFIG.domain}/${route.slug}/`;
 
   return {
     title,
@@ -55,7 +56,7 @@ export async function generateMetadata({ params }) {
       type: 'website',
       images: [
         {
-          url: 'https://rajvee-cab.github.io/frontend/imgs/logo-w.png',
+          url: `${SITE_CONFIG.domain}/frontend/imgs/logo-w.png`,
           width: 800,
           height: 600,
           alt: `${route.origin} to ${route.destination} Cab Service`,
@@ -91,9 +92,9 @@ export default function DynamicRoutePage({ params }) {
     provider: {
       '@type': 'LocalBusiness',
       name: 'Rajvee Cab',
-      telephone: '+919737872972',
+      telephone: SITE_CONFIG.phoneE164,
       priceRange: '₹₹',
-      image: 'https://rajvee-cab.github.io/frontend/imgs/logo-w.png',
+      image: `${SITE_CONFIG.domain}/frontend/imgs/logo-w.png`,
       address: {
         '@type': 'PostalAddress',
         addressLocality: route.origin,
@@ -159,7 +160,7 @@ export default function DynamicRoutePage({ params }) {
         name: `How can I book a cab from ${route.origin} to ${route.destination}?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `You can book instantly by calling our 24x7 desk at +91 97378 72972 or via WhatsApp. Share your pickup address in ${route.origin}, destination in ${route.destination}, and preferred travel time for an instant driver and vehicle confirmation.`,
+          text: `You can book instantly by calling our 24x7 desk at ${SITE_CONFIG.phoneDisplay} or via WhatsApp. Share your pickup address in ${route.origin}, destination in ${route.destination}, and preferred travel time for an instant driver and vehicle confirmation.`,
         },
       },
     ],
@@ -174,19 +175,19 @@ export default function DynamicRoutePage({ params }) {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://rajvee-cab.github.io/',
+        item: `${SITE_CONFIG.domain}/`,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Gujarat Cab Routes',
-        item: 'https://rajvee-cab.github.io/routes/',
+        item: `${SITE_CONFIG.domain}/routes/`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: `${route.origin} to ${route.destination} Cab`,
-        item: `https://rajvee-cab.github.io/${route.slug}/`,
+        item: `${SITE_CONFIG.domain}/${route.slug}/`,
       },
     ],
   };
@@ -311,11 +312,11 @@ export default function DynamicRoutePage({ params }) {
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   className="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2"
                 >
                   <Phone className="w-4 h-4" />
-                  <span>Call: +91 97378 72972</span>
+                  <span>Call: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={formatWhatsAppRoute(route.origin, route.destination)}

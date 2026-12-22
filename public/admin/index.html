@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Rajvee Cab — Admin &amp; Lead Record Panel</title>
+  <link rel="icon" href="/favicon-32x32.png?v=3" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen font-sans antialiased">
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold uppercase tracking-wider mb-2">
+            Rajvee Cab Operations
+          </span>
+          <h1 class="text-2xl font-black text-slate-900">Admin Panel Login</h1>
+        </div>
+        <span id="envBadgeLogin" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">Checking...</span>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Username</label>
+          <input id="loginUser" type="text" required value="admin"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-semibold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Password</label>
+          <input id="loginPass" type="password" required placeholder="Enter password"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-semibold" />
+        </div>
+        <p id="loginError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg p-2.5"></p>
+        <button type="submit"
+          class="w-full py-3 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 text-white font-extrabold text-sm transition cursor-pointer">
+          Sign In to Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN DASHBOARD -->
+  <div id="appView" class="hidden min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 font-black flex items-center justify-center shrink-0">RC</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-sm sm:text-base truncate">Rajvee Cab Admin</span>
+              <span id="envBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30"></span>
+            </div>
+            <p class="text-[11px] text-slate-400 truncate">Active Call: <span id="headerCallPhone" class="text-white font-bold"></span></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="../" target="_blank"
+            class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">
+            View Site
+          </a>
+          <button id="logoutBtn" type="button"
+            class="px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/40 text-red-300 text-xs font-bold transition cursor-pointer">
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto py-2.5">
+        <button data-tab="leads" class="tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-900 text-white">
+          Inquiries &amp; Bookings
+        </button>
+        <button data-tab="settings" class="tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Dynamic Number &amp; Site Config
+        </button>
+        <button data-tab="drivers" class="tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Drivers &amp; Fleet
+        </button>
+        <button data-tab="security" class="tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Security &amp; Hostinger Guide
+        </button>
+      </div>
+    </div>
+
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow space-y-6">
+
+      <!-- TAB 1: LEADS & BOOKINGS -->
+      <section id="tab-leads" class="space-y-6">
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase text-slate-500 block">Total Leads</span>
+            <span id="statTotal" class="text-2xl font-black text-slate-900">0</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase text-slate-500 block">Today</span>
+            <span id="statToday" class="text-2xl font-black text-amber-600">0</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase text-slate-500 block">New / Pending</span>
+            <span id="statNew" class="text-2xl font-black text-blue-600">0</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase text-slate-500 block">Booked + Done</span>
+            <span id="statBooked" class="text-2xl font-black text-emerald-600">0</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase text-slate-500 block">WhatsApp / Form</span>
+            <span id="statWaForm" class="text-xl font-black text-slate-900">0 / 0</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase text-slate-500 block">Direct Calls</span>
+            <span id="statCalls" class="text-2xl font-black text-purple-600">0</span>
+          </div>
+        </div>
+
+        <!-- Filters & Actions -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <input id="filterSearch" type="text" placeholder="Search phone, pickup, drop, driver, URL..."
+              class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium w-full sm:w-64 focus:border-amber-500 focus:outline-none" />
+            <select id="filterStatus" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="All">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Booked">Booked</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <select id="filterSource" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="All">All Channels</option>
+              <option value="Form">Form</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Call">Call</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="addManualLeadBtn" type="button"
+              class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer">
+              + Add Manual Booking
+            </button>
+            <button id="exportCsvBtn" type="button"
+              class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+              Export CSV
+            </button>
+            <button id="refreshLeadsBtn" type="button"
+              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+              Refresh
+            </button>
+          </div>
+        </div>
+
+        <!-- Leads Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-900 text-white uppercase text-[11px] tracking-wider">
+                <tr>
+                  <th class="p-3.5">Date / Source</th>
+                  <th class="p-3.5">Route &amp; Trip</th>
+                  <th class="p-3.5">Customer Phone</th>
+                  <th class="p-3.5">Status &amp; Fare</th>
+                  <th class="p-3.5">Driver / Notes</th>
+                  <th class="p-3.5">SEO Page / UTM</th>
+                  <th class="p-3.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTableBody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+          <p id="leadsEmpty" class="hidden p-8 text-center text-sm text-slate-500 font-medium">No matching inquiries found.</p>
+        </div>
+      </section>
+
+      <!-- TAB 2: DYNAMIC NUMBER & SITE SETTINGS -->
+      <section id="tab-settings" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-extrabold text-slate-900 mb-1">1-Place Dynamic Phone &amp; WhatsApp Control</h2>
+            <p class="text-xs text-slate-500 mb-5">
+              Changing the Call or WhatsApp number here updates all buttons, links, and WhatsApp booking redirects live across the website without rebuilding Next.js.
+            </p>
+
+            <form id="settingsForm" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Primary Domain</label>
+                <input id="setDomain" type="text" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-amber-500 focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Call Phone Number (10 or 12 digits)</label>
+                  <input id="setCallPhone" type="text" required placeholder="+918238383222"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-amber-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 mb-1">WhatsApp Number (91XXXXXXXXXX)</label>
+                  <input id="setWaNumber" type="text" required placeholder="918238383222"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-amber-500 focus:outline-none" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Support Email</label>
+                  <input id="setEmail" type="email" required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-amber-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Dispatch Status</label>
+                  <select id="setDispatch" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+                    <option value="24x7 Active">24x7 Active</option>
+                    <option value="High Demand - Call Direct">High Demand - Call Direct</option>
+                    <option value="Advance Booking Only">Advance Booking Only</option>
+                  </select>
+                </div>
+              </div>
+              <p id="settingsFeedback" class="hidden text-xs font-bold p-2.5 rounded-lg"></p>
+              <button type="submit"
+                class="w-full py-3 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 text-white font-extrabold text-sm transition cursor-pointer">
+                Save Dynamic Number &amp; Settings
+              </button>
+            </form>
+          </div>
+
+          <!-- Static SEO Config Sync Generator -->
+          <div class="lg:col-span-6 bg-slate-900 text-slate-100 p-6 rounded-2xl border border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <h2 class="text-lg font-extrabold text-white mb-1">Static SEO / Schema Config Preview (<code>src/config/site.js</code>)</h2>
+              <p class="text-xs text-slate-400 mb-4">
+                Googlebot &amp; AI Crawlers read static HTML metadata, canonical tags, sitemap, and JSON-LD schema. When you permanently switch to <code>rajveecab.in</code> or a new number, copy this snippet into <code>src/config/site.js</code> before your Next.js build.
+              </p>
+              <pre id="siteJsPreview" class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-[11px] text-amber-300 overflow-x-auto leading-relaxed"></pre>
+            </div>
+            <button id="copySiteJsBtn" type="button"
+              class="mt-4 w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider transition cursor-pointer">
+              Copy src/config/site.js Values
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: DRIVERS & FLEET -->
+      <section id="tab-drivers" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h2 class="text-base font-extrabold text-slate-900 mb-4">Add Driver</h2>
+            <form id="driverForm" class="space-y-3">
+              <input id="drvName" type="text" required placeholder="Driver Full Name"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+              <input id="drvPhone" type="text" required placeholder="Driver Mobile Number"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+              <select id="drvCar" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
+                <option value="Swift Dzire (Sedan)">Swift Dzire (Sedan)</option>
+                <option value="Hyundai Aura (Sedan)">Hyundai Aura (Sedan)</option>
+                <option value="Maruti Ertiga (7-Seater)">Maruti Ertiga (7-Seater)</option>
+                <option value="Toyota Innova Crysta">Toyota Innova Crysta</option>
+              </select>
+              <input id="drvPlate" type="text" placeholder="Vehicle Reg No (e.g. GJ-03-XX-1234)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold uppercase" />
+              <button type="submit"
+                class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 text-white font-extrabold text-xs cursor-pointer">
+                Save Driver
+              </button>
+            </form>
+          </div>
+          <div class="lg:col-span-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h2 class="text-base font-extrabold text-slate-900 mb-4">Registered Drivers</h2>
+            <div id="driversList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SECURITY & HOSTINGER GUIDE -->
+      <section id="tab-security" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h2 class="text-base font-extrabold text-slate-900 mb-2">Admin Password &amp; Local Data</h2>
+            <form id="passwordForm" class="space-y-3 mb-4">
+              <input id="curPass" type="password" placeholder="Current Password"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+              <input id="newPass" type="password" placeholder="New Password (min 6 chars)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+              <p id="passFeedback" class="hidden text-xs font-bold p-2 rounded-lg"></p>
+              <button type="submit"
+                class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold cursor-pointer">
+                Update Password (Live PHP Mode)
+              </button>
+            </form>
+            <button id="resetDemoBtn" type="button"
+              class="px-4 py-2 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold cursor-pointer">
+              Reset Local Preview Storage
+            </button>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-xs text-slate-700 space-y-2 leading-relaxed">
+            <h2 class="text-base font-extrabold text-slate-900">Hostinger Cutover Summary</h2>
+            <p><strong>1. Upload Static Site:</strong> Build Next.js (<code>npm run build</code>) and upload <code>out/</code> contents to Hostinger <code>public_html/</code>.</p>
+            <p><strong>2. Upload Backend API:</strong> Upload <code>hostinger-backend/api/</code> to <code>public_html/api/</code>.</p>
+            <p><strong>3. Import MySQL:</strong> Import <code>hostinger-backend/database/schema.sql</code> in Hostinger phpMyAdmin and set DB credentials in <code>public_html/api/config.php</code>.</p>
+            <p><strong>4. Dynamic Switch:</strong> Once uploaded, <code>/admin/</code> automatically switches from <em>Local Review Mode</em> to <em>Live Hostinger MySQL Mode</em>.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- EDIT / ADD LEAD MODAL -->
+  <div id="leadModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900">Update Booking Lead</h3>
+        <button id="closeModalBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-lg cursor-pointer">&times;</button>
+      </div>
+      <form id="leadEditForm" class="space-y-3 text-xs">
+        <input type="hidden" id="editId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Pickup City</label>
+            <input id="editPickup" type="text" required class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Drop City</label>
+            <input id="editDrop" type="text" required class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Customer Phone</label>
+            <input id="editPhone" type="text" required class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Vehicle / Trip Type</label>
+            <input id="editCar" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Status</label>
+            <select id="editStatus" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold bg-white">
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Booked">Booked</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Quoted Fare (₹)</label>
+            <input id="editFare" type="text" placeholder="e.g. ₹2,299" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Assign Driver</label>
+            <select id="editDriverSelect" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold bg-white mb-1"></select>
+            <input id="editDriverName" type="text" placeholder="Driver Name" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Driver Mobile</label>
+            <input id="editDriverPhone" type="text" placeholder="Driver Phone" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold mt-6" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-600 mb-1">Notes / Travel Date</label>
+          <textarea id="editNotes" rows="2" placeholder="Flight timing, pickup landmark, advance paid..."
+            class="w-full px-3 py-2 rounded-lg border border-slate-300 font-medium"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancelModalBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 text-white font-extrabold cursor-pointer">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_SETTINGS = 'rajvee_local_admin_settings';
+      const STORAGE_LEADS = 'rajvee_local_leads';
+      const STORAGE_DRIVERS = 'rajvee_local_drivers';
+      const STORAGE_LOCAL_AUTH = 'rajvee_local_admin_session';
+
+      const DEFAULT_SETTINGS = {
+        domain: 'https://rajveecab.in',
+        callPhone: '+918238383222',
+        whatsappNumber: '918238383222',
+        email: 'rajveecab@gmail.com',
+        dispatchStatus: '24x7 Active'
+      };
+
+      let isLivePhpMode = false;
+      let leadsData = [];
+      let driversData = [];
+      let currentSettings = { ...DEFAULT_SETTINGS };
+
+      const el = (id) => document.getElementById(id);
+
+      function formatPhoneVars(callPhone, waNum) {
+        const d = String(callPhone || '918238383222').replace(/\D/g, '');
+        const ten = d.length >= 10 ? d.slice(-10) : '8238383222';
+        const full = d.length === 10 ? '91' + ten : (d || '918238383222');
+        const waD = String(waNum || full).replace(/\D/g, '');
+        const waFull = waD.length === 10 ? '91' + waD : (waD || full);
+        const shortFmt = ten.slice(0, 5) + ' ' + ten.slice(5);
+        return {
+          phoneE164: '+' + full,
+          phoneDisplay: '+91 ' + shortFmt,
+          phoneShort: shortFmt,
+          whatsappDigits: waFull
+        };
+      }
+
+      async function detectEnvironment() {
+        if (window.location.protocol.startsWith('http')) {
+          try {
+            const res = await fetch('/api/auth.php', { credentials: 'include' });
+            if (res.ok) {
+              const json = await res.json();
+              if (json && typeof json.authenticated === 'boolean') {
+                isLivePhpMode = true;
+                el('envBadgeLogin').textContent = 'Live Hostinger PHP';
+                el('envBadge').textContent = 'Live MySQL';
+                if (json.authenticated) {
+                  showDashboard();
+                }
+                return;
+              }
+            }
+          } catch (_) {}
+        }
+
+        // Local Review Fallback
+        isLivePhpMode = false;
+        el('envBadgeLogin').textContent = 'Local Review Mode';
+        el('envBadge').textContent = 'Local Preview';
+
+        seedLocalDemoIfEmpty();
+        if (sessionStorage.getItem(STORAGE_LOCAL_AUTH) === '1') {
+          showDashboard();
+        }
+      }
+
+      function seedLocalDemoIfEmpty() {
+        const existingSettings = localStorage.getItem(STORAGE_SETTINGS);
+        if (existingSettings) {
+          try {
+            const parsed = JSON.parse(existingSettings);
+            if (parsed && !parsed.customOverride && (parsed.whatsappNumber === '919737872972' || parsed.domain === 'https://rajvee-cab.github.io')) {
+              localStorage.removeItem(STORAGE_SETTINGS);
+            }
+          } catch (_) {}
+        }
+        if (!localStorage.getItem(STORAGE_SETTINGS)) {
+          localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(currentSettings));
+        }
+        if (!localStorage.getItem(STORAGE_DRIVERS)) {
+          localStorage.setItem(STORAGE_DRIVERS, JSON.stringify([
+            { id: 1, name: 'Sanjaybhai Patel', phone: '+91 98250 11223', vehicle_type: 'Maruti Ertiga (7-Seater)', vehicle_no: 'GJ-03-AZ-4521' },
+            { id: 2, name: 'Maheshbhai Gohil', phone: '+91 99090 44556', vehicle_type: 'Swift Dzire (Sedan)', vehicle_no: 'GJ-03-BW-7810' }
+          ]));
+        }
+        if (!localStorage.getItem(STORAGE_LEADS)) {
+          const nowStr = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+          localStorage.setItem(STORAGE_LEADS, JSON.stringify([
+            { id: 1002, lead_source: 'Form', trip_type: 'One Way', car_type: 'Swift Dzire (Sedan 4+1)', pickup: 'Rajkot', drop_location: 'Ahmedabad', travel_date: 'Tomorrow 7:00 AM', contact_no: '98765 43210', quoted_fare: '₹2,299', status: 'New', driver_name: '', driver_phone: '', notes: 'SVPI Airport Terminal 2 drop', page_url: '/rajkot-to-ahmedabad-cab/', utm_source: 'google', created_at: nowStr },
+            { id: 1001, lead_source: 'WhatsApp', trip_type: 'City Inquiry', car_type: 'Maruti Ertiga (6+1)', pickup: 'Morbi', drop_location: 'Hirasar Airport', travel_date: 'Immediate / Today', contact_no: 'WhatsApp Lead', quoted_fare: '₹1,199', status: 'Booked', driver_name: 'Sanjaybhai Patel', driver_phone: '+91 98250 11223', notes: 'Flight at 6 PM', page_url: '/cab-service-morbi/', utm_source: 'direct', created_at: nowStr }
+          ]));
+        }
+      }
+
+      el('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        el('loginError').classList.add('hidden');
+        const username = el('loginUser').value.trim();
+        const password = el('loginPass').value;
+
+        if (isLivePhpMode) {
+          const res = await fetch('/api/auth.php', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) {
+            el('loginError').textContent = json.error || 'Login failed';
+            el('loginError').classList.remove('hidden');
+            return;
+          }
+          showDashboard();
+        } else {
+          if (username === 'admin' && password === 'rajvee@2026') {
+            sessionStorage.setItem(STORAGE_LOCAL_AUTH, '1');
+            showDashboard();
+          } else {
+            el('loginError').textContent = 'Invalid local demo credentials (use admin / rajvee@2026)';
+            el('loginError').classList.remove('hidden');
+          }
+        }
+      });
+
+      el('logoutBtn').addEventListener('click', async () => {
+        if (isLivePhpMode) {
+          await fetch('/api/auth.php', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'logout' })
+          });
+        } else {
+          sessionStorage.removeItem(STORAGE_LOCAL_AUTH);
+        }
+        el('appView').classList.add('hidden');
+        el('loginView').classList.remove('hidden');
+      });
+
+      async function showDashboard() {
+        el('loginView').classList.add('hidden');
+        el('appView').classList.remove('hidden');
+        await Promise.all([loadSettings(), loadDrivers(), loadLeads()]);
+      }
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.className = 'tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ' +
+              (b.dataset.tab === target ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+          });
+          ['leads', 'settings', 'drivers', 'security'].forEach((t) => {
+            el('tab-' + t).classList.toggle('hidden', t !== target);
+          });
+        });
+      });
+
+      async function loadSettings() {
+        if (isLivePhpMode) {
+          const res = await fetch('/api/settings.php');
+          const json = await res.json();
+          if (json.ok && json.settings) currentSettings = json.settings;
+        } else {
+          const raw = localStorage.getItem(STORAGE_SETTINGS);
+          if (raw) currentSettings = JSON.parse(raw);
+        }
+        el('setDomain').value = currentSettings.domain || 'https://rajveecab.in';
+        el('setCallPhone').value = currentSettings.callPhone || '+918238383222';
+        el('setWaNumber').value = currentSettings.whatsappNumber || '918238383222';
+        el('setEmail').value = currentSettings.email || 'rajveecab@gmail.com';
+        el('setDispatch').value = currentSettings.dispatchStatus || '24x7 Active';
+        el('headerCallPhone').textContent = formatPhoneVars(currentSettings.callPhone, currentSettings.whatsappNumber).phoneDisplay;
+        renderSiteJsPreview();
+      }
+
+      function renderSiteJsPreview() {
+        const domain = (el('setDomain').value || 'https://rajveecab.in').trim().replace(/\/+$/, '');
+        const p = formatPhoneVars(el('setCallPhone').value, el('setWaNumber').value);
+        const email = (el('setEmail').value || 'rajveecab@gmail.com').trim();
+        el('siteJsPreview').textContent =
+`domain: '${domain}',
+phoneE164: '${p.phoneE164}',
+phoneDisplay: '${p.phoneDisplay}',
+phoneShort: '${p.phoneShort}',
+whatsappDigits: '${p.whatsappDigits}',
+email: '${email}',`;
+      }
+
+      ['setDomain', 'setCallPhone', 'setWaNumber', 'setEmail'].forEach((id) => {
+        el(id).addEventListener('input', renderSiteJsPreview);
+      });
+
+      el('settingsForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          domain: el('setDomain').value.trim().replace(/\/+$/, ''),
+          callPhone: el('setCallPhone').value.trim(),
+          whatsappNumber: el('setWaNumber').value.trim(),
+          email: el('setEmail').value.trim(),
+          dispatchStatus: el('setDispatch').value
+        };
+
+        const fb = el('settingsFeedback');
+        if (isLivePhpMode) {
+          const res = await fetch('/api/settings.php', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) {
+            fb.className = 'text-xs font-bold p-2.5 rounded-lg bg-red-50 text-red-700 border border-red-200';
+            fb.textContent = json.error || 'Error saving settings';
+            fb.classList.remove('hidden');
+            return;
+          }
+          currentSettings = json.settings;
+        } else {
+          const p = formatPhoneVars(payload.callPhone, payload.whatsappNumber);
+          currentSettings = { ...payload, callPhone: p.phoneE164, whatsappNumber: p.whatsappDigits, customOverride: true };
+          localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(currentSettings));
+        }
+        el('headerCallPhone').textContent = formatPhoneVars(currentSettings.callPhone, currentSettings.whatsappNumber).phoneDisplay;
+        fb.className = 'text-xs font-bold p-2.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200';
+        fb.textContent = 'Saved! Website phone & WhatsApp links now dynamically reflect ' + formatPhoneVars(currentSettings.callPhone, currentSettings.whatsappNumber).phoneDisplay;
+        fb.classList.remove('hidden');
+      });
+
+      el('copySiteJsBtn').addEventListener('click', () => {
+        navigator.clipboard.writeText(el('siteJsPreview').textContent);
+        el('copySiteJsBtn').textContent = 'Copied to Clipboard!';
+        setTimeout(() => (el('copySiteJsBtn').textContent = 'Copy src/config/site.js Values'), 2000);
+      });
+
+      async function loadLeads() {
+        if (isLivePhpMode) {
+          const params = new URLSearchParams({
+            status: el('filterStatus').value,
+            source: el('filterSource').value,
+            search: el('filterSearch').value.trim()
+          });
+          const res = await fetch('/api/leads.php?' + params.toString(), { credentials: 'include' });
+          const json = await res.json();
+          if (json.ok) {
+            leadsData = json.leads || [];
+            renderStats(json.stats || {});
+          }
+        } else {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_LEADS) || '[]');
+          const st = el('filterStatus').value;
+          const src = el('filterSource').value;
+          const q = el('filterSearch').value.trim().toLowerCase();
+          leadsData = raw.filter((item) => {
+            const itemSource = item.lead_source || item.leadSource || 'Form';
+            const itemStatus = item.status || 'New';
+            if (st !== 'All' && itemStatus !== st) return false;
+            if (src !== 'All' && itemSource !== src) return false;
+            if (q) {
+              const hay = `${item.pickup} ${item.drop_location || item.drop} ${item.contact_no || item.contactNo} ${item.driver_name || item.driverName} ${item.page_url || item.pageUrl}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+          const stats = {
+            total: raw.length,
+            today_count: raw.length,
+            new_count: raw.filter((x) => (x.status || 'New') === 'New').length,
+            booked_count: raw.filter((x) => x.status === 'Booked').length,
+            completed_count: raw.filter((x) => x.status === 'Completed').length,
+            whatsapp_count: raw.filter((x) => (x.lead_source || x.leadSource) === 'WhatsApp').length,
+            form_count: raw.filter((x) => (x.lead_source || x.leadSource || 'Form') === 'Form').length,
+            call_count: raw.filter((x) => (x.lead_source || x.leadSource) === 'Call').length
+          };
+          renderStats(stats);
+        }
+        renderLeadsTable();
+      }
+
+      function renderStats(s) {
+        el('statTotal').textContent = s.total || 0;
+        el('statToday').textContent = s.today_count || 0;
+        el('statNew').textContent = s.new_count || 0;
+        el('statBooked').textContent = (Number(s.booked_count || 0) + Number(s.completed_count || 0));
+        el('statWaForm').textContent = `${s.whatsapp_count || 0} / ${s.form_count || 0}`;
+        el('statCalls').textContent = s.call_count || 0;
+      }
+
+      function badgeClass(st) {
+        if (st === 'Booked') return 'bg-emerald-100 text-emerald-800';
+        if (st === 'Completed') return 'bg-slate-200 text-slate-800';
+        if (st === 'Contacted') return 'bg-amber-100 text-amber-800';
+        if (st === 'Cancelled') return 'bg-red-100 text-red-700';
+        return 'bg-blue-100 text-blue-800';
+      }
+
+      function renderLeadsTable() {
+        const tbody = el('leadsTableBody');
+        tbody.innerHTML = '';
+        if (!leadsData.length) {
+          el('leadsEmpty').classList.remove('hidden');
+          return;
+        }
+        el('leadsEmpty').classList.add('hidden');
+
+        leadsData.forEach((row) => {
+          const src = row.lead_source || row.leadSource || 'Form';
+          const pickup = row.pickup || 'Rajkot';
+          const drop = row.drop_location || row.drop || 'Ahmedabad';
+          const phone = row.contact_no || row.contactNo || 'WhatsApp Lead';
+          const car = row.car_type || row.carType || '';
+          const trip = row.trip_type || row.tripType || '';
+          const status = row.status || 'New';
+          const fare = row.quoted_fare || row.quotedFare || '-';
+          const drvName = row.driver_name || row.driverName || '';
+          const notes = row.notes || '';
+          const page = (row.page_url || row.pageUrl || '').replace(/^https?:\/\/[^/]+/, '') || '/';
+          const utm = row.utm_source || row.utmSource || 'direct';
+          const dt = row.created_at || row.timestamp || '';
+
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50';
+          tr.innerHTML = `
+            <td class="p-3.5 align-top">
+              <span class="inline-block px-2 py-0.5 rounded font-extrabold text-[10px] ${src === 'WhatsApp' ? 'bg-emerald-100 text-emerald-800' : src === 'Call' ? 'bg-purple-100 text-purple-800' : 'bg-amber-100 text-amber-900'}">${src}</span>
+              <div class="text-[11px] text-slate-500 mt-1">${dt}</div>
+            </td>
+            <td class="p-3.5 align-top">
+              <div class="font-extrabold text-slate-900">${pickup} &rarr; ${drop}</div>
+              <div class="text-[11px] text-slate-500">${car} &bull; ${trip}</div>
+            </td>
+            <td class="p-3.5 align-top">
+              <div class="font-extrabold text-slate-900">${phone}</div>
+              ${/\d{6,}/.test(phone) ? `<a href="https://wa.me/${phone.replace(/\D/g,'').length === 10 ? '91' + phone.replace(/\D/g,'') : phone.replace(/\D/g,'')}" target="_blank" class="text-[11px] font-bold text-emerald-600 hover:underline">Reply WhatsApp</a>` : ''}
+            </td>
+            <td class="p-3.5 align-top">
+              <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass(status)}">${status}</span>
+              <div class="font-bold text-slate-700 mt-1">${fare}</div>
+            </td>
+            <td class="p-3.5 align-top max-w-[180px]">
+              <div class="font-semibold text-slate-800">${drvName || '<span class="text-slate-400">Unassigned</span>'}</div>
+              <div class="text-[11px] text-slate-500 truncate">${notes}</div>
+            </td>
+            <td class="p-3.5 align-top max-w-[180px]">
+              <div class="text-[11px] font-semibold text-slate-700 truncate">${page}</div>
+              <div class="text-[10px] text-slate-400">Source: ${utm}</div>
+            </td>
+            <td class="p-3.5 align-top text-right whitespace-nowrap space-x-1">
+              <button data-edit="${row.id}" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold cursor-pointer">Edit</button>
+              <button data-del="${row.id}" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-[11px] font-bold cursor-pointer">Del</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll('[data-edit]').forEach((b) => {
+          b.addEventListener('click', () => openEditModal(Number(b.dataset.edit)));
+        });
+        tbody.querySelectorAll('[data-del]').forEach((b) => {
+          b.addEventListener('click', () => deleteLead(Number(b.dataset.del)));
+        });
+      }
+
+      ['filterStatus', 'filterSource'].forEach((id) => el(id).addEventListener('change', loadLeads));
+      el('filterSearch').addEventListener('input', loadLeads);
+      el('refreshLeadsBtn').addEventListener('click', loadLeads);
+
+      function openEditModal(id) {
+        const row = leadsData.find((x) => Number(x.id) === id);
+        el('modalTitle').textContent = id ? 'Update Booking #' + id : 'Add Manual Booking';
+        el('editId').value = id || '';
+        el('editPickup').value = row ? (row.pickup || '') : 'Rajkot';
+        el('editDrop').value = row ? (row.drop_location || row.drop || '') : 'Ahmedabad';
+        el('editPhone').value = row ? (row.contact_no || row.contactNo || '') : '';
+        el('editCar').value = row ? (row.car_type || row.carType || '') : 'Swift Dzire (Sedan)';
+        el('editStatus').value = row ? (row.status || 'New') : 'Booked';
+        el('editFare').value = row ? (row.quoted_fare || row.quotedFare || '') : '';
+        el('editDriverName').value = row ? (row.driver_name || row.driverName || '') : '';
+        el('editDriverPhone').value = row ? (row.driver_phone || row.driverPhone || '') : '';
+        el('editNotes').value = row ? (row.notes || '') : '';
+
+        const sel = el('editDriverSelect');
+        sel.innerHTML = '<option value="">-- Select Saved Driver --</option>' +
+          driversData.map((d) => `<option value="${d.id}">${d.name} (${d.vehicle_type})</option>`).join('');
+
+        el('leadModal').classList.remove('hidden');
+      }
+
+      el('editDriverSelect').addEventListener('change', () => {
+        const d = driversData.find((x) => String(x.id) === el('editDriverSelect').value);
+        if (d) {
+          el('editDriverName').value = d.name;
+          el('editDriverPhone').value = d.phone;
+        }
+      });
+
+      el('addManualLeadBtn').addEventListener('click', () => openEditModal(0));
+      [el('closeModalBtn'), el('cancelModalBtn')].forEach((b) => b.addEventListener('click', () => el('leadModal').classList.add('hidden')));
+
+      el('leadEditForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = Number(el('editId').value || 0);
+        const status = el('editStatus').value;
+        const quotedFare = el('editFare').value.trim();
+        const driverName = el('editDriverName').value.trim();
+        const driverPhone = el('editDriverPhone').value.trim();
+        const notes = el('editNotes').value.trim();
+
+        if (isLivePhpMode) {
+          if (id === 0) {
+            const res = await fetch('/api/leads.php', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                leadSource: 'Form',
+                pickup: el('editPickup').value.trim(),
+                drop: el('editDrop').value.trim(),
+                contactNo: el('editPhone').value.trim(),
+                carType: el('editCar').value.trim(),
+                tripType: 'Manual Entry',
+                pageUrl: '/admin/'
+              })
+            });
+            const created = await res.json();
+            if (created.id) {
+              await fetch('/api/leads.php', {
+                method: 'PATCH',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: created.id, status, quotedFare, driverName, driverPhone, notes })
+              });
+            }
+          } else {
+            await fetch('/api/leads.php', {
+              method: 'PATCH',
+              credentials: 'include',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id, status, quotedFare, driverName, driverPhone, notes })
+            });
+          }
+        } else {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_LEADS) || '[]');
+          if (id === 0) {
+            raw.unshift({
+              id: Date.now(),
+              lead_source: 'Form',
+              trip_type: 'Manual Booking',
+              car_type: el('editCar').value.trim(),
+              pickup: el('editPickup').value.trim(),
+              drop_location: el('editDrop').value.trim(),
+              contact_no: el('editPhone').value.trim(),
+              status,
+              quoted_fare: quotedFare,
+              driver_name: driverName,
+              driver_phone: driverPhone,
+              notes,
+              page_url: '/admin/',
+              utm_source: 'manual',
+              created_at: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+            });
+          } else {
+            const idx = raw.findIndex((x) => Number(x.id) === id);
+            if (idx !== -1) {
+              raw[idx] = {
+                ...raw[idx],
+                pickup: el('editPickup').value.trim(),
+                drop_location: el('editDrop').value.trim(),
+                contact_no: el('editPhone').value.trim(),
+                car_type: el('editCar').value.trim(),
+                status,
+                quoted_fare: quotedFare,
+                driver_name: driverName,
+                driver_phone: driverPhone,
+                notes
+              };
+            }
+          }
+          localStorage.setItem(STORAGE_LEADS, JSON.stringify(raw));
+        }
+        el('leadModal').classList.add('hidden');
+        await loadLeads();
+      });
+
+      async function deleteLead(id) {
+        if (!confirm('Delete lead #' + id + '?')) return;
+        if (isLivePhpMode) {
+          await fetch('/api/leads.php?id=' + id, { method: 'DELETE', credentials: 'include' });
+        } else {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_LEADS) || '[]').filter((x) => Number(x.id) !== id);
+          localStorage.setItem(STORAGE_LEADS, JSON.stringify(raw));
+        }
+        await loadLeads();
+      }
+
+      el('exportCsvBtn').addEventListener('click', () => {
+        const headers = ['ID', 'Source', 'Date', 'Pickup', 'Drop', 'Car', 'Phone', 'Status', 'Fare', 'Driver', 'Notes', 'Page'];
+        const lines = [headers.join(',')].concat(leadsData.map((r) => [
+          r.id,
+          r.lead_source || r.leadSource || '',
+          `"${(r.created_at || r.timestamp || '').replace(/"/g, '""')}"`,
+          `"${(r.pickup || '').replace(/"/g, '""')}"`,
+          `"${(r.drop_location || r.drop || '').replace(/"/g, '""')}"`,
+          `"${(r.car_type || r.carType || '').replace(/"/g, '""')}"`,
+          `"${(r.contact_no || r.contactNo || '').replace(/"/g, '""')}"`,
+          r.status || 'New',
+          `"${(r.quoted_fare || r.quotedFare || '').replace(/"/g, '""')}"`,
+          `"${(r.driver_name || r.driverName || '').replace(/"/g, '""')}"`,
+          `"${(r.notes || '').replace(/"/g, '""')}"`,
+          `"${(r.page_url || r.pageUrl || '').replace(/"/g, '""')}"`
+        ].join(',')));
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'rajvee_cab_leads.csv';
+        a.click();
+      });
+
+      async function loadDrivers() {
+        if (isLivePhpMode) {
+          const res = await fetch('/api/drivers.php', { credentials: 'include' });
+          const json = await res.json();
+          if (json.ok) driversData = json.drivers || [];
+        } else {
+          driversData = JSON.parse(localStorage.getItem(STORAGE_DRIVERS) || '[]');
+        }
+        const wrap = el('driversList');
+        wrap.innerHTML = driversData.map((d) => `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-extrabold text-sm text-slate-900">${d.name}</div>
+              <div class="text-xs font-semibold text-slate-600">${d.phone} &bull; ${d.vehicle_type}</div>
+              <div class="text-[11px] font-mono text-slate-500">${d.vehicle_no || 'No Plate Added'}</div>
+            </div>
+            <button data-del-drv="${d.id}" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold cursor-pointer">Remove</button>
+          </div>
+        `).join('') || '<p class="text-xs text-slate-500">No drivers saved yet.</p>';
+
+        wrap.querySelectorAll('[data-del-drv]').forEach((b) => {
+          b.addEventListener('click', async () => {
+            const id = Number(b.dataset.delDrv);
+            if (isLivePhpMode) {
+              await fetch('/api/drivers.php?id=' + id, { method: 'DELETE', credentials: 'include' });
+            } else {
+              driversData = driversData.filter((x) => Number(x.id) !== id);
+              localStorage.setItem(STORAGE_DRIVERS, JSON.stringify(driversData));
+            }
+            await loadDrivers();
+          });
+        });
+      }
+
+      el('driverForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const item = {
+          name: el('drvName').value.trim(),
+          phone: el('drvPhone').value.trim(),
+          vehicleType: el('drvCar').value,
+          vehicleNo: el('drvPlate').value.trim().toUpperCase()
+        };
+        if (isLivePhpMode) {
+          await fetch('/api/drivers.php', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(item)
+          });
+        } else {
+          driversData.unshift({ id: Date.now(), name: item.name, phone: item.phone, vehicle_type: item.vehicleType, vehicle_no: item.vehicleNo });
+          localStorage.setItem(STORAGE_DRIVERS, JSON.stringify(driversData));
+        }
+        el('driverForm').reset();
+        await loadDrivers();
+      });
+
+      el('passwordForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fb = el('passFeedback');
+        if (!isLivePhpMode) {
+          fb.className = 'text-xs font-bold p-2 rounded-lg bg-amber-50 text-amber-800';
+          fb.textContent = 'Password updates apply once hosted on Hostinger PHP.';
+          fb.classList.remove('hidden');
+          return;
+        }
+        const res = await fetch('/api/auth.php', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'change_password',
+            currentPassword: el('curPass').value,
+            newPassword: el('newPass').value
+          })
+        });
+        const json = await res.json();
+        fb.className = 'text-xs font-bold p-2 rounded-lg ' + (json.ok ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700');
+        fb.textContent = json.message || json.error || 'Updated';
+        fb.classList.remove('hidden');
+      });
+
+      el('resetDemoBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_SETTINGS);
+        localStorage.removeItem(STORAGE_LEADS);
+        localStorage.removeItem(STORAGE_DRIVERS);
+        currentSettings = { ...DEFAULT_SETTINGS };
+        seedLocalDemoIfEmpty();
+        loadSettings();
+        loadDrivers();
+        loadLeads();
+      });
+
+      detectEnvironment();
+    })();
+  </script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import Link from 'next/link';
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
@@ -7,10 +8,10 @@ import { Phone, MessageCircle, ArrowRightLeft, Clock, MapPin, CheckCircle2, Shie
 
 export const metadata = {
   alternates: {
-    canonical: 'https://rajvee-cab.github.io/rajkot-to-ahmedabad-cab/',
+    canonical: `${SITE_CONFIG.domain}/rajkot-to-ahmedabad-cab/`,
   },
   title: 'Rajkot to Ahmedabad Cab @ ₹2,299 | One-Way Taxi Fare & Airport Drop - Rajvee Cab',
-  description: 'Book Rajkot to Ahmedabad Cab & one-way taxi starting @ ₹2,299. Transparent taxi fare, AC Dzire, Ertiga & Innova. Toll details, Chotila stop, SVPI Airport drop & 24x7 doorstep pickup. Call +91 97378 72972.',
+  description: `Book Rajkot to Ahmedabad Cab & one-way taxi starting @ ₹2,299. Transparent taxi fare, AC Dzire, Ertiga & Innova. Toll details, Chotila stop, SVPI Airport drop & 24x7 doorstep pickup. Call ${SITE_CONFIG.phoneDisplay}.`,
   keywords: [
     'Rajkot to Ahmedabad cab',
     'Rajkot to Ahmedabad taxi fare',
@@ -35,14 +36,14 @@ export default function RajkotToAhmedabadPage() {
     '@context': 'https://schema.org',
     '@type': 'TaxiService',
     name: 'Rajkot to Ahmedabad Cab & Taxi Service - Rajvee Cab',
-    url: 'https://rajvee-cab.github.io/rajkot-to-ahmedabad-cab/',
-    telephone: '+919737872972',
+    url: `${SITE_CONFIG.domain}/rajkot-to-ahmedabad-cab/`,
+    telephone: SITE_CONFIG.phoneE164,
     priceRange: '₹₹',
-    image: 'https://rajvee-cab.github.io/frontend/imgs/logo-w.png',
+    image: `${SITE_CONFIG.domain}/frontend/imgs/logo-w.png`,
     provider: {
       '@type': 'LocalBusiness',
       name: 'Rajvee Cab',
-      telephone: '+919737872972',
+      telephone: SITE_CONFIG.phoneE164,
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Greenland Chokdi',
@@ -75,19 +76,19 @@ export default function RajkotToAhmedabadPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://rajvee-cab.github.io/',
+        item: `${SITE_CONFIG.domain}/`,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Routes',
-        item: 'https://rajvee-cab.github.io/routes/',
+        item: `${SITE_CONFIG.domain}/routes/`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: 'Rajkot to Ahmedabad Cab',
-        item: 'https://rajvee-cab.github.io/rajkot-to-ahmedabad-cab/',
+        item: `${SITE_CONFIG.domain}/rajkot-to-ahmedabad-cab/`,
       },
     ],
   };
@@ -149,7 +150,7 @@ export default function RajkotToAhmedabadPage() {
         name: 'How can I book a cab from Rajkot to Ahmedabad?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'You can book instantly by calling our 24x7 helpline at +91 97378 72972 or via WhatsApp. Share your pickup address in Rajkot and desired drop point in Ahmedabad for instant confirmation.',
+          text: `You can book instantly by calling our 24x7 helpline at ${SITE_CONFIG.phoneDisplay} or via WhatsApp. Share your pickup address in Rajkot and desired drop point in Ahmedabad for instant confirmation.`,
         },
       },
     ],
@@ -282,11 +283,11 @@ export default function RajkotToAhmedabadPage() {
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-black text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition min-h-[48px]"
                 >
                   <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Call: +91 97378 72972</span>
+                  <span>Call: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={formatWhatsAppRoute({ from: 'Rajkot', to: 'Ahmedabad', fare: '₹2,299' })}
@@ -559,7 +560,7 @@ export default function RajkotToAhmedabadPage() {
 
                 <div className="pt-2 border-t border-slate-700">
                   <a
-                    href="tel:+919737872972"
+                    href={`tel:${SITE_CONFIG.phoneE164}`}
                     className="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition"
                   >
                     <Phone className="w-4 h-4" />
@@ -723,11 +724,11 @@ export default function RajkotToAhmedabadPage() {
             <p className="text-xs sm:text-sm text-slate-600 mb-3 font-medium">Need immediate cab dispatch or custom group booking?</p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
-                href="tel:+919737872972"
+                href={`tel:${SITE_CONFIG.phoneE164}`}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-black text-white text-xs font-bold uppercase tracking-wider transition"
               >
                 <Phone className="w-3.5 h-3.5 text-amber-400" />
-                <span>Call Helpline: +91 97378 72972</span>
+                <span>Call Helpline: {SITE_CONFIG.phoneDisplay}</span>
               </a>
               <a
                 href={formatWhatsAppGeneral('Rajkot to Ahmedabad Taxi Inquiry')}

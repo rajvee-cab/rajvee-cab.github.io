@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
 import { formatWhatsAppRoute } from '@/utils/whatsapp';
@@ -5,7 +6,7 @@ import { Phone, MessageCircle, ArrowRightLeft, Clock, MapPin, CheckCircle2, Shie
 
 export const metadata = {
   alternates: {
-    canonical: 'https://rajvee-cab.github.io/ahmedabad-to-vadodara-cab/',
+    canonical: `${SITE_CONFIG.domain}/ahmedabad-to-vadodara-cab/`,
   },
   title: 'Ahmedabad to Vadodara Cab @ ₹1,999 | One-Way Taxi - Rajvee Cab',
   description: 'Book Ahmedabad to Vadodara Cab & Vadodara to Ahmedabad taxi with Rajvee Cab via NE-1 Expressway. Lowest one-way fare starting @ ₹1499. Clean AC Swift Dzire, Hyundai Aura, Ertiga, and Innova Crysta. 24x7 service.',
@@ -24,11 +25,11 @@ export default function AhmedabadToVadodaraPage() {
     '@context': 'https://schema.org',
     '@type': 'TaxiService',
     name: 'Ahmedabad to Vadodara Cab Service - Rajvee Cab',
-    url: 'https://rajvee-cab.github.io/ahmedabad-to-vadodara-cab/',
+    url: `${SITE_CONFIG.domain}/ahmedabad-to-vadodara-cab/`,
     provider: {
       '@type': 'LocalBusiness',
       name: 'Rajvee Cab',
-      telephone: '+919737872972',
+      telephone: SITE_CONFIG.phoneE164,
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Ahmedabad',
@@ -48,9 +49,9 @@ export default function AhmedabadToVadodaraPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rajvee-cab.github.io/' },
-      { '@type': 'ListItem', position: 2, name: 'Routes', item: 'https://rajvee-cab.github.io/routes/' },
-      { '@type': 'ListItem', position: 3, name: 'Ahmedabad to Vadodara Cab', item: 'https://rajvee-cab.github.io/ahmedabad-to-vadodara-cab/' }
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Routes', item: `${SITE_CONFIG.domain}/routes/` },
+      { '@type': 'ListItem', position: 3, name: 'Ahmedabad to Vadodara Cab', item: `${SITE_CONFIG.domain}/ahmedabad-to-vadodara-cab/` }
     ]
   };
 
@@ -87,7 +88,7 @@ export default function AhmedabadToVadodaraPage() {
         name: 'How do I book a cab from Ahmedabad to Vadodara?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Instant booking is available by calling +91 97378 72972 or messaging on WhatsApp for immediate vehicle confirmation.'
+          text: `Instant booking is available by calling ${SITE_CONFIG.phoneDisplay} or messaging on WhatsApp for immediate vehicle confirmation.`
         }
       }
     ]
@@ -148,11 +149,11 @@ export default function AhmedabadToVadodaraPage() {
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   className="px-5 sm:px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-black text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition transform hover:-translate-y-0.5 text-center"
                 >
                   <Phone className="w-4 h-4 text-amber-400" />
-                  <span>Call: +91 97378 72972</span>
+                  <span>Call: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={formatWhatsAppRoute({ from: 'Ahmedabad', to: 'Vadodara', fare: '₹1,499' })}

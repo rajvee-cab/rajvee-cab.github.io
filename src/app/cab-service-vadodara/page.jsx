@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
 import CityHubDetails from '@/components/CityHubDetails';
@@ -7,10 +8,10 @@ import { Phone, MessageCircle, MapPin, CheckCircle2, Plane, Building2, Landmark 
 
 export const metadata = {
   alternates: {
-    canonical: 'https://rajvee-cab.github.io/cab-service-vadodara/',
+    canonical: `${SITE_CONFIG.domain}/cab-service-vadodara/`,
   },
   title: 'Cab Service & Car Rental in Vadodara | Rent Taxi, Airport Cab & Statue of Unity Tour - Rajvee Cab',
-  description: 'Book top-rated cab service & car rental in Vadodara with Rajvee Cab. Rent Dzire, Ertiga & Innova Crysta with driver. 24x7 local, airport taxi & Statue of Unity tours. Call +91 97378 72972.',
+  description: `Book top-rated cab service & car rental in Vadodara with Rajvee Cab. Rent Dzire, Ertiga & Innova Crysta with driver. 24x7 local, airport taxi & Statue of Unity tours. Call ${SITE_CONFIG.phoneDisplay}.`,
   keywords: [
     'cab service in Vadodara',
     'taxi service Vadodara',
@@ -33,12 +34,12 @@ export default function VadodaraCabPage() {
     '@type': 'TaxiService',
     name: 'Rajvee Cab Vadodara',
     serviceType: 'Cab Service, Taxi Booking, and Car Rental with Driver in Vadodara',
-    url: 'https://rajvee-cab.github.io/cab-service-vadodara/',
+    url: `${SITE_CONFIG.domain}/cab-service-vadodara/`,
     description: 'Premier 24x7 cab service and car rental with driver in Vadodara covering Alkapuri, Vadodara Airport, Railway Station, Statue of Unity, and expressway rides to Ahmedabad and Surat.',
     provider: {
       '@type': 'LocalBusiness',
       name: 'Rajvee Cab',
-      telephone: '+919737872972',
+      telephone: SITE_CONFIG.phoneE164,
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Vadodara',
@@ -67,9 +68,9 @@ export default function VadodaraCabPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rajvee-cab.github.io/' },
-      { '@type': 'ListItem', position: 2, name: 'Gujarat Cities', item: 'https://rajvee-cab.github.io/#coverage' },
-      { '@type': 'ListItem', position: 3, name: 'Cab Service in Vadodara', item: 'https://rajvee-cab.github.io/cab-service-vadodara/' }
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Gujarat Cities', item: `${SITE_CONFIG.domain}/#coverage` },
+      { '@type': 'ListItem', position: 3, name: 'Cab Service in Vadodara', item: `${SITE_CONFIG.domain}/cab-service-vadodara/` }
     ]
   };
 
@@ -82,7 +83,7 @@ export default function VadodaraCabPage() {
         name: 'How do I book a cab in Vadodara with Rajvee Cab?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Booking a cab in Vadodara is instantaneous. Simply call our 24x7 desk at +91 97378 72972 or message on WhatsApp. Share your pickup address, travel date, and destination for immediate chauffeur and vehicle details.'
+          text: `Booking a cab in Vadodara is instantaneous. Simply call our 24x7 desk at ${SITE_CONFIG.phoneDisplay} or message on WhatsApp. Share your pickup address, travel date, and destination for immediate chauffeur and vehicle details.`
         }
       },
       {
@@ -157,11 +158,11 @@ export default function VadodaraCabPage() {
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   className="px-5 sm:px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-black text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition transform hover:-translate-y-0.5 text-center"
                 >
                   <Phone className="w-4 h-4 text-amber-400" />
-                  <span>Call: +91 97378 72972</span>
+                  <span>Call: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={formatWhatsAppCity('Vadodara')}

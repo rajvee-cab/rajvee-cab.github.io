@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import Link from 'next/link';
 import RoutesDirectory from '@/components/RoutesDirectory';
 import ReviewsSection from '@/components/ReviewsSection';
@@ -7,7 +8,7 @@ import { allRoutesData } from '@/data/allRoutesData';
 
 export const metadata = {
   alternates: {
-    canonical: 'https://rajvee-cab.github.io/routes/',
+    canonical: `${SITE_CONFIG.domain}/routes/`,
   },
   title: 'All Gujarat Cab & Taxi Routes | 500+ One-Way Outstation Taxi Hire - Rajvee Cab',
   description: 'Browse 500+ verified one-way and round-trip cab routes across Rajkot, Ahmedabad, Surat, Vadodara, Saurashtra, and all 33 districts of Gujarat. Lowest fares from ₹11/km, zero return charges, 24x7 booking.',
@@ -25,7 +26,7 @@ export const metadata = {
   openGraph: {
     title: 'All Gujarat Cab & Taxi Routes | 500+ Outstation Taxi Hire - Rajvee Cab',
     description: 'Explore 500+ verified one-way taxi routes across Gujarat. Transparent per-km rates, AC Swift Dzire, Ertiga & Innova Crysta.',
-    url: 'https://rajvee-cab.github.io/routes/',
+    url: `${SITE_CONFIG.domain}/routes/`,
     siteName: 'Rajvee Cab',
     type: 'website',
   },
@@ -57,13 +58,13 @@ export default function RoutesPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://rajvee-cab.github.io/',
+        item: `${SITE_CONFIG.domain}/`,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Routes',
-        item: 'https://rajvee-cab.github.io/routes/',
+        item: `${SITE_CONFIG.domain}/routes/`,
       },
     ],
   };
@@ -72,10 +73,10 @@ export default function RoutesPage() {
     '@context': 'https://schema.org',
     '@type': ['LocalBusiness', 'AutoRental'],
     name: 'Rajvee Cab - Gujarat Outstation Taxi Network',
-    url: 'https://rajvee-cab.github.io/routes/',
-    telephone: '+919737872972',
+    url: `${SITE_CONFIG.domain}/routes/`,
+    telephone: SITE_CONFIG.phoneE164,
     priceRange: '₹₹',
-    image: 'https://rajvee-cab.github.io/frontend/imgs/logo-w.png',
+    image: `${SITE_CONFIG.domain}/frontend/imgs/logo-w.png`,
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Greenland Chokdi',
@@ -321,11 +322,11 @@ export default function RoutesPage() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
-              href="tel:+919737872972"
+              href={`tel:${SITE_CONFIG.phoneE164}`}
               className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center gap-2"
             >
               <Phone className="w-4 h-4" />
-              <span>Call: +91 97378 72972</span>
+              <span>Call: {SITE_CONFIG.phoneDisplay}</span>
             </a>
             <a
               href={formatWhatsAppGeneral('Custom Gujarat Route Inquiry')}

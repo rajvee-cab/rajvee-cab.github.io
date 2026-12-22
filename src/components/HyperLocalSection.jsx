@@ -1,4 +1,5 @@
 'use client';
+import { SITE_CONFIG } from '@/config/site';
 import { MapPin, Clock, Navigation, Phone, MessageCircle, ShieldCheck, Sparkles, Building, CheckCircle2 } from 'lucide-react';
 import { hyperLocalCityData } from '@/data/hyperLocalData';
 
@@ -31,7 +32,7 @@ export default function HyperLocalSection({ cityKey = 'rajkot' }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {cityInfo.areas.map((area, idx) => {
             const encodedArea = encodeURIComponent(`Hello Rajvee Cab, I need an immediate / scheduled cab pickup from ${area.name} in ${cityInfo.cityName}. Please share car availability and fare.`);
-            const whatsappUrl = `https://wa.me/919737872972?text=${encodedArea}`;
+            const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodedArea}`;
 
             return (
               <div
@@ -73,7 +74,7 @@ export default function HyperLocalSection({ cityKey = 'rajkot' }) {
                 {/* Card CTA Buttons */}
                 <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-800/80">
                   <a
-                    href="tel:+919737872972"
+                    href={`tel:${SITE_CONFIG.phoneE164}`}
                     className="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition text-center"
                   >
                     <Phone className="w-3.5 h-3.5 text-amber-400" />
@@ -106,7 +107,7 @@ export default function HyperLocalSection({ cityKey = 'rajkot' }) {
             </div>
           </div>
           <a
-            href="tel:+919737872972"
+            href={`tel:${SITE_CONFIG.phoneE164}`}
             className="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider hover:bg-amber-400 transition shrink-0 whitespace-nowrap"
           >
             Dispatch Nearest Cab

@@ -1,4 +1,5 @@
 'use client';
+import { SITE_CONFIG } from '@/config/site';
 import { useState } from 'react';
 import Link from 'next/link';
 import { MapPin, Navigation, ArrowRight, ShieldCheck, Phone, MessageCircle } from 'lucide-react';
@@ -157,11 +158,11 @@ export default function GujaratNetworkSection() {
           </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
             <a
-              href="tel:+919737872972"
-              aria-label="Call Rajvee Cab at +91 97378 72972"
+              href={`tel:${SITE_CONFIG.phoneE164}`}
+              aria-label={`Call Rajvee Cab at ${SITE_CONFIG.phoneDisplay}`}
               className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white text-slate-950 text-xs font-bold hover:bg-slate-100 transition shadow-sm text-center"
             >
-              Call +91 97378 72972
+              Call {SITE_CONFIG.phoneDisplay}
             </a>
             <a
               href={formatWhatsAppGeneral('Gujarat Doorstep Pickup')}

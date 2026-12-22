@@ -1,4 +1,5 @@
 'use client';
+import { SITE_CONFIG } from '@/config/site';
 import { useState, useEffect } from 'react';
 import { MapPin, Navigation, Calendar, Car, Phone, Send, ArrowUpDown } from 'lucide-react';
 import { formatWhatsAppBooking } from '@/utils/whatsapp';
@@ -275,7 +276,7 @@ export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'A
                 localStorage.setItem('rajvee_user_phone', val);
               } catch (_) {}
             }}
-            placeholder="e.g. 97378 72972 (Auto-fill ready)"
+            placeholder={`e.g. ${SITE_CONFIG.phoneShort} (Auto-fill ready)`}
             required
             className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm font-semibold text-slate-800"
           />

@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import './globals.css';
 import { Outfit } from 'next/font/google';
 import Navbar from '@/components/Navbar';
@@ -18,16 +19,21 @@ export const viewport = {
 };
 
 export const metadata = {
-  metadataBase: new URL('https://rajvee-cab.github.io'),
+  metadataBase: new URL(SITE_CONFIG.domain),
   title: 'Rajvee Cab | 24x7 Cab Booking & Car Rental in Rajkot, Ahmedabad, Gujarat Taxi Hire',
-  description: 'Book 24x7 cab service & car rental with driver across Rajkot, Ahmedabad, Surat, Vadodara & Gujarat with Rajvee Cab. Best rates for One-Way taxi, rent Ertiga, Innova Crysta & Dzire. Call/WhatsApp +91 97378 72972.',
+  description: `Book 24x7 cab service & car rental with driver across Rajkot, Ahmedabad, Surat, Vadodara & Gujarat with Rajvee Cab. Best rates for One-Way taxi, rent Ertiga, Innova Crysta & Dzire. Call/WhatsApp ${SITE_CONFIG.phoneDisplay}.`,
   alternates: {
-    canonical: 'https://rajvee-cab.github.io/',
+    canonical: `${SITE_CONFIG.domain}/`,
   },
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon.ico',
-    apple: '/icon-192.png',
+    icon: [
+      { url: '/favicon-32x32.png?v=3', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-16x16.png?v=3', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon.ico?v=3', sizes: 'any' },
+      { url: '/icon-192.png?v=3', sizes: '192x192', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico?v=3',
+    apple: '/apple-touch-icon.png?v=3',
   },
   manifest: '/manifest.json',
   keywords: [
@@ -65,11 +71,11 @@ export const metadata = {
   openGraph: {
     title: 'Rajvee Cab | Best Cab Service & Car Rental in Rajkot, Ahmedabad & Gujarat',
     description: 'Safe, sanitized, budget-friendly cabs and car rental with driver in Rajkot, Ahmedabad, and outstation routes. Instant booking on WhatsApp & Call!',
-    url: 'https://rajvee-cab.github.io/',
+    url: `${SITE_CONFIG.domain}/`,
     siteName: 'Rajvee Cab',
     images: [
       {
-        url: 'https://rajvee-cab.github.io/images/welcome.jpg',
+        url: `${SITE_CONFIG.domain}/images/welcome.jpg`,
         width: 1200,
         height: 630,
         alt: 'Rajvee Cab Gujarat',
@@ -82,7 +88,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Rajvee Cab | 24x7 Cab Service & Car Rental in Gujarat',
     description: 'Book One-Way & Round Trip Cabs across Gujarat at the best rates. Rent Swift Dzire, Ertiga, Innova Crysta.',
-    images: ['https://rajvee-cab.github.io/images/welcome.jpg'],
+    images: [`${SITE_CONFIG.domain}/images/welcome.jpg`],
   },
   other: {
     'geo.region': 'IN-GJ',
@@ -99,20 +105,20 @@ export default function RootLayout({ children }) {
   const schemaTaxiService = {
     '@context': 'https://schema.org',
     '@type': ['LocalBusiness', 'AutoRental'],
-    '@id': 'https://rajvee-cab.github.io/#business',
+    '@id': `${SITE_CONFIG.domain}/#business`,
     name: 'Rajvee Cab',
     alternateName: 'Rajvee Travels',
     serviceType: 'Cab Service, Taxi Booking, and Car Rental with Driver',
-    url: 'https://rajvee-cab.github.io/',
-    logo: 'https://rajvee-cab.github.io/frontend/imgs/logo-w.png',
-    image: 'https://rajvee-cab.github.io/images/welcome.jpg',
-    telephone: '+919737872972',
-    email: 'rajveecab@gmail.com',
+    url: `${SITE_CONFIG.domain}/`,
+    logo: `${SITE_CONFIG.domain}/frontend/imgs/logo-w.png`,
+    image: `${SITE_CONFIG.domain}/images/welcome.jpg`,
+    telephone: SITE_CONFIG.phoneE164,
+    email: SITE_CONFIG.email,
     priceRange: '₹₹',
     description: 'Rajvee Cab provides professional, on-time, and budget-friendly outstation, one-way, round-trip, and airport taxi services and car rental across Rajkot, Ahmedabad, Surat, Vadodara, and all 33 districts of Gujarat.',
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+919737872972',
+      telephone: SITE_CONFIG.phoneE164,
       contactType: 'reservations',
       areaServed: 'IN-GJ',
       availableLanguage: ['English', 'Gujarati', 'Hindi'],
@@ -177,7 +183,7 @@ export default function RootLayout({ children }) {
           name: 'Rajkot to Hirasar Airport Cab',
           priceCurrency: 'INR',
           price: '699',
-          url: 'https://rajvee-cab.github.io/rajkot-to-hirasar-airport-cab/',
+          url: `${SITE_CONFIG.domain}/rajkot-to-hirasar-airport-cab/`,
           description: 'Fixed one-way AC Sedan transfer to Rajkot Hirasar International Airport (HSR)',
         },
         {
@@ -185,7 +191,7 @@ export default function RootLayout({ children }) {
           name: 'Rajkot to Ahmedabad One-Way Cab',
           priceCurrency: 'INR',
           price: '2299',
-          url: 'https://rajvee-cab.github.io/rajkot-to-ahmedabad-cab/',
+          url: `${SITE_CONFIG.domain}/rajkot-to-ahmedabad-cab/`,
           description: 'One-way AC Sedan cab from Rajkot to Ahmedabad via NH-47',
         },
       ],
@@ -218,12 +224,12 @@ export default function RootLayout({ children }) {
   const schemaWebSite = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': 'https://rajvee-cab.github.io/#website',
+    '@id': `${SITE_CONFIG.domain}/#website`,
     name: 'Rajvee Cab',
     alternateName: ['Rajvee Cab Rajkot', 'RajveeCab', 'Rajvee Travels'],
-    url: 'https://rajvee-cab.github.io/',
+    url: `${SITE_CONFIG.domain}/`,
     publisher: {
-      '@id': 'https://rajvee-cab.github.io/#business',
+      '@id': `${SITE_CONFIG.domain}/#business`,
     },
   };
 

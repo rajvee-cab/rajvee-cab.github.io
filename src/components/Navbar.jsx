@@ -1,4 +1,5 @@
 'use client';
+import { SITE_CONFIG } from '@/config/site';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -133,12 +134,12 @@ export default function Navbar() {
                     24x7 Available
                   </div>
                   <a
-                    href="tel:+919737872972"
+                    href={`tel:${SITE_CONFIG.phoneE164}`}
                     onClick={() => trackCallClick('navbar_header')}
-                    aria-label="Call Rajvee Cab at +91 97378 72972"
+                    aria-label={`Call Rajvee Cab at ${SITE_CONFIG.phoneDisplay}`}
                     className="text-xs sm:text-[13px] 2xl:text-[14px] font-bold text-white hover:text-amber-400 transition tracking-wide"
                   >
-                    +91 97378 72972
+                    {SITE_CONFIG.phoneDisplay}
                   </a>
                 </div>
               </div>
@@ -245,14 +246,14 @@ export default function Navbar() {
                   24x7 Booking Helpline
                 </div>
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   onClick={() => {
                     trackCallClick('navbar_drawer');
                     setIsOpen(false);
                   }}
                   className="text-base font-black text-white hover:text-amber-400 transition block"
                 >
-                  +91 97378 72972
+                  {SITE_CONFIG.phoneDisplay}
                 </a>
                 <p className="text-[11px] text-slate-400 m-0 mt-1">
                   Greenland Chokdi, Rajkot, Gujarat

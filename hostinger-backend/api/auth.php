@@ -1,0 +1,91 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/config.php';
+
+handleCors();
+startSecureSession();
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+
+try {
+    $pdo = getDb();
+
+    // Ensure at least one default admin exists on fresh DB setup
+    $count = (int)$pdo->query('SELECT COUNT(*) FROM admin_users')->fetchColumn();
+    if ($count === 0) {
+        $hash = password_hash(DEFAULT_ADMIN_PASS, PASSWORD_BCRYPT);
+        $stmt = $pdo->prepare('INSERT INTO admin_users (username, password_hash, full_name) VALUES (?, ?, ?)');
+        $stmt->execute([DEFAULT_ADMIN_USER, $hash, 'Rajvee Cab Owner']);
+    }
+
+    if ($method === 'GET') {
+        if (!empty($_SESSION['rajvee_admin_id'])) {
+            sendJson([
+                'ok' => true,
+                'authenticated' => true,
+                'user' => [
+                    'username' => $_SESSION['rajvee_admin_user'] ?? 'admin',
+                    'fullName' => $_SESSION['rajvee_admin_name'] ?? 'Admin',
+                ],
+            ]);
+        }
+        sendJson(['ok' => true, 'authenticated' => false]);
+    }
+
+    if ($method === 'POST') {
+        $input = readJsonInput();
+        $action = $input['action'] ?? 'login';
+
+        if ($action === 'logout') {
+            $_SESSION = [];
+            session_destroy();
+            sendJson(['ok' => true, 'authenticated' => false]);
+        }
+
+        if ($action === 'change_password') {
+            $admin = requireAdminAuth();
+            $current = (string)($input['currentPassword'] ?? '');
+            $next = (string)($input['newPassword'] ?? '');
+            if (strlen($next) < 6) {
+                sendJson(['ok' => false, 'error' => 'New password must be at least 6 characters.'], 400);
+            }
+            $stmt = $pdo->prepare('SELECT password_hash FROM admin_users WHERE id = ?');
+            $stmt->execute([$admin['id']]);
+            $row = $stmt->fetch();
+            if (!$row || !password_verify($current, $row['password_hash'])) {
+                sendJson(['ok' => false, 'error' => 'Current password is incorrect.'], 403);
+            }
+            $upd = $pdo->prepare('UPDATE admin_users SET password_hash = ? WHERE id = ?');
+            $upd->execute([password_hash($next, PASSWORD_BCRYPT), $admin['id']]);
+            sendJson(['ok' => true, 'message' => 'Password updated successfully.']);
+        }
+
+        // Login flow
+        $username = trim((string)($input['username'] ?? ''));
+        $password = (string)($input['password'] ?? '');
+        $stmt = $pdo->prepare('SELECT id, username, password_hash, full_name FROM admin_users WHERE username = ? LIMIT 1');
+        $stmt->execute([$username]);
+        $user = $stmt->fetch();
+
+        if (!$user || !password_verify($password, $user['password_hash'])) {
+            sendJson(['ok' => false, 'error' => 'Invalid username or password.'], 401);
+        }
+
+        session_regenerate_id(true);
+        $_SESSION['rajvee_admin_id'] = (int)$user['id'];
+        $_SESSION['rajvee_admin_user'] = $user['username'];
+        $_SESSION['rajvee_admin_name'] = $user['full_name'];
+
+        sendJson([
+            'ok' => true,
+            'authenticated' => true,
+            'user' => [
+                'username' => $user['username'],
+                'fullName' => $user['full_name'],
+            ],
+        ]);
+    }
+
+    sendJson(['ok' => false, 'error' => 'Method not allowed'], 405);
+} catch (Throwable $e) {
+    sendJson(['ok' => false, 'error' => 'Server error occurred.'], 500);
+}

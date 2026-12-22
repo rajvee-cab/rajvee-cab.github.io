@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
 import CityHubDetails from '@/components/CityHubDetails';
@@ -7,10 +8,10 @@ import { Phone, MessageCircle, MapPin, CheckCircle2, Plane, Building2, Train } f
 
 export const metadata = {
   alternates: {
-    canonical: 'https://rajvee-cab.github.io/cab-service-rajkot/',
+    canonical: `${SITE_CONFIG.domain}/cab-service-rajkot/`,
   },
   title: 'Cab Service & Car Rental in Rajkot | Rent Taxi, Airport Cab & Car Hire - Rajvee Cab',
-  description: 'Book top-rated cab service & car rental in Rajkot with Rajvee Cab. Rent Dzire, Ertiga & Innova Crysta with verified driver. 24x7 local, Hirasar Airport & outstation drops. Call +91 97378 72972.',
+  description: `Book top-rated cab service & car rental in Rajkot with Rajvee Cab. Rent Dzire, Ertiga & Innova Crysta with verified driver. 24x7 local, Hirasar Airport & outstation drops. Call ${SITE_CONFIG.phoneDisplay}.`,
   keywords: [
     'cab service in Rajkot',
     'taxi service Rajkot',
@@ -35,12 +36,12 @@ export default function RajkotCabPage() {
     '@type': 'TaxiService',
     name: 'Rajvee Cab Rajkot',
     serviceType: 'Cab Service, Taxi Booking, and Car Rental with Driver in Rajkot',
-    url: 'https://rajvee-cab.github.io/cab-service-rajkot/',
+    url: `${SITE_CONFIG.domain}/cab-service-rajkot/`,
     description: 'Premier cab service, taxi booking, and car rental with driver in Rajkot covering Hirasar Airport, Kalawad Road, Greenland Chokdi, and outstation trips.',
     provider: {
       '@type': 'LocalBusiness',
       name: 'Rajvee Cab',
-      telephone: '+919737872972',
+      telephone: SITE_CONFIG.phoneE164,
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Greenland Chokdi',
@@ -75,9 +76,9 @@ export default function RajkotCabPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rajvee-cab.github.io/' },
-      { '@type': 'ListItem', position: 2, name: 'Gujarat Cities', item: 'https://rajvee-cab.github.io/#coverage' },
-      { '@type': 'ListItem', position: 3, name: 'Cab Service in Rajkot', item: 'https://rajvee-cab.github.io/cab-service-rajkot/' }
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Gujarat Cities', item: `${SITE_CONFIG.domain}/#coverage` },
+      { '@type': 'ListItem', position: 3, name: 'Cab Service in Rajkot', item: `${SITE_CONFIG.domain}/cab-service-rajkot/` }
     ]
   };
 
@@ -90,7 +91,7 @@ export default function RajkotCabPage() {
         name: 'How do I book a cab in Rajkot with Rajvee Cab?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Booking a cab in Rajkot is instantaneous. Simply call our 24x7 desk at +91 97378 72972 or message on WhatsApp. Share your pickup address, travel date, and destination for immediate chauffeur and vehicle details.'
+          text: `Booking a cab in Rajkot is instantaneous. Simply call our 24x7 desk at ${SITE_CONFIG.phoneDisplay} or message on WhatsApp. Share your pickup address, travel date, and destination for immediate chauffeur and vehicle details.`
         }
       },
       {
@@ -166,11 +167,11 @@ export default function RajkotCabPage() {
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-black text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition min-h-[48px]"
                 >
                   <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Call: +91 97378 72972</span>
+                  <span>Call: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={formatWhatsAppCity('Rajkot')}

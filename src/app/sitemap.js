@@ -1,8 +1,9 @@
 import { dynamicRoutesData } from '@/data/allRoutesData';
 import { blogPosts } from '@/data/blogData';
+import { SITE_CONFIG } from '@/config/site';
 
 export default function sitemap() {
-  const baseUrl = 'https://rajvee-cab.github.io';
+  const baseUrl = SITE_CONFIG.domain;
   const now = new Date();
 
   const dynamicRouteEntries = dynamicRoutesData.map((route) => ({

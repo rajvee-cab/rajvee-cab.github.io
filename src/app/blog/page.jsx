@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import Link from 'next/link';
 import BlogDirectory from '@/components/BlogDirectory';
 import { Compass, Sparkles, MapPin, ShieldCheck, ChevronRight, Phone, MessageCircle } from 'lucide-react';
@@ -5,7 +6,7 @@ import { formatWhatsAppGeneral } from '@/utils/whatsapp';
 
 export const metadata = {
   alternates: {
-    canonical: 'https://rajvee-cab.github.io/blog/',
+    canonical: `${SITE_CONFIG.domain}/blog/`,
   },
   title: 'Gujarat Travel & Outstation Cab Guides | Tourism, Routes & Fares - Rajvee Cab',
   description: 'Expert travel guides for Gujarat road trips. Detailed itineraries, temple timings for Dwarka & Somnath, Hirasar Airport taxi rates, Statue of Unity day tours, and Sasan Gir safari cabs.',
@@ -22,7 +23,7 @@ export const metadata = {
   openGraph: {
     title: 'Gujarat Travel & Outstation Cab Guides | Tourism, Routes & Fares - Rajvee Cab',
     description: 'Expert travel guides for Gujarat road trips. Detailed itineraries, temple timings for Dwarka & Somnath, Hirasar Airport taxi rates, Statue of Unity day tours, and Sasan Gir safari cabs.',
-    url: 'https://rajvee-cab.github.io/blog/',
+    url: `${SITE_CONFIG.domain}/blog/`,
     siteName: 'Rajvee Cab',
     locale: 'en_IN',
     type: 'website',
@@ -38,13 +39,13 @@ export default function BlogHubPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://rajvee-cab.github.io/',
+        item: `${SITE_CONFIG.domain}/`,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Travel Guides & Blog',
-        item: 'https://rajvee-cab.github.io/blog/',
+        item: `${SITE_CONFIG.domain}/blog/`,
       },
     ],
   };
@@ -54,12 +55,12 @@ export default function BlogHubPage() {
     '@type': 'Blog',
     name: 'Rajvee Cab Gujarat Travel & Tourism Desk',
     description: 'Authoritative guides on highway routes, airport transfers, pilgrimage tours, and taxi fare calculations across Gujarat.',
-    url: 'https://rajvee-cab.github.io/blog/',
+    url: `${SITE_CONFIG.domain}/blog/`,
     publisher: {
       '@type': 'TaxiService',
       name: 'Rajvee Cab',
-      url: 'https://rajvee-cab.github.io/',
-      telephone: '+919737872972',
+      url: `${SITE_CONFIG.domain}/`,
+      telephone: SITE_CONFIG.phoneE164,
     },
   };
 
@@ -114,11 +115,11 @@ export default function BlogHubPage() {
               {/* Fast Booking CTA */}
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider shadow hover:bg-amber-400 transition"
                 >
                   <Phone className="w-4 h-4" />
-                  <span>Call 24x7: +91 97378 72972</span>
+                  <span>Call 24x7: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={formatWhatsAppGeneral('Custom Tour Planning Request')}

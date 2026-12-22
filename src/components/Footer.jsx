@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Phone, Mail, MapPin, MessageCircle, ShieldCheck, Clock, ExternalLink, Facebook, Instagram } from 'lucide-react';
@@ -22,11 +23,11 @@ export default function Footer() {
                   24x7 Helpline
                 </span>
                 <a
-                  href="tel:+919737872972"
-                  aria-label="Call Rajvee Cab 24x7 helpline at +91 97378 72972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
+                  aria-label={`Call Rajvee Cab 24x7 helpline at ${SITE_CONFIG.phoneDisplay}`}
                   className="text-sm sm:text-base text-white font-extrabold hover:text-amber-400 transition truncate block"
                 >
-                  +91 97378 72972
+                  {SITE_CONFIG.phoneDisplay}
                 </a>
               </div>
             </div>
@@ -41,11 +42,11 @@ export default function Footer() {
                   Email Support
                 </span>
                 <a
-                  href="mailto:rajveecab@gmail.com"
-                  aria-label="Email Rajvee Cab customer support at rajveecab@gmail.com"
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  aria-label={`Email Rajvee Cab customer support at ${SITE_CONFIG.email}`}
                   className="text-sm sm:text-base text-white font-extrabold hover:text-amber-400 transition truncate block"
                 >
-                  rajveecab@gmail.com
+                  {SITE_CONFIG.email}
                 </a>
               </div>
             </div>

@@ -1,3 +1,5 @@
+import { SITE_CONFIG } from '@/config/site';
+
 export default function robots() {
   const aiCrawlers = [
     'Googlebot',
@@ -16,12 +18,13 @@ export default function robots() {
       {
         userAgent: '*',
         allow: '/',
+        disallow: ['/admin/', '/api/'],
       },
       ...aiCrawlers.map((bot) => ({
         userAgent: bot,
         allow: '/',
       })),
     ],
-    sitemap: 'https://rajvee-cab.github.io/sitemap.xml',
+    sitemap: `${SITE_CONFIG.domain}/sitemap.xml`,
   };
 }

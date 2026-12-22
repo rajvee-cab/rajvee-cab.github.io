@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { blogPosts } from '@/data/blogData';
@@ -31,14 +32,14 @@ export async function generateMetadata({ params }) {
 
   return {
     alternates: {
-      canonical: `https://rajvee-cab.github.io/blog/${post.slug}/`,
+      canonical: `${SITE_CONFIG.domain}/blog/${post.slug}/`,
     },
     title: post.metaTitle || `${post.title} - Rajvee Cab`,
     description: post.metaDescription || post.summary,
     openGraph: {
       title: post.metaTitle || post.title,
       description: post.metaDescription || post.summary,
-      url: `https://rajvee-cab.github.io/blog/${post.slug}/`,
+      url: `${SITE_CONFIG.domain}/blog/${post.slug}/`,
       siteName: 'Rajvee Cab',
       locale: 'en_IN',
       type: 'article',
@@ -61,19 +62,19 @@ export default function BlogPostPage({ params }) {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://rajvee-cab.github.io/',
+        item: `${SITE_CONFIG.domain}/`,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Travel Guides',
-        item: 'https://rajvee-cab.github.io/blog/',
+        item: `${SITE_CONFIG.domain}/blog/`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: post.title,
-        item: `https://rajvee-cab.github.io/blog/${post.slug}/`,
+        item: `${SITE_CONFIG.domain}/blog/${post.slug}/`,
       },
     ],
   };
@@ -83,23 +84,23 @@ export default function BlogPostPage({ params }) {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.summary,
-    url: `https://rajvee-cab.github.io/blog/${post.slug}/`,
+    url: `${SITE_CONFIG.domain}/blog/${post.slug}/`,
     datePublished: '2026-10-23T00:00:00+05:30',
     dateModified: '2026-10-23T00:00:00+05:30',
     author: {
       '@type': 'Organization',
       name: 'Rajvee Cab Travel Desk',
-      url: 'https://rajvee-cab.github.io/',
+      url: `${SITE_CONFIG.domain}/`,
     },
     publisher: {
       '@type': 'TaxiService',
       name: 'Rajvee Cab',
-      url: 'https://rajvee-cab.github.io/',
-      telephone: '+919737872972',
+      url: `${SITE_CONFIG.domain}/`,
+      telephone: SITE_CONFIG.phoneE164,
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://rajvee-cab.github.io/blog/${post.slug}/`,
+      '@id': `${SITE_CONFIG.domain}/blog/${post.slug}/`,
     },
   };
 
@@ -117,7 +118,7 @@ export default function BlogPostPage({ params }) {
   };
 
   const whatsappMessage = `Hello Rajvee Cab, I am reading your guide "${post.title}". I would like to book a cab / get a quote for this tour. Please share vehicle availability.`;
-  const whatsappUrl = `https://wa.me/919737872972?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <>
@@ -288,11 +289,11 @@ export default function BlogPostPage({ params }) {
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider shadow hover:bg-amber-400 transition"
                 >
                   <Phone className="w-4 h-4" />
-                  <span>Call Chauffeur Desk: +91 97378 72972</span>
+                  <span>Call Chauffeur Desk: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={whatsappUrl}

@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
 import CityHubDetails from '@/components/CityHubDetails';
@@ -6,10 +7,10 @@ import { Phone, MessageCircle, MapPin, CheckCircle2, Plane, Building2, Landmark 
 
 export const metadata = {
   alternates: {
-    canonical: 'https://rajvee-cab.github.io/cab-service-bhavnagar/',
+    canonical: `${SITE_CONFIG.domain}/cab-service-bhavnagar/`,
   },
   title: 'Cab Service in Bhavnagar | Palitana & Alang Taxi Booking - Rajvee Cab',
-  description: 'Book reliable cab service in Bhavnagar with Rajvee Cab. Clean AC taxis for Bhavnagar Airport, Palitana Jain Temples, Alang Ship Breaking Yard, and one-way drops to Ahmedabad and Rajkot. Call +91 97378 72972.',
+  description: `Book reliable cab service in Bhavnagar with Rajvee Cab. Clean AC taxis for Bhavnagar Airport, Palitana Jain Temples, Alang Ship Breaking Yard, and one-way drops to Ahmedabad and Rajkot. Call ${SITE_CONFIG.phoneDisplay}.`,
   keywords: [
     'cab service in Bhavnagar',
     'taxi service Bhavnagar',
@@ -27,12 +28,12 @@ export default function BhavnagarCabPage() {
     '@type': 'TaxiService',
     name: 'Rajvee Cab Bhavnagar',
     serviceType: 'Cab and Taxi Service in Bhavnagar',
-    url: 'https://rajvee-cab.github.io/cab-service-bhavnagar/',
+    url: `${SITE_CONFIG.domain}/cab-service-bhavnagar/`,
     description: 'Premier cab service in Bhavnagar covering Bhavnagar Airport, Palitana pilgrimage, Alang, Sihor, and direct drops to Ahmedabad.',
     provider: {
       '@type': 'LocalBusiness',
       name: 'Rajvee Cab',
-      telephone: '+919737872972',
+      telephone: SITE_CONFIG.phoneE164,
       address: {
       '@type': 'PostalAddress',
       addressLocality: 'Bhavnagar',
@@ -56,9 +57,9 @@ export default function BhavnagarCabPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rajvee-cab.github.io/' },
-      { '@type': 'ListItem', position: 2, name: 'Gujarat Cities', item: 'https://rajvee-cab.github.io/#coverage' },
-      { '@type': 'ListItem', position: 3, name: 'Cab Service in Bhavnagar', item: 'https://rajvee-cab.github.io/cab-service-bhavnagar/' }
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Gujarat Cities', item: `${SITE_CONFIG.domain}/#coverage` },
+      { '@type': 'ListItem', position: 3, name: 'Cab Service in Bhavnagar', item: `${SITE_CONFIG.domain}/cab-service-bhavnagar/` }
     ]
   };
 
@@ -71,7 +72,7 @@ export default function BhavnagarCabPage() {
         name: 'How do I book a cab in Bhavnagar with Rajvee Cab?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Booking a cab in Bhavnagar is instantaneous. Simply call our 24x7 desk at +91 97378 72972 or message on WhatsApp. Share your pickup address, travel date, and destination for immediate chauffeur and vehicle details.'
+          text: `Booking a cab in Bhavnagar is instantaneous. Simply call our 24x7 desk at ${SITE_CONFIG.phoneDisplay} or message on WhatsApp. Share your pickup address, travel date, and destination for immediate chauffeur and vehicle details.`
         }
       },
       {
@@ -146,11 +147,11 @@ export default function BhavnagarCabPage() {
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                 <a
-                  href="tel:+919737872972"
+                  href={`tel:${SITE_CONFIG.phoneE164}`}
                   className="px-5 sm:px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-black text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition transform hover:-translate-y-0.5 text-center"
                 >
                   <Phone className="w-4 h-4 text-amber-400" />
-                  <span>Call: +91 97378 72972</span>
+                  <span>Call: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={formatWhatsAppCity('Bhavnagar')}

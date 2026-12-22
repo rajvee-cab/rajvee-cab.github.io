@@ -1,0 +1,148 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/config.php';
+
+handleCors();
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+
+try {
+    $pdo = getDb();
+
+    // PUBLIC: Capture incoming booking form, WhatsApp click, or Call click
+    if ($method === 'POST') {
+        $in = readJsonInput();
+        if (empty($in)) {
+            sendJson(['ok' => false, 'error' => 'Invalid payload'], 400);
+        }
+
+        $allowedSources = ['Form', 'WhatsApp', 'Call'];
+        $source = in_array($in['leadSource'] ?? '', $allowedSources, true) ? $in['leadSource'] : 'Form';
+
+        $lead = [
+            'lead_source' => $source,
+            'trip_type' => mb_substr(trim((string)($in['tripType'] ?? 'One Way')), 0, 100),
+            'car_type' => mb_substr(trim((string)($in['carType'] ?? 'Swift Dzire (Sedan)')), 0, 100),
+            'pickup' => mb_substr(trim((string)($in['pickup'] ?? 'Rajkot')), 0, 180),
+            'drop_location' => mb_substr(trim((string)($in['drop'] ?? 'Ahmedabad')), 0, 180),
+            'travel_date' => mb_substr(trim((string)($in['date'] ?? 'Immediate / Today')), 0, 80),
+            'contact_no' => mb_substr(trim((string)($in['contactNo'] ?? 'WhatsApp Lead')), 0, 60),
+            'page_url' => mb_substr(trim((string)($in['pageUrl'] ?? '')), 0, 400),
+            'utm_source' => mb_substr(trim((string)($in['utmSource'] ?? 'direct')), 0, 120),
+            'client_timestamp' => mb_substr(trim((string)($in['timestamp'] ?? '')), 0, 80),
+            'ip_hash' => hash('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? '')),
+        ];
+
+        $stmt = $pdo->prepare(
+            'INSERT INTO leads (
+                lead_source, trip_type, car_type, pickup, drop_location,
+                travel_date, contact_no, page_url, utm_source, client_timestamp, ip_hash
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->execute([
+            $lead['lead_source'],
+            $lead['trip_type'],
+            $lead['car_type'],
+            $lead['pickup'],
+            $lead['drop_location'],
+            $lead['travel_date'],
+            $lead['contact_no'],
+            $lead['page_url'],
+            $lead['utm_source'],
+            $lead['client_timestamp'],
+            $lead['ip_hash'],
+        ]);
+
+        notifyNewLead($lead);
+        sendJson(['ok' => true, 'id' => (int)$pdo->lastInsertId()], 201);
+    }
+
+    // ADMIN ONLY: List leads & dashboard KPIs
+    if ($method === 'GET') {
+        requireAdminAuth();
+
+        $status = trim((string)($_GET['status'] ?? ''));
+        $source = trim((string)($_GET['source'] ?? ''));
+        $search = trim((string)($_GET['search'] ?? ''));
+        $limit = max(10, min(500, (int)($_GET['limit'] ?? 200)));
+
+        $where = [];
+        $params = [];
+        if ($status !== '' && $status !== 'All') {
+            $where[] = 'status = ?';
+            $params[] = $status;
+        }
+        if ($source !== '' && $source !== 'All') {
+            $where[] = 'lead_source = ?';
+            $params[] = $source;
+        }
+        if ($search !== '') {
+            $where[] = '(pickup LIKE ? OR drop_location LIKE ? OR contact_no LIKE ? OR driver_name LIKE ? OR page_url LIKE ?)';
+            $like = '%' . $search . '%';
+            array_push($params, $like, $like, $like, $like, $like);
+        }
+
+        $sql = 'SELECT * FROM leads';
+        if (!empty($where)) {
+            $sql .= ' WHERE ' . implode(' AND ', $where);
+        }
+        $sql .= ' ORDER BY id DESC LIMIT ' . $limit;
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
+        $rows = $stmt->fetchAll();
+
+        $stats = $pdo->query(
+            "SELECT
+                COUNT(*) AS total,
+                SUM(DATE(created_at) = CURDATE()) AS today_count,
+                SUM(status = 'New') AS new_count,
+                SUM(status = 'Booked') AS booked_count,
+                SUM(status = 'Completed') AS completed_count,
+                SUM(lead_source = 'Form') AS form_count,
+                SUM(lead_source = 'WhatsApp') AS whatsapp_count,
+                SUM(lead_source = 'Call') AS call_count
+             FROM leads"
+        )->fetch();
+
+        sendJson(['ok' => true, 'leads' => $rows, 'stats' => $stats]);
+    }
+
+    // ADMIN ONLY: Update lead status, driver, fare quote, or notes
+    if ($method === 'PATCH') {
+        requireAdminAuth();
+        $in = readJsonInput();
+        $id = (int)($in['id'] ?? 0);
+        if ($id <= 0) {
+            sendJson(['ok' => false, 'error' => 'Invalid lead ID'], 400);
+        }
+
+        $allowedStatuses = ['New', 'Contacted', 'Booked', 'Completed', 'Cancelled'];
+        $status = in_array($in['status'] ?? '', $allowedStatuses, true) ? $in['status'] : 'New';
+        $quotedFare = mb_substr(trim((string)($in['quotedFare'] ?? '')), 0, 40);
+        $driverName = mb_substr(trim((string)($in['driverName'] ?? '')), 0, 100);
+        $driverPhone = mb_substr(trim((string)($in['driverPhone'] ?? '')), 0, 25);
+        $notes = trim((string)($in['notes'] ?? ''));
+
+        $stmt = $pdo->prepare(
+            'UPDATE leads SET status = ?, quoted_fare = ?, driver_name = ?, driver_phone = ?, notes = ? WHERE id = ?'
+        );
+        $stmt->execute([$status, $quotedFare, $driverName, $driverPhone, $notes, $id]);
+        sendJson(['ok' => true]);
+    }
+
+    // ADMIN ONLY: Delete lead
+    if ($method === 'DELETE') {
+        requireAdminAuth();
+        $id = (int)($_GET['id'] ?? (readJsonInput()['id'] ?? 0));
+        if ($id <= 0) {
+            sendJson(['ok' => false, 'error' => 'Invalid lead ID'], 400);
+        }
+        $stmt = $pdo->prepare('DELETE FROM leads WHERE id = ?');
+        $stmt->execute([$id]);
+        sendJson(['ok' => true]);
+    }
+
+    sendJson(['ok' => false, 'error' => 'Method not allowed'], 405);
+} catch (Throwable $e) {
+    sendJson(['ok' => false, 'error' => 'Unable to process leads request.'], 500);
+}
