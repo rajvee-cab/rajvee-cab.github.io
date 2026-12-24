@@ -165,8 +165,8 @@
             <table class="w-full text-left text-xs">
               <thead class="bg-slate-900 text-white uppercase text-[11px] tracking-wider">
                 <tr>
-                  <th class="p-3.5">Date / Source</th>
-                  <th class="p-3.5">Route &amp; Trip</th>
+                  <th class="p-3.5">Inquiry Time / Source</th>
+                  <th class="p-3.5">Route, Trip &amp; Travel Date</th>
                   <th class="p-3.5">Customer Phone</th>
                   <th class="p-3.5">Status &amp; Fare</th>
                   <th class="p-3.5">Driver / Notes</th>
@@ -370,7 +370,11 @@
           </div>
         </div>
         <div>
-          <label class="block font-bold text-slate-600 mb-1">Notes / Travel Date</label>
+          <label class="block font-bold text-slate-600 mb-1">Travel Date</label>
+          <input id="editTravelDate" type="text" placeholder="e.g. 2026-12-26 or Immediate / Today" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-600 mb-1">Dispatch Notes</label>
           <textarea id="editNotes" rows="2" placeholder="Flight timing, pickup landmark, advance paid..."
             class="w-full px-3 py-2 rounded-lg border border-slate-300 font-medium"></textarea>
         </div>
@@ -645,7 +649,7 @@ email: '${email}',`;
             if (st !== 'All' && itemStatus !== st) return false;
             if (src !== 'All' && itemSource !== src) return false;
             if (q) {
-              const hay = `${item.pickup} ${item.drop_location || item.drop} ${item.contact_no || item.contactNo} ${item.driver_name || item.driverName} ${item.page_url || item.pageUrl}`.toLowerCase();
+              const hay = `${item.pickup} ${item.drop_location || item.drop} ${item.travel_date || item.travelDate || item.date || ''} ${item.contact_no || item.contactNo} ${item.driver_name || item.driverName} ${item.page_url || item.pageUrl}`.toLowerCase();
               if (!hay.includes(q)) return false;
             }
             return true;
@@ -698,6 +702,7 @@ email: '${email}',`;
           const phone = row.contact_no || row.contactNo || 'WhatsApp Lead';
           const car = row.car_type || row.carType || '';
           const trip = row.trip_type || row.tripType || '';
+          const travelDate = row.travel_date || row.travelDate || row.date || 'Immediate / Today';
           const status = row.status || 'New';
           const fare = row.quoted_fare || row.quotedFare || '-';
           const drvName = row.driver_name || row.driverName || '';
@@ -716,6 +721,7 @@ email: '${email}',`;
             <td class="p-3.5 align-top">
               <div class="font-extrabold text-slate-900">${pickup} &rarr; ${drop}</div>
               <div class="text-[11px] text-slate-500">${car} &bull; ${trip}</div>
+              <div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200/70 text-[10px] font-bold">Travel: ${travelDate}</div>
             </td>
             <td class="p-3.5 align-top">
               <div class="font-extrabold text-slate-900">${phone}</div>
@@ -761,6 +767,7 @@ email: '${email}',`;
         el('editDrop').value = row ? (row.drop_location || row.drop || '') : 'Ahmedabad';
         el('editPhone').value = row ? (row.contact_no || row.contactNo || '') : '';
         el('editCar').value = row ? (row.car_type || row.carType || '') : 'Swift Dzire (Sedan)';
+        el('editTravelDate').value = row ? (row.travel_date || row.travelDate || row.date || 'Immediate / Today') : 'Immediate / Today';
         el('editStatus').value = row ? (row.status || 'New') : 'Booked';
         el('editFare').value = row ? (row.quoted_fare || row.quotedFare || '') : '';
         el('editDriverName').value = row ? (row.driver_name || row.driverName || '') : '';
@@ -788,6 +795,11 @@ email: '${email}',`;
       el('leadEditForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const id = Number(el('editId').value || 0);
+        const pickup = el('editPickup').value.trim();
+        const drop = el('editDrop').value.trim();
+        const contactNo = el('editPhone').value.trim();
+        const carType = el('editCar').value.trim();
+        const travelDate = el('editTravelDate').value.trim() || 'Immediate / Today';
         const status = el('editStatus').value;
         const quotedFare = el('editFare').value.trim();
         const driverName = el('editDriverName').value.trim();
@@ -801,10 +813,11 @@ email: '${email}',`;
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 leadSource: 'Form',
-                pickup: el('editPickup').value.trim(),
-                drop: el('editDrop').value.trim(),
-                contactNo: el('editPhone').value.trim(),
-                carType: el('editCar').value.trim(),
+                pickup,
+                drop,
+                date: travelDate,
+                contactNo,
+                carType,
                 tripType: 'Manual Entry',
                 pageUrl: '/admin/'
               })
@@ -815,7 +828,7 @@ email: '${email}',`;
                 method: 'PATCH',
                 credentials: 'include',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ id: created.id, status, quotedFare, driverName, driverPhone, notes })
+                body: JSON.stringify({ id: created.id, pickup, drop, contactNo, carType, travelDate, status, quotedFare, driverName, driverPhone, notes })
               });
             }
           } else {
@@ -823,7 +836,7 @@ email: '${email}',`;
               method: 'PATCH',
               credentials: 'include',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ id, status, quotedFare, driverName, driverPhone, notes })
+              body: JSON.stringify({ id, pickup, drop, contactNo, carType, travelDate, status, quotedFare, driverName, driverPhone, notes })
             });
           }
         } else {
@@ -833,10 +846,11 @@ email: '${email}',`;
               id: Date.now(),
               lead_source: 'Form',
               trip_type: 'Manual Booking',
-              car_type: el('editCar').value.trim(),
-              pickup: el('editPickup').value.trim(),
-              drop_location: el('editDrop').value.trim(),
-              contact_no: el('editPhone').value.trim(),
+              car_type: carType,
+              pickup,
+              drop_location: drop,
+              travel_date: travelDate,
+              contact_no: contactNo,
               status,
               quoted_fare: quotedFare,
               driver_name: driverName,
@@ -851,10 +865,11 @@ email: '${email}',`;
             if (idx !== -1) {
               raw[idx] = {
                 ...raw[idx],
-                pickup: el('editPickup').value.trim(),
-                drop_location: el('editDrop').value.trim(),
-                contact_no: el('editPhone').value.trim(),
-                car_type: el('editCar').value.trim(),
+                pickup,
+                drop_location: drop,
+                travel_date: travelDate,
+                contact_no: contactNo,
+                car_type: carType,
                 status,
                 quoted_fare: quotedFare,
                 driver_name: driverName,
@@ -881,11 +896,12 @@ email: '${email}',`;
       }
 
       el('exportCsvBtn').addEventListener('click', () => {
-        const headers = ['ID', 'Source', 'Date', 'Pickup', 'Drop', 'Car', 'Phone', 'Status', 'Fare', 'Driver', 'Notes', 'Page'];
+        const headers = ['ID', 'Source', 'Created Date', 'Travel Date', 'Pickup', 'Drop', 'Car', 'Phone', 'Status', 'Fare', 'Driver', 'Notes', 'Page'];
         const lines = [headers.join(',')].concat(leadsData.map((r) => [
           r.id,
           r.lead_source || r.leadSource || '',
           `"${(r.created_at || r.timestamp || '').replace(/"/g, '""')}"`,
+          `"${(r.travel_date || r.travelDate || r.date || '').replace(/"/g, '""')}"`,
           `"${(r.pickup || '').replace(/"/g, '""')}"`,
           `"${(r.drop_location || r.drop || '').replace(/"/g, '""')}"`,
           `"${(r.car_type || r.carType || '').replace(/"/g, '""')}"`,

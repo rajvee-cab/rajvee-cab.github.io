@@ -76,9 +76,9 @@ try {
             $params[] = $source;
         }
         if ($search !== '') {
-            $where[] = '(pickup LIKE ? OR drop_location LIKE ? OR contact_no LIKE ? OR driver_name LIKE ? OR page_url LIKE ?)';
+            $where[] = '(pickup LIKE ? OR drop_location LIKE ? OR travel_date LIKE ? OR contact_no LIKE ? OR driver_name LIKE ? OR page_url LIKE ?)';
             $like = '%' . $search . '%';
-            array_push($params, $like, $like, $like, $like, $like);
+            array_push($params, $like, $like, $like, $like, $like, $like);
         }
 
         $sql = 'SELECT * FROM leads';
@@ -107,7 +107,7 @@ try {
         sendJson(['ok' => true, 'leads' => $rows, 'stats' => $stats]);
     }
 
-    // ADMIN ONLY: Update lead status, driver, fare quote, or notes
+    // ADMIN ONLY: Update lead route, travel date, status, driver, fare quote, or notes
     if ($method === 'PATCH') {
         requireAdminAuth();
         $in = readJsonInput();
@@ -123,10 +123,33 @@ try {
         $driverPhone = mb_substr(trim((string)($in['driverPhone'] ?? '')), 0, 25);
         $notes = trim((string)($in['notes'] ?? ''));
 
-        $stmt = $pdo->prepare(
-            'UPDATE leads SET status = ?, quoted_fare = ?, driver_name = ?, driver_phone = ?, notes = ? WHERE id = ?'
-        );
-        $stmt->execute([$status, $quotedFare, $driverName, $driverPhone, $notes, $id]);
+        $fields = ['status = ?', 'quoted_fare = ?', 'driver_name = ?', 'driver_phone = ?', 'notes = ?'];
+        $values = [$status, $quotedFare, $driverName, $driverPhone, $notes];
+
+        if (array_key_exists('pickup', $in)) {
+            $fields[] = 'pickup = ?';
+            $values[] = mb_substr(trim((string)$in['pickup']), 0, 180);
+        }
+        if (array_key_exists('drop', $in)) {
+            $fields[] = 'drop_location = ?';
+            $values[] = mb_substr(trim((string)$in['drop']), 0, 180);
+        }
+        if (array_key_exists('contactNo', $in)) {
+            $fields[] = 'contact_no = ?';
+            $values[] = mb_substr(trim((string)$in['contactNo']), 0, 60);
+        }
+        if (array_key_exists('carType', $in)) {
+            $fields[] = 'car_type = ?';
+            $values[] = mb_substr(trim((string)$in['carType']), 0, 100);
+        }
+        if (array_key_exists('travelDate', $in)) {
+            $fields[] = 'travel_date = ?';
+            $values[] = mb_substr(trim((string)$in['travelDate']), 0, 80);
+        }
+
+        $values[] = $id;
+        $stmt = $pdo->prepare('UPDATE leads SET ' . implode(', ', $fields) . ' WHERE id = ?');
+        $stmt->execute($values);
         sendJson(['ok' => true]);
     }
 
