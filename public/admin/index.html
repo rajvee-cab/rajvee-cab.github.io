@@ -407,6 +407,12 @@
       let currentSettings = { ...DEFAULT_SETTINGS };
 
       const el = (id) => document.getElementById(id);
+      const escHtml = (val) => String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 
       function formatPhoneVars(callPhone, waNum) {
         const d = String(callPhone || '918238383222').replace(/\D/g, '');
@@ -713,35 +719,37 @@ email: '${email}',`;
 
           const tr = document.createElement('tr');
           tr.className = 'hover:bg-slate-50';
+          const cleanDigits = phone.replace(/\D/g, '');
+          const waPhone = cleanDigits.length === 10 ? '91' + cleanDigits : cleanDigits;
           tr.innerHTML = `
             <td class="p-3.5 align-top">
-              <span class="inline-block px-2 py-0.5 rounded font-extrabold text-[10px] ${src === 'WhatsApp' ? 'bg-emerald-100 text-emerald-800' : src === 'Call' ? 'bg-purple-100 text-purple-800' : 'bg-amber-100 text-amber-900'}">${src}</span>
-              <div class="text-[11px] text-slate-500 mt-1">${dt}</div>
+              <span class="inline-block px-2 py-0.5 rounded font-extrabold text-[10px] ${src === 'WhatsApp' ? 'bg-emerald-100 text-emerald-800' : src === 'Call' ? 'bg-purple-100 text-purple-800' : 'bg-amber-100 text-amber-900'}">${escHtml(src)}</span>
+              <div class="text-[11px] text-slate-500 mt-1">${escHtml(dt)}</div>
             </td>
             <td class="p-3.5 align-top">
-              <div class="font-extrabold text-slate-900">${pickup} &rarr; ${drop}</div>
-              <div class="text-[11px] text-slate-500">${car} &bull; ${trip}</div>
-              <div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200/70 text-[10px] font-bold">Travel: ${travelDate}</div>
+              <div class="font-extrabold text-slate-900">${escHtml(pickup)} &rarr; ${escHtml(drop)}</div>
+              <div class="text-[11px] text-slate-500">${escHtml(car)} &bull; ${escHtml(trip)}</div>
+              <div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200/70 text-[10px] font-bold">Travel: ${escHtml(travelDate)}</div>
             </td>
             <td class="p-3.5 align-top">
-              <div class="font-extrabold text-slate-900">${phone}</div>
-              ${/\d{6,}/.test(phone) ? `<a href="https://wa.me/${phone.replace(/\D/g,'').length === 10 ? '91' + phone.replace(/\D/g,'') : phone.replace(/\D/g,'')}" target="_blank" class="text-[11px] font-bold text-emerald-600 hover:underline">Reply WhatsApp</a>` : ''}
+              <div class="font-extrabold text-slate-900">${escHtml(phone)}</div>
+              ${/\d{6,}/.test(phone) ? `<a href="https://wa.me/${waPhone}" target="_blank" class="text-[11px] font-bold text-emerald-600 hover:underline">Reply WhatsApp</a>` : ''}
             </td>
             <td class="p-3.5 align-top">
-              <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass(status)}">${status}</span>
-              <div class="font-bold text-slate-700 mt-1">${fare}</div>
+              <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass(status)}">${escHtml(status)}</span>
+              <div class="font-bold text-slate-700 mt-1">${escHtml(fare)}</div>
             </td>
             <td class="p-3.5 align-top max-w-[180px]">
-              <div class="font-semibold text-slate-800">${drvName || '<span class="text-slate-400">Unassigned</span>'}</div>
-              <div class="text-[11px] text-slate-500 truncate">${notes}</div>
+              <div class="font-semibold text-slate-800">${drvName ? escHtml(drvName) : '<span class="text-slate-400">Unassigned</span>'}</div>
+              <div class="text-[11px] text-slate-500 truncate">${escHtml(notes)}</div>
             </td>
             <td class="p-3.5 align-top max-w-[180px]">
-              <div class="text-[11px] font-semibold text-slate-700 truncate">${page}</div>
-              <div class="text-[10px] text-slate-400">Source: ${utm}</div>
+              <div class="text-[11px] font-semibold text-slate-700 truncate">${escHtml(page)}</div>
+              <div class="text-[10px] text-slate-400">Source: ${escHtml(utm)}</div>
             </td>
             <td class="p-3.5 align-top text-right whitespace-nowrap space-x-1">
-              <button data-edit="${row.id}" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold cursor-pointer">Edit</button>
-              <button data-del="${row.id}" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-[11px] font-bold cursor-pointer">Del</button>
+              <button data-edit="${Number(row.id)}" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold cursor-pointer">Edit</button>
+              <button data-del="${Number(row.id)}" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-[11px] font-bold cursor-pointer">Del</button>
             </td>
           `;
           tbody.appendChild(tr);
@@ -776,7 +784,7 @@ email: '${email}',`;
 
         const sel = el('editDriverSelect');
         sel.innerHTML = '<option value="">-- Select Saved Driver --</option>' +
-          driversData.map((d) => `<option value="${d.id}">${d.name} (${d.vehicle_type})</option>`).join('');
+          driversData.map((d) => `<option value="${Number(d.id)}">${escHtml(d.name)} (${escHtml(d.vehicle_type)})</option>`).join('');
 
         el('leadModal').classList.remove('hidden');
       }
@@ -931,11 +939,11 @@ email: '${email}',`;
         wrap.innerHTML = driversData.map((d) => `
           <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
             <div>
-              <div class="font-extrabold text-sm text-slate-900">${d.name}</div>
-              <div class="text-xs font-semibold text-slate-600">${d.phone} &bull; ${d.vehicle_type}</div>
-              <div class="text-[11px] font-mono text-slate-500">${d.vehicle_no || 'No Plate Added'}</div>
+              <div class="font-extrabold text-sm text-slate-900">${escHtml(d.name)}</div>
+              <div class="text-xs font-semibold text-slate-600">${escHtml(d.phone)} &bull; ${escHtml(d.vehicle_type)}</div>
+              <div class="text-[11px] font-mono text-slate-500">${escHtml(d.vehicle_no || 'No Plate Added')}</div>
             </div>
-            <button data-del-drv="${d.id}" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold cursor-pointer">Remove</button>
+            <button data-del-drv="${Number(d.id)}" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold cursor-pointer">Remove</button>
           </div>
         `).join('') || '<p class="text-xs text-slate-500">No drivers saved yet.</p>';
 

@@ -15,6 +15,23 @@ try {
             sendJson(['ok' => false, 'error' => 'Invalid payload'], 400);
         }
 
+        // Per-IP spam flood protection (max 25 lead records per 10 minutes)
+        $ipKey = hash('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+        $floodFile = sys_get_temp_dir() . '/rajvee_lead_' . $ipKey . '.json';
+        $now = time();
+        $hits = [];
+        if (is_file($floodFile)) {
+            $rawHits = json_decode((string)@file_get_contents($floodFile), true);
+            if (is_array($rawHits)) {
+                $hits = array_values(array_filter($rawHits, fn($ts) => is_int($ts) && ($now - $ts) < 600));
+            }
+        }
+        if (count($hits) >= 25) {
+            sendJson(['ok' => false, 'error' => 'Rate limit exceeded.'], 429);
+        }
+        $hits[] = $now;
+        @file_put_contents($floodFile, json_encode($hits));
+
         $allowedSources = ['Form', 'WhatsApp', 'Call'];
         $source = in_array($in['leadSource'] ?? '', $allowedSources, true) ? $in['leadSource'] : 'Form';
 

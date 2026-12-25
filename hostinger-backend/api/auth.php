@@ -59,7 +59,21 @@ try {
             sendJson(['ok' => true, 'message' => 'Password updated successfully.']);
         }
 
-        // Login flow
+        // Login flow with lightweight IP brute-force rate limiting (max 8 failures / 15 min)
+        $ipKey = hash('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+        $rateFile = sys_get_temp_dir() . '/rajvee_auth_' . $ipKey . '.json';
+        $now = time();
+        $attempts = [];
+        if (is_file($rateFile)) {
+            $rawAttempts = json_decode((string)@file_get_contents($rateFile), true);
+            if (is_array($rawAttempts)) {
+                $attempts = array_values(array_filter($rawAttempts, fn($ts) => is_int($ts) && ($now - $ts) < 900));
+            }
+        }
+        if (count($attempts) >= 8) {
+            sendJson(['ok' => false, 'error' => 'Too many failed login attempts. Please try again after 15 minutes.'], 429);
+        }
+
         $username = trim((string)($input['username'] ?? ''));
         $password = (string)($input['password'] ?? '');
         $stmt = $pdo->prepare('SELECT id, username, password_hash, full_name FROM admin_users WHERE username = ? LIMIT 1');
@@ -67,7 +81,13 @@ try {
         $user = $stmt->fetch();
 
         if (!$user || !password_verify($password, $user['password_hash'])) {
+            $attempts[] = $now;
+            @file_put_contents($rateFile, json_encode($attempts));
             sendJson(['ok' => false, 'error' => 'Invalid username or password.'], 401);
+        }
+
+        if (is_file($rateFile)) {
+            @unlink($rateFile);
         }
 
         session_regenerate_id(true);

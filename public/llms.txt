@@ -47,8 +47,11 @@
 
 ## Optional
 
+- [Kutch Rann Utsav 2026-27 Cab Guide](https://rajveecab.in/blog/kutch-rann-utsav-dhordo-cab-tour-guide/): Dhordo White Rann, Road to Heaven Dholavira, Kala Dungar & Bhuj Airport taxi guide.
 - [Full AI Knowledge Base (llms-full.txt)](https://rajveecab.in/llms-full.txt): Detailed fleet specs, verified route fares, Q&A, and booking guidelines.
 - [Gujarat Travel Guides & Blog](https://rajveecab.in/blog/): Detailed highway travel itineraries and airport transfer guides.
+- [Privacy Policy](https://rajveecab.in/privacy-policy/): Customer booking data privacy and DPDP compliance policy.
+- [Terms & Conditions](https://rajveecab.in/terms-and-conditions/): Fare transparency, toll/parking, cancellation & independent operator disclaimer.
 - [Instant WhatsApp Booking](https://wa.me/918238383222): 24x7 live dispatch desk on WhatsApp.
 - [Rajvee Cab Facebook](https://www.facebook.com/rajveecab/): Official Facebook page.
 - [Rajvee Cab Instagram](https://www.instagram.com/rajveecab/): Official Instagram profile.

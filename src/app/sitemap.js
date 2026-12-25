@@ -45,6 +45,20 @@ export default function sitemap() {
       priority: 0.95,
     },
 
+    // Legal & Transparency Pages
+    {
+      url: `${baseUrl}/privacy-policy/`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/terms-and-conditions/`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+
     // Travel Guides & Articles
     ...blogEntries,
 

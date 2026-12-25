@@ -252,7 +252,11 @@ export default function Footer() {
               View All Guides →
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3 text-xs">
+            <Link href="/blog/kutch-rann-utsav-dhordo-cab-tour-guide/" className="p-2.5 rounded-xl bg-slate-900 border border-slate-800/80 hover:border-amber-500/50 hover:text-amber-400 transition block">
+              <span className="font-bold text-slate-200 block mb-0.5">Kutch Rann Utsav Cab</span>
+              <span className="text-[11px] text-slate-400">Dhordo White Rann &amp; Road to Heaven</span>
+            </Link>
             <Link href="/blog/rajkot-to-hirasar-airport-cab-guide/" className="p-2.5 rounded-xl bg-slate-900 border border-slate-800/80 hover:border-amber-500/50 hover:text-amber-400 transition block">
               <span className="font-bold text-slate-200 block mb-0.5">Hirasar Airport Cab Guide</span>
               <span className="text-[11px] text-slate-400">Distance, time &amp; fixed ₹699 fare</span>
@@ -325,13 +329,21 @@ export default function Footer() {
           <p className="m-0">
             © {new Date().getFullYear()} <span className="text-slate-300 font-semibold">Rajvee Cab</span>. All Rights Reserved.
           </p>
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
+            <Link href="/privacy-policy/" className="text-slate-300 hover:text-amber-400 transition py-1">
+              Privacy Policy
+            </Link>
+            <span className="text-slate-700">•</span>
+            <Link href="/terms-and-conditions/" className="text-slate-300 hover:text-amber-400 transition py-1">
+              Terms &amp; Conditions
+            </Link>
+            <span className="text-slate-700">•</span>
             <a
               href="https://www.facebook.com/rajveecab/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Rajvee Cab Facebook Page"
-              className="text-slate-400 hover:text-blue-400 transition flex items-center gap-1.5"
+              className="text-slate-400 hover:text-blue-400 transition flex items-center gap-1.5 py-1"
             >
               <Facebook className="w-3.5 h-3.5 text-blue-500" />
               <span>Facebook</span>
@@ -342,7 +354,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Rajvee Cab Instagram Profile"
-              className="text-slate-400 hover:text-pink-400 transition flex items-center gap-1.5"
+              className="text-slate-400 hover:text-pink-400 transition flex items-center gap-1.5 py-1"
             >
               <Instagram className="w-3.5 h-3.5 text-pink-500" />
               <span>Instagram</span>

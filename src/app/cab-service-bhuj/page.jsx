@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { SITE_CONFIG } from '@/config/site';
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
@@ -162,6 +163,13 @@ export default function BhujCabPage() {
                   <MessageCircle className="w-4 h-4" />
                   <span>WhatsApp Inquiry</span>
                 </a>
+                <Link
+                  href="/blog/kutch-rann-utsav-dhordo-cab-tour-guide/"
+                  className="px-5 py-3.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-extrabold text-sm flex items-center justify-center gap-2 transition text-center"
+                >
+                  <Compass className="w-4 h-4 text-amber-700" />
+                  <span>Rann Utsav 2026–27 Guide</span>
+                </Link>
               </div>
             </div>
 
@@ -176,12 +184,15 @@ export default function BhujCabPage() {
       <section className="py-10 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8">
-            <div className="p-5 sm:p-8 rounded-2xl border border-slate-200 bg-slate-50 hover:border-amber-500 transition">
+            <div className="p-5 sm:p-8 rounded-2xl border border-amber-300 bg-amber-50/40 hover:border-amber-500 transition">
               <Sun className="w-8 h-8 sm:w-10 sm:h-10 text-amber-700 mb-4" />
-              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 mb-2">Rann Utsav & White Desert</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Full-day packages for sunset and full moon at Dhordo White Desert, Kalo Dungar (Black Hill), and magnetic field point with zero rush.
+              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 mb-2">Rann Utsav, Dhordo &amp; Road to Heaven</h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                2-Day &amp; 3-Day private cab packages for Dhordo White Rann (Sunset &amp; Full Moon), Road to Heaven Dholavira, Kala Dungar &amp; Smritivan Bhuj.
               </p>
+              <Link href="/blog/kutch-rann-utsav-dhordo-cab-tour-guide/" className="text-xs font-extrabold text-amber-700 hover:underline">
+                View Complete Rann Utsav Itinerary →
+              </Link>
             </div>
 
             <div className="p-5 sm:p-8 rounded-2xl border border-slate-200 bg-slate-50 hover:border-amber-500 transition">

@@ -5,6 +5,79 @@
 
 export const blogPosts = [
   {
+    slug: 'kutch-rann-utsav-dhordo-cab-tour-guide',
+    title: 'Kutch Rann Utsav 2026–27 Cab Guide: Bhuj, Dhordo White Rann, Road to Heaven & Dholavira',
+    metaTitle: 'Kutch Rann Utsav Taxi Guide 2026-27 | Bhuj, Dhordo & Road to Heaven Cab - Rajvee Cab',
+    metaDescription: 'Complete Kutch Rann Utsav 2026-27 cab & tour guide. Book private AC Dzire, Ertiga & Innova Crysta from Rajkot, Ahmedabad, or Bhuj Airport to Dhordo White Rann, Road to Heaven Dholavira, Kala Dungar & Mandvi.',
+    category: 'Rann Utsav Special',
+    readTime: '6 min read',
+    publishedDate: 'December 2026',
+    author: 'Rajvee Cab Travel Desk',
+    summary: 'Planning a winter trip to Kutch Rann Utsav? Explore Dhordo White Rann, the scenic Road to Heaven (Khavda to Dholavira), Kala Dungar, Smritivan Bhuj, and Mandvi Beach with dedicated 24x7 chauffeur-driven cabs from Bhuj Airport, Rajkot, and Ahmedabad.',
+    keyFacts: {
+      distance: '82 km (Bhuj to Dhordo) | 240 km (Rajkot to Bhuj)',
+      drivingTime: '1.5 hrs (Bhuj–Dhordo) | 4.5 hrs (Rajkot–Bhuj)',
+      highway: 'NH-27, NH-41 & Road to Heaven Causeway',
+      sedanFare: 'From ₹11 / KM (Dzire AC)',
+      suvFare: 'From ₹14 / KM (Ertiga 6+1 AC)',
+      bestSeason: 'November to February / March (Full Moon Nights)',
+    },
+    highlights: [
+      'Direct pickup from Bhuj Airport (BHJ), Bhuj Railway Station, Rajkot (Hirasar Airport), and Ahmedabad.',
+      'Full sightseeing circuit: Dhordo Tent City, White Rann Sunset & Full Moon, Kala Dungar & Road to Heaven (Dholavira).',
+      'Clean AC Swift Dzire, 6-seater Maruti Ertiga, and luxury Toyota Innova Crysta with local Kutch-experienced drivers.',
+      'Transparent per-km round-trip & custom multi-day tour pricing with zero hidden driver charges.',
+    ],
+    sections: [
+      {
+        heading: 'How to Reach Kutch Rann Utsav (Bhuj, Rajkot & Ahmedabad Cab Distances)',
+        content: `The Rann Utsav Tent City at Dhordo lies around 82 km north of Bhuj. Travelers arriving by flight or train can book a private Rajvee Cab directly from any arrival hub:
+- **Bhuj Airport (BHJ) / Railway Station to Dhordo White Rann:** ~82 km (1.5 to 1.75 hours via Bhirandiyara).
+- **Rajkot / Hirasar Airport (HSR) to Bhuj & Dhordo:** ~240 km to Bhuj (~4.5 hours via Morbi & Samakhiali) and ~315 km direct to Dhordo (~6 hours).
+- **Ahmedabad (SVPI Airport) to Bhuj & White Rann:** ~335 km to Bhuj (~6 hours) and ~410 km direct to Dhordo (~7.5 hours).
+
+Hiring a private AC taxi gives your family complete freedom to catch sunrise/sunset at the salt flats without waiting for shared shuttles.`,
+      },
+      {
+        heading: '2-Day & 3-Day Kutch Rann Utsav + Road to Heaven Itinerary',
+        content: `Make the most of the winter festival with our chauffeur-guided sightseeing itinerary:
+1. **Day 1 — Bhuj Sightseeing & White Rann Sunset:** Arrival at Bhuj, visit Smritivan Earthquake Memorial Museum, Aina Mahal / Prag Mahal, and Bhujodi Handloom Village before driving to Dhordo for the magical White Rann sunset and cultural folk evening.
+2. **Day 2 — Kala Dungar & Road to Heaven (Dholavira):** Drive up to Kala Dungar (highest point in Kutch) and Magnetic Hill, then cruise across the breathtaking 30 km **Road to Heaven** causeway surrounded by snow-white salt desert to UNESCO World Heritage Site **Dholavira**.
+3. **Day 3 — Mandvi Coastal Heritage:** Relax at Mandvi Beach, explore Vijay Vilas Palace, and visit the 400-year-old Shipbuilding Yard before dropping back at Bhuj, Rajkot, or Ahmedabad.`,
+      },
+      {
+        heading: 'Rann Utsav Entry Permit & Practical Winter Travel Tips',
+        content: `• **White Rann Entry Permit:** All non-Kutch vehicles and visitors entering Dhordo White Rann require a government entry permit (available online via the official Rann Permit portal or at the Bhirandiyara checkpost; carry original photo IDs for all travelers).
+• **Full Moon Dates & Winter Wear:** Nights in the open desert drop sharply in December and January—carry warm jackets and shawls, especially for sunset and full-moon walks.
+• **Vehicle Choice:** For 2–3 passengers with light bags, choose Swift Dzire; for families of 4–6 or photography luggage, Maruti Ertiga or Toyota Innova Crysta offers ideal highway stability.`,
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can I book a direct cab from Rajkot or Ahmedabad to Rann Utsav Dhordo?',
+        answer: 'Yes! Rajvee Cab provides 24x7 door-to-door outstation cabs from Rajkot, Hirasar Airport, Ahmedabad, and Bhuj directly to Dhordo Tent City, homestays, and Dholavira.',
+      },
+      {
+        question: 'Does Rajvee Cab cover the Road to Heaven and Dholavira in Kutch tour packages?',
+        answer: 'Yes, our 2-day and 3-day Kutch Rann Utsav cab packages cover Dhordo White Rann, Kala Dungar, Road to Heaven (Khavda–Dholavira), Smritivan Bhuj, and Mandvi Beach.',
+      },
+      {
+        question: 'How much does a Kutch Rann Utsav taxi cost per km?',
+        answer: 'Outstation AC Sedan (Swift Dzire / Aura) starts at ₹11–₹12/KM, 6-seater Maruti Ertiga at ₹14–₹15/KM, and Toyota Innova Crysta at ₹18–₹20/KM. Tolls, parking, and Rann permit fees are actuals.',
+      },
+      {
+        question: 'Is pickup available directly from Bhuj Airport or Bhuj Railway Station?',
+        answer: `Yes. Share your flight or train number with our 24x7 desk at ${'+91 82383 83222'} and your driver will receive you on time at Bhuj Airport or Railway Station.`,
+      },
+    ],
+    relatedRoutes: [
+      { name: 'Cab Service in Bhuj & Kutch', slug: 'cab-service-bhuj' },
+      { name: 'Rajkot to Bhuj Cab', slug: 'rajkot-to-bhuj-cab' },
+      { name: 'Bhuj to Rajkot Cab', slug: 'bhuj-to-rajkot-cab' },
+      { name: 'Ahmedabad to Bhuj Cab', slug: 'ahmedabad-to-bhuj-cab' },
+    ],
+  },
+  {
     slug: 'rajkot-to-hirasar-airport-cab-guide',
     title: 'Rajkot to Hirasar Airport Cab Guide: Distance, Travel Time, Fares & Pickup Tips',
     metaTitle: 'Rajkot to Hirasar Airport Taxi Guide @ ₹699 | Distance & Travel Time - Rajvee Cab',
