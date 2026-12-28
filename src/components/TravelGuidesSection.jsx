@@ -3,8 +3,17 @@ import Link from 'next/link';
 import { Compass, Clock, ArrowRight, Sparkles, ChevronRight } from 'lucide-react';
 import { blogPosts } from '@/data/blogData';
 
+const FEATURED_SLUGS = [
+  'kutch-rann-utsav-dhordo-cab-tour-guide',
+  'ahmedabad-to-statue-of-unity-cab-guide',
+  'dwarka-somnath-3-day-pilgrim-tour-guide',
+  'rajkot-to-hirasar-airport-cab-guide',
+  'wedding-luxury-chauffeur-car-rental-gujarat-guide',
+  'gujarat-festivals-2027-modhera-kite-bhavnath-cab-guide',
+];
+
 export default function TravelGuidesSection() {
-  const featuredPosts = blogPosts.slice(0, 3);
+  const featuredPosts = FEATURED_SLUGS.map((slug) => blogPosts.find((p) => p.slug === slug)).filter(Boolean);
 
   return (
     <section className="py-14 sm:py-20 bg-slate-900 text-white relative overflow-hidden" id="travel-guides">

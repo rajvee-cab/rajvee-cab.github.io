@@ -18,11 +18,12 @@ export default function robots() {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/api/'],
+        disallow: ['/admin/', '/api/', '/qc/'],
       },
       ...aiCrawlers.map((bot) => ({
         userAgent: bot,
         allow: '/',
+        disallow: ['/qc/'],
       })),
     ],
     sitemap: `${SITE_CONFIG.domain}/sitemap.xml`,

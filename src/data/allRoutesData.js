@@ -8756,6 +8756,958 @@ export const allRoutesData = [
       "ratePerKmLuxury": "₹18 - ₹20 / KM"
     },
     "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Rann Utsav",
+    "slug": "ahmedabad-to-rann-utsav-cab",
+    "label": "Ahmedabad to Rann Utsav Cab Service",
+    "distanceKm": 415,
+    "durationText": "7.5 Hours",
+    "fares": {
+      "sedan": "₹4,550",
+      "suv": "₹5,800",
+      "luxury": "₹7,450",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Rajkot",
+    "destination": "Rann Utsav",
+    "slug": "rajkot-to-rann-utsav-cab",
+    "label": "Rajkot to Rann Utsav Cab Service",
+    "distanceKm": 315,
+    "durationText": "6 Hours",
+    "fares": {
+      "sedan": "₹3,450",
+      "suv": "₹4,400",
+      "luxury": "₹5,650",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Bhuj",
+    "destination": "Rann Utsav",
+    "slug": "bhuj-to-rann-utsav-cab",
+    "label": "Bhuj to Rann Utsav Dhordo Cab Service",
+    "distanceKm": 85,
+    "durationText": "1.6 Hours",
+    "fares": {
+      "sedan": "₹1,200",
+      "suv": "₹1,650",
+      "luxury": "₹2,200",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Surat",
+    "destination": "Rann Utsav",
+    "slug": "surat-to-rann-utsav-cab",
+    "label": "Surat to Rann Utsav Cab Service",
+    "distanceKm": 640,
+    "durationText": "11.5 Hours",
+    "fares": {
+      "sedan": "₹7,050",
+      "suv": "₹8,950",
+      "luxury": "₹11,500",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Vadodara",
+    "destination": "Rann Utsav",
+    "slug": "vadodara-to-rann-utsav-cab",
+    "label": "Vadodara to Rann Utsav Cab Service",
+    "distanceKm": 495,
+    "durationText": "8.8 Hours",
+    "fares": {
+      "sedan": "₹5,450",
+      "suv": "₹6,950",
+      "luxury": "₹8,900",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Dhordo",
+    "slug": "ahmedabad-to-dhordo-cab",
+    "label": "Ahmedabad to Dhordo White Rann Cab Service",
+    "distanceKm": 415,
+    "durationText": "7.5 Hours",
+    "fares": {
+      "sedan": "₹4,550",
+      "suv": "₹5,800",
+      "luxury": "₹7,450",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Rajkot",
+    "destination": "Dhordo",
+    "slug": "rajkot-to-dhordo-cab",
+    "label": "Rajkot to Dhordo White Rann Cab Service",
+    "distanceKm": 315,
+    "durationText": "6 Hours",
+    "fares": {
+      "sedan": "₹3,450",
+      "suv": "₹4,400",
+      "luxury": "₹5,650",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Bhuj",
+    "destination": "Dholavira",
+    "slug": "bhuj-to-dholavira-cab",
+    "label": "Bhuj to Dholavira Road to Heaven Cab Service",
+    "distanceKm": 215,
+    "durationText": "4 Hours",
+    "fares": {
+      "sedan": "₹2,400",
+      "suv": "₹3,050",
+      "luxury": "₹3,900",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Rann Utsav",
+    "destination": "Rajkot",
+    "slug": "rann-utsav-to-rajkot-cab",
+    "label": "Rann Utsav to Rajkot Cab Service",
+    "distanceKm": 315,
+    "durationText": "6 Hours",
+    "fares": {
+      "sedan": "₹3,450",
+      "suv": "₹4,400",
+      "luxury": "₹5,650",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Rann Utsav",
+    "destination": "Ahmedabad",
+    "slug": "rann-utsav-to-ahmedabad-cab",
+    "label": "Rann Utsav to Ahmedabad Cab Service",
+    "distanceKm": 415,
+    "durationText": "7.5 Hours",
+    "fares": {
+      "sedan": "₹4,550",
+      "suv": "₹5,800",
+      "luxury": "₹7,450",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Rajkot",
+    "destination": "Khodaldham Kagvad",
+    "slug": "rajkot-to-khodaldham-kagvad-cab",
+    "label": "Rajkot to Khodaldham Kagvad Cab Service",
+    "distanceKm": 65,
+    "durationText": "1.2 Hours",
+    "fares": {
+      "sedan": "₹1,199",
+      "suv": "₹1,599",
+      "luxury": "₹2,199",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Khodaldham Kagvad",
+    "slug": "ahmedabad-to-khodaldham-kagvad-cab",
+    "label": "Ahmedabad to Khodaldham Kagvad Cab Service",
+    "distanceKm": 275,
+    "durationText": "5 Hours",
+    "fares": {
+      "sedan": "₹3,050",
+      "suv": "₹3,850",
+      "luxury": "₹4,950",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Surat",
+    "destination": "Khodaldham Kagvad",
+    "slug": "surat-to-khodaldham-kagvad-cab",
+    "label": "Surat to Khodaldham Kagvad Cab Service",
+    "distanceKm": 495,
+    "durationText": "8.8 Hours",
+    "fares": {
+      "sedan": "₹5,450",
+      "suv": "₹6,950",
+      "luxury": "₹8,900",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Bhuj",
+    "destination": "Matanamadh",
+    "slug": "bhuj-to-matanamadh-cab",
+    "label": "Bhuj to Matanamadh Cab Service",
+    "distanceKm": 105,
+    "durationText": "2 Hours",
+    "fares": {
+      "sedan": "₹1,350",
+      "suv": "₹1,750",
+      "luxury": "₹2,350",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Rajkot",
+    "destination": "Matanamadh",
+    "slug": "rajkot-to-matanamadh-cab",
+    "label": "Rajkot to Matanamadh Cab Service",
+    "distanceKm": 335,
+    "durationText": "6.2 Hours",
+    "fares": {
+      "sedan": "₹3,700",
+      "suv": "₹4,700",
+      "luxury": "₹6,050",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Bhuj",
+    "destination": "Narayan Sarovar",
+    "slug": "bhuj-to-narayan-sarovar-cab",
+    "label": "Bhuj to Narayan Sarovar Cab Service",
+    "distanceKm": 155,
+    "durationText": "3 Hours",
+    "fares": {
+      "sedan": "₹1,850",
+      "suv": "₹2,350",
+      "luxury": "₹2,999",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Bhuj",
+    "destination": "Koteshwar",
+    "slug": "bhuj-to-koteshwar-cab",
+    "label": "Bhuj to Koteshwar Mahadev Cab Service",
+    "distanceKm": 158,
+    "durationText": "3 Hours",
+    "fares": {
+      "sedan": "₹1,850",
+      "suv": "₹2,350",
+      "luxury": "₹2,999",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Bhavnagar",
+    "destination": "Nishkalank Mahadev",
+    "slug": "bhavnagar-to-nishkalank-mahadev-cab",
+    "label": "Bhavnagar to Nishkalank Mahadev Koliyak Cab",
+    "distanceKm": 25,
+    "durationText": "0.6 Hours",
+    "fares": {
+      "sedan": "₹999",
+      "suv": "₹1,399",
+      "luxury": "₹1,899",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Nishkalank Mahadev",
+    "slug": "ahmedabad-to-nishkalank-mahadev-cab",
+    "label": "Ahmedabad to Nishkalank Mahadev Cab Service",
+    "distanceKm": 195,
+    "durationText": "3.6 Hours",
+    "fares": {
+      "sedan": "₹2,150",
+      "suv": "₹2,750",
+      "luxury": "₹3,500",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Rajkot",
+    "destination": "Nishkalank Mahadev",
+    "slug": "rajkot-to-nishkalank-mahadev-cab",
+    "label": "Rajkot to Nishkalank Mahadev Cab Service",
+    "distanceKm": 195,
+    "durationText": "3.6 Hours",
+    "fares": {
+      "sedan": "₹2,150",
+      "suv": "₹2,750",
+      "luxury": "₹3,500",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Vadodara",
+    "destination": "Poicha Nilkanthdham",
+    "slug": "vadodara-to-poicha-nilkanthdham-cab",
+    "label": "Vadodara to Poicha Nilkanthdham Cab Service",
+    "distanceKm": 65,
+    "durationText": "1.4 Hours",
+    "fares": {
+      "sedan": "₹1,199",
+      "suv": "₹1,599",
+      "luxury": "₹2,199",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Poicha Nilkanthdham",
+    "slug": "ahmedabad-to-poicha-nilkanthdham-cab",
+    "label": "Ahmedabad to Poicha Nilkanthdham Cab Service",
+    "distanceKm": 175,
+    "durationText": "3.2 Hours",
+    "fares": {
+      "sedan": "₹1,950",
+      "suv": "₹2,450",
+      "luxury": "₹3,150",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Surat",
+    "destination": "Poicha Nilkanthdham",
+    "slug": "surat-to-poicha-nilkanthdham-cab",
+    "label": "Surat to Poicha Nilkanthdham Cab Service",
+    "distanceKm": 145,
+    "durationText": "2.8 Hours",
+    "fares": {
+      "sedan": "₹1,650",
+      "suv": "₹2,100",
+      "luxury": "₹2,700",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Shamlaji",
+    "slug": "ahmedabad-to-shamlaji-cab",
+    "label": "Ahmedabad to Shamlaji Temple Cab Service",
+    "distanceKm": 130,
+    "durationText": "2.5 Hours",
+    "fares": {
+      "sedan": "₹1,450",
+      "suv": "₹1,850",
+      "luxury": "₹2,400",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Akshardham Gandhinagar",
+    "slug": "ahmedabad-to-akshardham-gandhinagar-cab",
+    "label": "Ahmedabad to Akshardham Gandhinagar Cab",
+    "distanceKm": 32,
+    "durationText": "0.8 Hours",
+    "fares": {
+      "sedan": "₹999",
+      "suv": "₹1,499",
+      "luxury": "₹1,999",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Mahudi",
+    "slug": "ahmedabad-to-mahudi-cab",
+    "label": "Ahmedabad to Mahudi Jain Temple Cab Service",
+    "distanceKm": 68,
+    "durationText": "1.4 Hours",
+    "fares": {
+      "sedan": "₹1,199",
+      "suv": "₹1,599",
+      "luxury": "₹2,199",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Dwarka",
+    "destination": "Beyt Dwarka",
+    "slug": "dwarka-to-beyt-dwarka-cab",
+    "label": "Dwarka to Beyt Dwarka Cab Service",
+    "distanceKm": 35,
+    "durationText": "0.8 Hours",
+    "fares": {
+      "sedan": "₹999",
+      "suv": "₹1,399",
+      "luxury": "₹1,899",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Dwarka",
+    "destination": "Nageshwar",
+    "slug": "dwarka-to-nageshwar-cab",
+    "label": "Dwarka to Nageshwar Jyotirlinga Cab Service",
+    "distanceKm": 18,
+    "durationText": "0.4 Hours",
+    "fares": {
+      "sedan": "₹999",
+      "suv": "₹1,399",
+      "luxury": "₹1,899",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Rajkot",
+    "destination": "Tarnetar",
+    "slug": "rajkot-to-tarnetar-cab",
+    "label": "Rajkot to Tarnetar Fair & Temple Cab",
+    "distanceKm": 78,
+    "durationText": "1.6 Hours",
+    "fares": {
+      "sedan": "₹1,199",
+      "suv": "₹1,599",
+      "luxury": "₹2,199",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Dwarka",
+    "destination": "Shivrajpur Beach",
+    "slug": "dwarka-to-shivrajpur-beach-cab",
+    "label": "Dwarka to Shivrajpur Beach Blue Flag Cab",
+    "distanceKm": 14,
+    "durationText": "0.4 Hours",
+    "fares": {
+      "sedan": "₹999",
+      "suv": "₹1,399",
+      "luxury": "₹1,899",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Rajkot",
+    "destination": "Shivrajpur Beach",
+    "slug": "rajkot-to-shivrajpur-beach-cab",
+    "label": "Rajkot to Shivrajpur Beach Cab Service",
+    "distanceKm": 230,
+    "durationText": "4.2 Hours",
+    "fares": {
+      "sedan": "₹2,550",
+      "suv": "₹3,250",
+      "luxury": "₹4,150",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Shivrajpur Beach",
+    "slug": "ahmedabad-to-shivrajpur-beach-cab",
+    "label": "Ahmedabad to Shivrajpur Beach Cab Service",
+    "distanceKm": 445,
+    "durationText": "8 Hours",
+    "fares": {
+      "sedan": "₹4,900",
+      "suv": "₹6,250",
+      "luxury": "₹8,000",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Porbandar",
+    "destination": "Madhavpur Beach",
+    "slug": "porbandar-to-madhavpur-beach-cab",
+    "label": "Porbandar to Madhavpur Beach Cab Service",
+    "distanceKm": 60,
+    "durationText": "1.2 Hours",
+    "fares": {
+      "sedan": "₹1,150",
+      "suv": "₹1,550",
+      "luxury": "₹2,099",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Rajkot",
+    "destination": "Madhavpur Beach",
+    "slug": "rajkot-to-madhavpur-beach-cab",
+    "label": "Rajkot to Madhavpur Beach Cab Service",
+    "distanceKm": 165,
+    "durationText": "3.2 Hours",
+    "fares": {
+      "sedan": "₹1,850",
+      "suv": "₹2,350",
+      "luxury": "₹2,999",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Valsad",
+    "destination": "Tithal Beach",
+    "slug": "valsad-to-tithal-beach-cab",
+    "label": "Valsad to Tithal Beach Cab Service",
+    "distanceKm": 8,
+    "durationText": "0.3 Hours",
+    "fares": {
+      "sedan": "₹999",
+      "suv": "₹1,399",
+      "luxury": "₹1,899",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Surat",
+    "destination": "Tithal Beach",
+    "slug": "surat-to-tithal-beach-cab",
+    "label": "Surat to Tithal Beach Valsad Cab Service",
+    "distanceKm": 90,
+    "durationText": "1.8 Hours",
+    "fares": {
+      "sedan": "₹1,250",
+      "suv": "₹1,699",
+      "luxury": "₹2,250",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Bhavnagar",
+    "destination": "Gopnath Beach",
+    "slug": "bhavnagar-to-gopnath-beach-cab",
+    "label": "Bhavnagar to Gopnath Beach Cab Service",
+    "distanceKm": 75,
+    "durationText": "1.5 Hours",
+    "fares": {
+      "sedan": "₹1,199",
+      "suv": "₹1,599",
+      "luxury": "₹2,199",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Surat",
+    "destination": "Wilson Hills",
+    "slug": "surat-to-wilson-hills-cab",
+    "label": "Surat to Wilson Hills Station Cab Service",
+    "distanceKm": 125,
+    "durationText": "2.6 Hours",
+    "fares": {
+      "sedan": "₹1,450",
+      "suv": "₹1,850",
+      "luxury": "₹2,400",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Surat",
+    "destination": "Don Hill Station",
+    "slug": "surat-to-don-hill-station-cab",
+    "label": "Surat to Don Hill Station Dang Cab",
+    "distanceKm": 160,
+    "durationText": "3.5 Hours",
+    "fares": {
+      "sedan": "₹1,850",
+      "suv": "₹2,350",
+      "luxury": "₹2,999",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Polo Forest",
+    "slug": "ahmedabad-to-polo-forest-cab",
+    "label": "Ahmedabad to Polo Forest Cab Service",
+    "distanceKm": 160,
+    "durationText": "3.2 Hours",
+    "fares": {
+      "sedan": "₹1,850",
+      "suv": "₹2,350",
+      "luxury": "₹2,999",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Gandhinagar",
+    "destination": "Polo Forest",
+    "slug": "gandhinagar-to-polo-forest-cab",
+    "label": "Gandhinagar to Polo Forest Cab Service",
+    "distanceKm": 135,
+    "durationText": "2.8 Hours",
+    "fares": {
+      "sedan": "₹1,550",
+      "suv": "₹1,999",
+      "luxury": "₹2,550",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Nalsarovar",
+    "slug": "ahmedabad-to-nalsarovar-cab",
+    "label": "Ahmedabad to Nalsarovar Bird Sanctuary Cab",
+    "distanceKm": 65,
+    "durationText": "1.5 Hours",
+    "fares": {
+      "sedan": "₹1,199",
+      "suv": "₹1,599",
+      "luxury": "₹2,199",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Rajkot",
+    "destination": "Nalsarovar",
+    "slug": "rajkot-to-nalsarovar-cab",
+    "label": "Rajkot to Nalsarovar Bird Sanctuary Cab",
+    "distanceKm": 190,
+    "durationText": "3.5 Hours",
+    "fares": {
+      "sedan": "₹2,100",
+      "suv": "₹2,650",
+      "luxury": "₹3,450",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Little Rann of Kutch",
+    "slug": "ahmedabad-to-little-rann-of-kutch-cab",
+    "label": "Ahmedabad to Little Rann of Kutch Safari Cab",
+    "distanceKm": 95,
+    "durationText": "2 Hours",
+    "fares": {
+      "sedan": "₹1,299",
+      "suv": "₹1,699",
+      "luxury": "₹2,299",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Rajkot",
+    "destination": "Little Rann of Kutch",
+    "slug": "rajkot-to-little-rann-of-kutch-cab",
+    "label": "Rajkot to Little Rann of Kutch Dasada Cab",
+    "distanceKm": 165,
+    "durationText": "3 Hours",
+    "fares": {
+      "sedan": "₹1,850",
+      "suv": "₹2,350",
+      "luxury": "₹2,999",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Bhavnagar",
+    "destination": "Velavadar Blackbuck Park",
+    "slug": "bhavnagar-to-velavadar-blackbuck-park-cab",
+    "label": "Bhavnagar to Velavadar Blackbuck Park Cab",
+    "distanceKm": 55,
+    "durationText": "1.2 Hours",
+    "fares": {
+      "sedan": "₹1,099",
+      "suv": "₹1,499",
+      "luxury": "₹1,999",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Velavadar Blackbuck Park",
+    "slug": "ahmedabad-to-velavadar-blackbuck-park-cab",
+    "label": "Ahmedabad to Velavadar Blackbuck Park Cab",
+    "distanceKm": 145,
+    "durationText": "2.8 Hours",
+    "fares": {
+      "sedan": "₹1,650",
+      "suv": "₹2,100",
+      "luxury": "₹2,700",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Jamnagar",
+    "destination": "Narara Marine Park",
+    "slug": "jamnagar-to-narara-marine-park-cab",
+    "label": "Jamnagar to Narara Marine National Park Cab",
+    "distanceKm": 58,
+    "durationText": "1.2 Hours",
+    "fares": {
+      "sedan": "₹1,099",
+      "suv": "₹1,499",
+      "luxury": "₹1,999",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Thol Lake",
+    "slug": "ahmedabad-to-thol-lake-cab",
+    "label": "Ahmedabad to Thol Bird Sanctuary Cab",
+    "distanceKm": 30,
+    "durationText": "0.8 Hours",
+    "fares": {
+      "sedan": "₹999",
+      "suv": "₹1,399",
+      "luxury": "₹1,899",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Lothal",
+    "slug": "ahmedabad-to-lothal-cab",
+    "label": "Ahmedabad to Lothal Heritage Site Cab",
+    "distanceKm": 85,
+    "durationText": "1.7 Hours",
+    "fares": {
+      "sedan": "₹1,200",
+      "suv": "₹1,650",
+      "luxury": "₹2,200",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Modhera Sun Temple",
+    "slug": "ahmedabad-to-modhera-cab",
+    "label": "Ahmedabad to Modhera Sun Temple & Dance Festival Cab",
+    "distanceKm": 102,
+    "durationText": "2 Hours",
+    "fares": {
+      "sedan": "₹1,299",
+      "suv": "₹1,699",
+      "luxury": "₹2,299",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Gandhinagar",
+    "destination": "Modhera Sun Temple",
+    "slug": "gandhinagar-to-modhera-cab",
+    "label": "Gandhinagar to Modhera Sun Temple Cab Service",
+    "distanceKm": 85,
+    "durationText": "1.8 Hours",
+    "fares": {
+      "sedan": "₹1,199",
+      "suv": "₹1,599",
+      "luxury": "₹2,150",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Rajkot",
+    "destination": "Bhavnath Girnar Junagadh",
+    "slug": "rajkot-to-bhavnath-junagadh-cab",
+    "label": "Rajkot to Bhavnath Taleti & Girnar Ropeway Cab",
+    "distanceKm": 108,
+    "durationText": "2.1 Hours",
+    "fares": {
+      "sedan": "₹1,350",
+      "suv": "₹1,750",
+      "luxury": "₹2,350",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Ahmedabad",
+    "destination": "Bhavnath Girnar Junagadh",
+    "slug": "ahmedabad-to-bhavnath-junagadh-cab",
+    "label": "Ahmedabad to Bhavnath Mahashivratri & Girnar Cab",
+    "distanceKm": 320,
+    "durationText": "6 Hours",
+    "fares": {
+      "sedan": "₹3,550",
+      "suv": "₹4,500",
+      "luxury": "₹5,799",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Dwarka",
+    "destination": "Madhavpur Beach",
+    "slug": "dwarka-to-madhavpur-beach-cab",
+    "label": "Dwarka to Madhavpur Beach Coastal Highway Cab",
+    "distanceKm": 135,
+    "durationText": "2.5 Hours",
+    "fares": {
+      "sedan": "₹1,550",
+      "suv": "₹1,999",
+      "luxury": "₹2,599",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
+  },
+  {
+    "origin": "Somnath",
+    "destination": "Madhavpur Beach",
+    "slug": "somnath-to-madhavpur-beach-cab",
+    "label": "Somnath to Madhavpur Beach Cab Service",
+    "distanceKm": 95,
+    "durationText": "1.9 Hours",
+    "fares": {
+      "sedan": "₹1,299",
+      "suv": "₹1,699",
+      "luxury": "₹2,299",
+      "ratePerKmSedan": "₹11 - ₹12 / KM",
+      "ratePerKmSuv": "₹14 - ₹15 / KM",
+      "ratePerKmLuxury": "₹18 - ₹20 / KM"
+    },
+    "isExistingFolder": false
   }
 ];
 

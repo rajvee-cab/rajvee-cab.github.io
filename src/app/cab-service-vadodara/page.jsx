@@ -14,12 +14,13 @@ export const metadata = {
   description: `Book top-rated cab service & car rental in Vadodara with Rajvee Cab. Rent Dzire, Ertiga & Innova Crysta with driver. 24x7 local, airport taxi & Statue of Unity tours. Call ${SITE_CONFIG.phoneDisplay}.`,
   keywords: [
     'cab service in Vadodara',
-    'taxi service Vadodara',
+    'taxi service in Vadodara',
     'car rental Vadodara',
-    'rent car Vadodara',
-    'rent cab Vadodara',
-    'rent taxi Vadodara',
+    'car on rent in Vadodara',
     'Vadodara to Statue of Unity cab',
+    'Vadodara to Nilkanth Dham Poicha cab',
+    'wedding car rental Vadodara',
+    'Vadodara to Udaipur cab',
     'car hire with driver Vadodara',
     'Vadodara airport taxi',
     'Ertiga on rent Vadodara',
@@ -108,6 +109,14 @@ export default function VadodaraCabPage() {
         acceptedAnswer: {
           '@type': 'Answer',
           text: 'Yes, we provide 24 hours guaranteed doorstep pickup from Alkapuri & Vadodara Junction and all major residential and corporate zones with live flight tracking.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'Can we book a Vadodara cab to Statue of Unity, Nilkanth Dham Poicha & Udaipur (or weddings)?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes! From Vadodara, our drivers regularly cover Statue of Unity (closed Mondays; open Tue–Sun) combined with Nilkanth Dham Poicha (~65 km), wedding & luxury Innova Crysta chauffeur rentals, and outstation highway trips to Udaipur.'
         }
       }
     ]

@@ -138,6 +138,14 @@ export default function RajkotToDwarkaPage() {
       },
       {
         '@type': 'Question',
+        name: 'What are Dwarkadhish & Beyt Dwarka temple darshan timings, and how far is Somnath via Madhavpur Beach?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Dwarkadhish Temple typically opens 6:30 AM–1:00 PM and 5:00 PM–9:30 PM (Beyt Dwarka ~9:00 AM–1:00 PM & 5:00 PM–7:00 PM; verify festival schedules locally). From Dwarka to Somnath by road is ~235 KM (~4.5 hours) via Porbandar and scenic Madhavpur Beach — all easily covered in one Rajvee Cab family package.',
+        },
+      },
+      {
+        '@type': 'Question',
         name: 'How do I book a cab from Rajkot to Dwarka?',
         acceptedAnswer: {
           '@type': 'Answer',

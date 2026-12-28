@@ -1,20 +1,24 @@
 import { SITE_CONFIG } from '@/config/site';
+import Link from 'next/link';
 import BookingForm from '@/components/BookingForm';
 import FleetSection from '@/components/FleetSection';
 import { formatWhatsAppRoute } from '@/utils/whatsapp';
-import { Phone, MessageCircle, Landmark, Clock, MapPin, CheckCircle2, ShieldCheck, Car } from 'lucide-react';
+import { Phone, MessageCircle, Landmark, Clock, MapPin, CheckCircle2, ShieldCheck, Car, AlertCircle, HelpCircle } from 'lucide-react';
 
 export const metadata = {
   alternates: {
     canonical: `${SITE_CONFIG.domain}/ahmedabad-to-statue-of-unity-cab/`,
   },
-  title: 'Ahmedabad to Statue of Unity Cab @ ₹2,999 | One-Way Taxi - Rajvee Cab',
-  description: 'Book Ahmedabad to Statue of Unity (Kevadia) Cab & same-day return tour with Rajvee Cab. Lowest fare starting @ ₹3299. Clean AC Swift Dzire, Ertiga, and Innova Crysta. Sightseeing waiting included.',
+  title: 'Ahmedabad to Statue of Unity Cab @ ₹2,999 | Tour Package & Poicha - Rajvee Cab',
+  description: 'Book Ahmedabad to Statue of Unity (Ekta Nagar / Kevadia) cab tour package starting @ ₹2,999 one-way / ₹3,299 round-trip. Includes Monday closed alert, Nilkanth Dham Poicha option, AC Dzire, Ertiga & Innova Crysta.',
   keywords: [
     'Ahmedabad to Statue of Unity cab',
+    'Statue of Unity tour package from Ahmedabad',
     'Statue of Unity taxi from Ahmedabad',
-    'Ahmedabad to Kevadia cab fare',
-    'Statue of Unity tour package cab',
+    'Ahmedabad to Statue of Unity distance',
+    'is Statue of Unity open on Monday',
+    'Statue of Unity closed on which day',
+    'Ahmedabad to Nilkanth Dham Poicha cab',
     'car rental Ahmedabad to Kevadia',
     'Innova Crysta Statue of Unity tour',
   ],
@@ -85,6 +89,22 @@ export default function AhmedabadToStatueOfUnityPage() {
       },
       {
         '@type': 'Question',
+        name: 'Is Statue of Unity open on Monday or closed on which day?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'The Statue of Unity (Ekta Nagar / Kevadia) is strictly CLOSED every Monday for weekly maintenance. It is open Tuesday to Sunday from 8:00 AM to 6:00 PM, with the evening Light & Sound Show around 7:00 PM.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'Can we visit Nilkanth Dham Poicha on the same Ahmedabad to Statue of Unity cab trip?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes! Nilkanth Dham Swaminarayan Temple (Poicha) lies near the Narmada corridor and can easily be added as an optional stop on your Statue of Unity round-trip cab from Ahmedabad or Vadodara.'
+        }
+      },
+      {
+        '@type': 'Question',
         name: 'How do I book a cab from Ahmedabad to Statue of Unity?',
         acceptedAnswer: {
           '@type': 'Answer',
@@ -93,6 +113,8 @@ export default function AhmedabadToStatueOfUnityPage() {
       }
     ]
   };
+
+  const faqs = faqSchema.mainEntity;
 
   return (
     <>
@@ -169,6 +191,52 @@ export default function AhmedabadToStatueOfUnityPage() {
 
             <div className="lg:col-span-5">
               <BookingForm defaultPickup="Ahmedabad" defaultDrop="Statue of Unity" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Important Visitor Alert, Poicha Combo & FAQs */}
+      <section className="py-10 sm:py-14 bg-white border-b border-slate-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <div className="p-5 sm:p-6 rounded-2xl bg-amber-50 border border-amber-200">
+              <div className="flex items-center gap-2 text-amber-900 font-extrabold text-sm sm:text-base mb-2">
+                <AlertCircle className="w-5 h-5 text-amber-700 shrink-0" />
+                <span>Important: Closed Every Monday</span>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed m-0">
+                Statue of Unity (Ekta Nagar) remains <strong>closed every Monday</strong> for maintenance. Open <strong>Tuesday to Sunday (8:00 AM – 6:00 PM)</strong>. Always pre-book Viewing Gallery tickets online before departing Ahmedabad.
+              </p>
+            </div>
+            <div className="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200">
+              <div className="flex items-center gap-2 text-slate-900 font-extrabold text-sm sm:text-base mb-2">
+                <Landmark className="w-5 h-5 text-amber-700 shrink-0" />
+                <span>Add Nilkanth Dham Poicha Stop</span>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed m-0">
+                Want a spiritual stop? Our drivers can include <Link href="/ahmedabad-to-poicha-nilkanthdham-cab/" className="font-bold text-amber-700 underline">Nilkanth Dham Temple (Poicha)</Link> along with Valley of Flowers, Jungle Safari, and the evening Light &amp; Sound Show.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <div className="text-center mb-6">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-wider mb-2">
+                <HelpCircle className="w-3.5 h-3.5 text-amber-700" />
+                <span>Visitor &amp; Cab FAQs</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Ahmedabad to Statue of Unity Tour FAQs
+              </h2>
+            </div>
+            <div className="space-y-3.5">
+              {faqs.map((faq, idx) => (
+                <div key={idx} className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-1.5">{faq.name}</h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed m-0">{faq.acceptedAnswer.text}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

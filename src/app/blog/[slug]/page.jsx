@@ -120,6 +120,23 @@ export default function BlogPostPage({ params }) {
   const whatsappMessage = `Hello Rajvee Cab, I am reading your guide "${post.title}". I would like to book a cab / get a quote for this tour. Please share vehicle availability.`;
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappDigits}?text=${encodeURIComponent(whatsappMessage)}`;
 
+  const renderInlineFormatting = (text) => {
+    const tokens = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+    return tokens.map((part, i) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return (
+          <strong key={i} className="font-bold text-slate-900">
+            {part.slice(2, -2)}
+          </strong>
+        );
+      }
+      if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+        return <em key={i}>{part.slice(1, -1)}</em>;
+      }
+      return part;
+    });
+  };
+
   return (
     <>
       <script
@@ -135,7 +152,7 @@ export default function BlogPostPage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-800">
+      <div className="min-h-screen bg-slate-50 text-slate-800">
         
         {/* Article Header Hero */}
         <section className="bg-slate-950 text-white pt-10 pb-12 sm:pt-16 sm:pb-16 border-b border-slate-800">
@@ -267,8 +284,14 @@ export default function BlogPostPage({ params }) {
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-4 pb-3 border-b border-slate-100 leading-snug">
                   {section.heading}
                 </h2>
-                <div className="text-sm sm:text-base text-slate-600 leading-relaxed space-y-4 whitespace-pre-line">
-                  {section.content}
+                <div className="text-sm sm:text-base text-slate-600 leading-relaxed space-y-3">
+                  {section.content.split('\n').map((line, lIdx) =>
+                    line.trim() ? (
+                      <p key={lIdx} className="m-0">
+                        {renderInlineFormatting(line)}
+                      </p>
+                    ) : null
+                  )}
                 </div>
               </section>
             ))}
@@ -374,7 +397,7 @@ export default function BlogPostPage({ params }) {
 
         </div>
 
-      </main>
+      </div>
     </>
   );
 }

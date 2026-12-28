@@ -319,7 +319,7 @@ export default function DynamicRoutePage({ params }) {
                   <span>Call: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
-                  href={formatWhatsAppRoute(route.origin, route.destination)}
+                  href={formatWhatsAppRoute({ from: route.origin, to: route.destination, fare: route.fares.sedan })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-6 py-3.5 rounded-xl border border-slate-700 bg-slate-900/90 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center gap-2"

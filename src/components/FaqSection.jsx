@@ -37,6 +37,18 @@ const faqs = [
     q: 'Are the cabs safe for families, senior citizens, and female travelers?',
     a: 'Safety is our highest priority. All Rajvee Cab drivers are police-verified, highly experienced on Gujarat state highways, polite, and non-smoking. All vehicles are equipped with GPS tracking, sanitized seating, and chilled dual-AC systems.',
   },
+  {
+    q: 'Do you provide Wedding Car Rental, Luxury Innova Crysta & Udaipur outstation trips with driver?',
+    a: 'Yes! All Rajvee Cab vehicles are 100% chauffeur-driven (with verified driver — no self-drive security deposit required). We provide clean Toyota Innova Crysta, Maruti Ertiga, and Sedans for weddings, Baraat/VIP airport guest pickups, corporate events, and multi-day trips to Udaipur and Mount Abu.',
+  },
+  {
+    q: 'Is Statue of Unity open on Monday, and can we cover Nilkanth Dham Poicha in the same cab?',
+    a: 'Statue of Unity (Ekta Nagar) is strictly CLOSED every Monday for weekly maintenance (open Tuesday to Sunday, 8:00 AM to 6:00 PM). When departing from Ahmedabad or Vadodara, our drivers gladly combine Nilkanth Dham Swaminarayan Temple (Poicha) in the same round-trip itinerary.',
+  },
+  {
+    q: 'Can we book one family cab for Dwarka, Somnath, Madhavpur Beach, Gir & Kutch Rann Utsav?',
+    a: 'Yes! We offer customized multi-day AC Ertiga and Innova Crysta tour packages covering Jamnagar, Dwarkadhish Temple, Beyt Dwarka, Madhavpur Beach, Somnath Jyotirlinga, Sasan Gir National Park, and Kutch Rann Utsav (Dhordo & Road to Heaven).',
+  },
 ];
 
 export default function FaqSection() {

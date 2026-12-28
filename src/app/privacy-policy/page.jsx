@@ -56,7 +56,7 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-2">
             <h2 className="text-lg font-extrabold text-slate-900">3. Cookies, Analytics &amp; Mobile App (PWA)</h2>
             <p>
-              Our website uses Google Analytics 4 (`G-Q158Y8TLVZ`) to measure anonymous traffic trends, popular Gujarat routes, and Progressive Web App (PWA) install/open events so we can improve route coverage and loading speed. Optional browser storage (`localStorage`) may remember the phone number you entered in the booking box on your own device for faster future inquiries.
+              Our website uses Google Analytics 4 (G-Q158Y8TLVZ) to measure anonymous traffic trends, popular Gujarat routes, and Progressive Web App (PWA) install/open events so we can improve route coverage and loading speed. Optional browser storage (localStorage) may remember the phone number you entered in the booking box on your own device for faster future inquiries.
             </p>
           </section>
 

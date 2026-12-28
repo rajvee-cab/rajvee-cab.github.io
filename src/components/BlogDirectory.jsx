@@ -8,14 +8,10 @@ export default function BlogDirectory() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const categories = [
-    'All',
-    'Airport Transfer',
-    'Pilgrimage Tour',
-    'Weekend Sightseeing',
-    'Wildlife & Nature',
-    'Interstate Travel',
-  ];
+  const categories = useMemo(() => {
+    const uniqueCats = Array.from(new Set(blogPosts.map((p) => p.category)));
+    return ['All', ...uniqueCats];
+  }, []);
 
   const filteredPosts = useMemo(() => {
     return blogPosts.filter((post) => {

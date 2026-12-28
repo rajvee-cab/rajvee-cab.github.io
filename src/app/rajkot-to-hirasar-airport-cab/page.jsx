@@ -126,6 +126,14 @@ export default function RajkotToHirasarAirportPage() {
       },
       {
         '@type': 'Question',
+        name: 'Should I take the Rajkot to Hirasar Airport bus or book a private cab?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'While airport buses run on fixed schedules from designated bus stops, a private Rajvee Cab AC Sedan costs ₹699 flat with 24x7 doorstep pickup anywhere in Rajkot (and direct onward transfers to Morbi or Jamnagar), luggage help, and free waiting if your flight is delayed.',
+        },
+      },
+      {
+        '@type': 'Question',
         name: 'How do I book a cab for Hirasar Airport?',
         acceptedAnswer: {
           '@type': 'Answer',
@@ -389,25 +397,51 @@ export default function RajkotToHirasarAirportPage() {
         </div>
       </section>
 
-      {/* Hyper-Local Pickup Zones */}
+      {/* Hyper-Local Pickup Zones + Bus vs Cab Comparison */}
       <section className="py-12 sm:py-16 bg-slate-50 border-y border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              Doorstep Pickup Anywhere in Rajkot City
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2">
-              Driver arrives 15 minutes before your scheduled departure time to ensure you never miss your flight.
-            </p>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div>
+            <div className="text-center mb-8">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Doorstep Pickup Anywhere in Rajkot, Morbi &amp; Jamnagar
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-2">
+                Driver arrives 15 minutes before your scheduled departure time — direct terminal transfers also available for Morbi and Jamnagar.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 text-xs font-semibold text-slate-700">
+              {rajkotPickupAreas.map((area, i) => (
+                <div key={i} className="flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 shadow-sm">
+                  <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0" />
+                  <span className="truncate">{area}</span>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 text-xs font-semibold text-slate-700">
-            {rajkotPickupAreas.map((area, i) => (
-              <div key={i} className="flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 shadow-sm">
-                <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0" />
-                <span className="truncate">{area}</span>
+          <div className="bg-white p-5 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 className="text-lg sm:text-2xl font-extrabold text-slate-900 mb-3">
+              Private AC Cab vs Rajkot to Hirasar Airport Bus
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                <p className="font-extrabold text-emerald-900 mb-1.5">Rajvee Cab Private AC Taxi (₹699 Flat)</p>
+                <ul className="space-y-1 text-slate-700 list-disc pl-4 m-0">
+                  <li>24x7 pickup directly from your home, office, Morbi, or Jamnagar</li>
+                  <li>30–35 min direct NH-27 drop right at Hirasar terminal gate</li>
+                  <li>Ample luggage boot + free waiting on incoming flight delays</li>
+                </ul>
               </div>
-            ))}
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <p className="font-extrabold text-slate-800 mb-1.5">Airport Shuttle / Public Bus</p>
+                <ul className="space-y-1 text-slate-600 list-disc pl-4 m-0">
+                  <li>Fixed departure schedule; requires separate auto to bus pickup stop</li>
+                  <li>Multiple highway halts &amp; awkward with family or multiple suitcases</li>
+                  <li>Limited midnight / early-morning options for red-eye flights</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -111,18 +111,18 @@ export default function HomePage() {
     },
     {
       num: '04.',
-      title: 'Pilgrimage Darshan Tours',
-      desc: 'Comfortable family tour packages to holy shrines: Somnath Jyotirlinga, Dwarkadhish Dham, Ambaji, and Statue of Unity Kevadia.',
+      title: 'Pilgrimage & Heritage Tours',
+      desc: 'Comfortable family tour packages to Somnath Jyotirlinga, Dwarka & Beyt Dwarka, Kutch Rann Utsav, Nilkanth Dham Poicha, and Statue of Unity (Tue–Sun; closed Mondays).',
     },
     {
       num: '05.',
-      title: 'Round-Trip & Sightseeing',
-      desc: 'Full-day and multi-day packages with dedicated polite chauffeurs who know every state highway, eatery, and shortcut route.',
+      title: 'Outstation & Udaipur Trips',
+      desc: 'Full-day and multi-day outstation cabs across Gujarat, Mount Abu, and Udaipur with polite highway chauffeurs who know every eatery and temple parking route.',
     },
     {
       num: '06.',
-      title: 'Local City Hourly Rentals',
-      desc: 'Flexible 4 Hours / 40 KM and 8 Hours / 80 KM packages for local shopping, hospital visits, weddings, and business meetings in Rajkot.',
+      title: 'Wedding & Luxury Car Rental',
+      desc: 'Chauffeur-driven Innova Crysta, Ertiga & Sedan fleet for weddings, guest airport pickups, hourly city rentals (4hr/40km & 8hr/80km), and VIP events — zero self-drive deposit.',
     },
   ];
 

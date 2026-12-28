@@ -48,7 +48,7 @@ Hiring a private AC taxi gives your family complete freedom to catch sunrise/sun
       {
         heading: 'Rann Utsav Entry Permit & Practical Winter Travel Tips',
         content: `• **White Rann Entry Permit:** All non-Kutch vehicles and visitors entering Dhordo White Rann require a government entry permit (available online via the official Rann Permit portal or at the Bhirandiyara checkpost; carry original photo IDs for all travelers).
-• **Full Moon Dates & Winter Wear:** Nights in the open desert drop sharply in December and January—carry warm jackets and shawls, especially for sunset and full-moon walks.
+• **Full Moon Dates & Winter Wear (2027 Season):** Rann Utsav runs through **March 7, 2027**, with prime **Full Moon Nights on January 20–23, 2027 and February 18–21, 2027**. Nights in the open salt desert drop sharply in December and January—carry warm jackets and shawls, especially for sunset and full-moon walks.
 • **Vehicle Choice:** For 2–3 passengers with light bags, choose Swift Dzire; for families of 4–6 or photography luggage, Maruti Ertiga or Toyota Innova Crysta offers ideal highway stability.`,
       },
     ],
@@ -71,10 +71,11 @@ Hiring a private AC taxi gives your family complete freedom to catch sunrise/sun
       },
     ],
     relatedRoutes: [
+      { name: 'Ahmedabad to Rann Utsav Cab', slug: 'ahmedabad-to-rann-utsav-cab' },
+      { name: 'Rajkot to Rann Utsav Cab', slug: 'rajkot-to-rann-utsav-cab' },
+      { name: 'Bhuj to Rann Utsav Cab', slug: 'bhuj-to-rann-utsav-cab' },
+      { name: 'Bhuj to Dholavira Cab', slug: 'bhuj-to-dholavira-cab' },
       { name: 'Cab Service in Bhuj & Kutch', slug: 'cab-service-bhuj' },
-      { name: 'Rajkot to Bhuj Cab', slug: 'rajkot-to-bhuj-cab' },
-      { name: 'Bhuj to Rajkot Cab', slug: 'bhuj-to-rajkot-cab' },
-      { name: 'Ahmedabad to Bhuj Cab', slug: 'ahmedabad-to-bhuj-cab' },
     ],
   },
   {
@@ -133,7 +134,8 @@ Unlike metered auto-rickshaws or app-based aggregator cabs which frequently appl
       {
         heading: 'Essential Travel Tips for Rajkot Airport Passengers',
         content: `• **Morning Flights:** Early morning highway fog can occasionally occur between November and February; add a 15-minute buffer if your flight is scheduled before 8:00 AM.
-• **Connecting Travel:** If you are landing at Hirasar Airport and need immediate onward travel to Morbi ceramic zone, Jamnagar refineries, or Somnath temple, you can book a direct outstation taxi straight from the terminal without entering Rajkot city.
+• **Connecting Travel:** If you are landing at Hirasar Airport and need immediate onward travel to **Morbi** ceramic zone (~60 km), **Jamnagar** (~115 km), Junagadh, or Somnath, you can book a direct outstation taxi straight from the terminal without entering Rajkot city.
+• **Private AC Cab vs Hirasar Airport Bus:** While city shuttles only drop at fixed bus stands on limited timings (requiring an extra auto-rickshaw with heavy suitcases), a pre-booked Rajvee Cab AC Sedan picks you up directly from your doorstep anywhere in Rajkot, Morbi, or Jamnagar with **zero luggage hassle** and live flight-delay waiting.
 • **Luggage Space:** If traveling with more than 3 large bags, always choose an Ertiga or Innova to ensure all passengers ride with comfortable legroom.`,
       },
     ],
@@ -205,14 +207,24 @@ Unlike metered auto-rickshaws or app-based aggregator cabs which frequently appl
       },
       {
         heading: 'Temple Aarti & Darshan Timings',
-        content: `**Dwarkadhish Temple Timings:**
+        content: `**Useful Road Distances & Stops on This Circuit:**
+- **Jamnagar to Dwarka Distance:** ~132 km (~2.5 hours via NH-151A).
+- **Dwarka to Somnath Distance by Road:** ~235 km (~4.5 hours along the scenic coastal highway NH-51 via Porbandar & **Madhavpur Beach**).
+- **Optional Sasan Gir National Park Extension:** Only ~42 km (~1 hour) from Somnath — easily added as Day 4 morning Lion Safari.
+- **Somnath Stay Note:** Book official **Somnath Trust room accommodations** (Sagar Darshan / Lilavati / Maheshwari Bhavan) online in advance during winter weekends and festivals.
+
+**Typical Temple Aarti & Darshan Timings** *(verify daily festival schedules on official temple trust portals)*:
+**Dwarkadhish Temple Timings:**
 - Morning: 06:30 AM to 01:00 PM (Mangla Aarti: 06:30 AM, Shringar Aarti: 10:30 AM)
 - Evening: 05:00 PM to 09:30 PM (Sandhya Aarti: 07:30 PM, Shayan Aarti: 08:30 PM)
+
+**Beyt Dwarka Temple Timings:**
+- Generally open morning (~09:00 AM to 01:00 PM) and evening (~05:00 PM to 07:00 PM); accessible smoothly via the new Sudarshan Setu cable-stayed bridge from Okha.
 
 **Somnath Temple Timings:**
 - Temple remains open from 06:00 AM to 10:00 PM daily.
 - Aarti Timings: Morning Mangla (07:00 AM), Afternoon Noon (12:00 PM), Evening Sandhya (07:00 PM).
-- Light & Sound Show: 08:00 PM to 09:00 PM (English / Hindi / Gujarati commentary).`,
+- Light & Sound Show: 08:00 PM to 09:00 PM (weather permitting).`,
       },
       {
         heading: 'Why Rent a Private Cab for Dwarka & Somnath Instead of Buses?',
@@ -293,7 +305,8 @@ Total travel time is approximately 3.5 to 4 hours. By hiring a private AC cab fr
       },
       {
         heading: 'Crucial Booking & Entry Ticket Guidelines',
-        content: `• **Closed on Mondays:** The Statue of Unity complex is strictly closed for tourists on Mondays for maintenance. Plan your visit Tuesday through Sunday.
+        content: `• **Closed on Mondays (Important Visitor Alert):** The Statue of Unity complex is strictly **closed every Monday** for weekly maintenance (open Tuesday to Sunday, 08:00 AM to 06:00 PM; Laser Show ~07:00 PM). Plan your visit Tuesday through Sunday.
+• **Optional Nilkanth Dham Poicha Stop:** Families coming from **Ahmedabad** or **Vadodara** (~65 km from Vadodara along the Narmada corridor) can easily combine **Nilkanth Dham Swaminarayan Temple (Poicha)** with Statue of Unity in a single round-trip cab!
 • **Advance Online Tickets:** Tickets are NOT sold at the counter. All visitors must book entry tickets and Viewing Gallery passes in advance on the official website (*soutickets.in*).
 • **Private Vehicle Restriction:** Outside cars must park in designated central visitor parking lots at Ekta Nagar. Internal transit between attractions is operated via eco-friendly e-buses. Your Rajvee Cab chauffeur will park safely in the designated bay and wait for you throughout the day.`,
       },
@@ -466,6 +479,271 @@ A private one-way cab with Rajvee Cab:
       { name: 'Surat to Mumbai Cab', slug: 'surat-to-mumbai-cab' },
       { name: 'Ahmedabad to Surat Cab', slug: 'ahmedabad-to-surat-cab' },
       { name: 'Cab Service in Ahmedabad', slug: 'cab-service-ahmedabad' },
+    ],
+  },
+  {
+    slug: 'shivrajpur-beach-dwarka-beyt-dwarka-cab-guide',
+    title: 'Shivrajpur Blue Flag Beach, Dwarka, Beyt Dwarka & Nageshwar Cab Tour Guide',
+    metaTitle: 'Shivrajpur Beach & Dwarka Beyt Dwarka Taxi Guide | Nageshwar Cab - Rajvee Cab',
+    metaDescription: 'Plan a complete coastal & temple day trip covering Shivrajpur Blue Flag Beach, Dwarkadhish Temple, Beyt Dwarka jetty, and Nageshwar Jyotirlinga with Rajvee Cab.',
+    category: 'Beach & Pilgrimage',
+    readTime: '5 min read',
+    publishedDate: 'December 2026',
+    author: 'Rajvee Cab Travel Desk',
+    summary: 'Combine Gujarat’s cleanest Blue Flag-certified Shivrajpur Beach with sacred Dwarkadhish Temple, Nageshwar Jyotirlinga, and Beyt Dwarka on one comfortable private cab itinerary.',
+    keyFacts: {
+      distance: '14 km (Dwarka to Shivrajpur) | 35 km (Dwarka to Beyt Dwarka)',
+      drivingTime: '25 mins to Shivrajpur | Full-day coastal circuit 6 hours',
+      highway: 'NH-51 Coastal Saurashtra Corridor',
+      sedanFare: 'From ₹999 (Local) / ₹11–₹12 / KM',
+      suvFare: 'From ₹1,399 (Local) / ₹14–₹15 / KM',
+      bestTime: 'October to March (Clear turquoise water)',
+    },
+    highlights: [
+      'Covers Shivrajpur Blue Flag Beach, Rukmini Devi Temple, Nageshwar Jyotirlinga, Gopi Talav & Beyt Dwarka ferry point.',
+      'Direct one-way & round-trip cabs from Rajkot, Ahmedabad, Jamnagar & Dwarka Railway Station.',
+      'Clean AC Swift Dzire, Maruti Ertiga, and Innova Crysta with helpful local drivers.',
+    ],
+    sections: [
+      {
+        heading: '1-Day Dwarka, Beyt Dwarka & Shivrajpur Beach Cab Itinerary',
+        content: `Visitors arriving in Dwarka can easily cover all major coastal and temple highlights in a single private taxi day tour:
+1. **Morning — Beyt Dwarka & Nageshwar Jyotirlinga:** Start early at 07:30 AM toward Okha Jetty (~35 km) for Beyt Dwarka darshan, followed by Gopi Talav and Nageshwar Jyotirlinga (~18 km from Dwarka).
+2. **Afternoon — Rukmini Devi Temple & Gomti Ghat:** Return to Dwarka city for lunch and local temple darshan.
+3. **Evening — Shivrajpur Blue Flag Beach Sunset:** Drive 14 km north to Shivrajpur Beach for crystal-clear turquoise water, family shoreline walks, and sunset views.`,
+      },
+      {
+        heading: 'Why Book a Private Cab for the Dwarka Coastal Loop?',
+        content: `Public autos rarely cover all four points without repeated fare haggling and waiting in coastal heat. With Rajvee Cab, one pre-confirmed vehicle stays with your family throughout the day with space for bags and beachwear.`,
+      },
+    ],
+    faqs: [
+      {
+        question: 'How far is Shivrajpur Beach from Dwarka Temple?',
+        answer: 'Shivrajpur Blue Flag Beach is only about 14 km (20–25 minutes by cab) from Dwarkadhish Temple along the coastal highway.',
+      },
+      {
+        question: 'Can Rajvee Cab cover Shivrajpur Beach, Nageshwar, and Beyt Dwarka in one day?',
+        answer: 'Yes! Our full-day Dwarka local & coastal sightseeing cab easily covers Nageshwar, Beyt Dwarka (up to Okha Jetty/bridge), Rukmini Temple, and Shivrajpur Beach.',
+      },
+    ],
+    relatedRoutes: [
+      { name: 'Dwarka to Shivrajpur Beach Cab', slug: 'dwarka-to-shivrajpur-beach-cab' },
+      { name: 'Dwarka to Beyt Dwarka Cab', slug: 'dwarka-to-beyt-dwarka-cab' },
+      { name: 'Dwarka to Nageshwar Cab', slug: 'dwarka-to-nageshwar-cab' },
+      { name: 'Rajkot to Shivrajpur Beach Cab', slug: 'rajkot-to-shivrajpur-beach-cab' },
+    ],
+  },
+  {
+    slug: 'polo-forest-nalsarovar-little-rann-weekend-cab-guide',
+    title: 'Gujarat Wildlife & Weekend Cabs: Polo Forest, Nalsarovar, Little Rann & Lothal',
+    metaTitle: 'Polo Forest, Nalsarovar & Little Rann of Kutch Weekend Cab Guide - Rajvee Cab',
+    metaDescription: 'Explore Gujarat’s top weekend eco-tourism spots by private cab: Polo Forest Vijaynagar, Nalsarovar Bird Sanctuary, Little Rann of Kutch Wild Ass Safari & Lothal.',
+    category: 'Wildlife & Weekend',
+    readTime: '5 min read',
+    publishedDate: 'December 2026',
+    author: 'Rajvee Cab Travel Desk',
+    summary: 'Looking for a refreshing 1-day or weekend road trip from Ahmedabad, Gandhinagar, or Rajkot? Explore Polo Forest ruins, Nalsarovar winter migratory birds, Little Rann of Kutch safari, Velavadar Blackbuck Park, and ancient Lothal.',
+    keyFacts: {
+      distance: '65 km (Nalsarovar) | 95 km (Little Rann) | 160 km (Polo Forest)',
+      drivingTime: '1.5 to 3.5 hours from Ahmedabad',
+      highway: 'NH-47, SH-9 & Sabarkantha Forest Corridor',
+      sedanFare: 'From ₹1,199 (Day Trip) / ₹11–₹12 / KM',
+      suvFare: 'From ₹1,599 (Day Trip) / ₹14–₹15 / KM',
+      bestTime: 'November to February (Winter Birds & Safari)',
+    },
+    highlights: [
+      'Early-morning 05:30 AM pickups for sunrise boat rides at Nalsarovar Bird Sanctuary & Thol Lake.',
+      'Weekend family cabs to Polo Forest (Vijaynagar), Little Rann of Kutch (Dasada/Zainabad), and Velavadar Blackbuck National Park.',
+      'Heritage day trips to Lothal Harappan Dockyard and Modhera Sun Temple.',
+    ],
+    sections: [
+      {
+        heading: 'Top 5 Gujarat Tourism Nature & Heritage Day Trips',
+        content: `1. **Nalsarovar & Thol Bird Sanctuaries:** Just 65 km & 30 km from Ahmedabad, famous for flamingos, pelicans, and sunrise boating between November and March.
+2. **Little Rann of Kutch (Dasada / Zainabad):** 95 km from Ahmedabad and 165 km from Rajkot — gateway to the Indian Wild Ass Sanctuary.
+3. **Polo Forest (Vijaynagar, Sabarkantha):** 160 km from Ahmedabad — ancient 15th-century temples nestled beside the Harnav River and lush hills.
+4. **Velavadar Blackbuck National Park:** 55 km from Bhavnagar and 145 km from Ahmedabad — grasslands teeming with blackbucks.
+5. **Lothal Archaeological Site:** 85 km from Ahmedabad — 4,500-year-old Indus Valley maritime dockyard.`,
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can we book an early morning round-trip cab from Ahmedabad to Nalsarovar or Polo Forest?',
+        answer: 'Yes, Rajvee Cab dispatches 24x7 cabs starting from 05:00 AM for sunrise visits to Nalsarovar Bird Sanctuary, Thol Lake, and full-day Polo Forest excursions.',
+      },
+      {
+        question: 'Do you offer direct cabs to Little Rann of Kutch and Velavadar National Park?',
+        answer: 'Yes! We provide direct AC Sedans, Ertiga SUVs, and Innova Crysta cabs from Ahmedabad, Rajkot, and Bhavnagar to Little Rann of Kutch resorts and Velavadar.',
+      },
+    ],
+    relatedRoutes: [
+      { name: 'Ahmedabad to Polo Forest Cab', slug: 'ahmedabad-to-polo-forest-cab' },
+      { name: 'Ahmedabad to Nalsarovar Cab', slug: 'ahmedabad-to-nalsarovar-cab' },
+      { name: 'Ahmedabad to Little Rann of Kutch Cab', slug: 'ahmedabad-to-little-rann-of-kutch-cab' },
+      { name: 'Bhavnagar to Velavadar Blackbuck Park Cab', slug: 'bhavnagar-to-velavadar-blackbuck-park-cab' },
+    ],
+  },
+  {
+    slug: 'saurashtra-temple-circuit-khodaldham-virpur-nishkalank-guide',
+    title: 'Gujarat Temple Trail Cab Guide: Khodaldham Kagvad, Nishkalank Mahadev, Poicha & Matanamadh',
+    metaTitle: 'Khodaldham Kagvad, Nishkalank Mahadev, Poicha & Matanamadh Cab Guide - Rajvee Cab',
+    metaDescription: 'Book clean AC cabs for Gujarat’s revered pilgrimage circuit: Khodaldham Kagvad, Virpur Jalaram Bapa, Nishkalank Mahadev Koliyak, Poicha Nilkanthdham & Matanamadh Kutch.',
+    category: 'Pilgrimage Circuit',
+    readTime: '5 min read',
+    publishedDate: 'December 2026',
+    author: 'Rajvee Cab Travel Desk',
+    summary: 'Explore Gujarat’s most visited family pilgrimage temples with reliable chauffeur-driven cabs — covering Khodaldham Kagvad & Virpur near Rajkot, Nishkalank Mahadev sea temple near Bhavnagar, Poicha Nilkanthdham near Vadodara, and Matanamadh–Narayan Sarovar in Kutch.',
+    keyFacts: {
+      distance: '65 km (Rajkot–Khodaldham) | 25 km (Bhavnagar–Nishkalank) | 65 km (Vadodara–Poicha)',
+      drivingTime: '1 to 3 hours per temple hub',
+      highway: 'NH-27 Saurashtra, NH-48 & Kutch Corridor',
+      sedanFare: 'From ₹999 / ₹11–₹12 / KM',
+      suvFare: 'From ₹1,499 / ₹14–₹15 / KM',
+      bestFeature: 'Senior-citizen friendly door-to-door cabs',
+    },
+    highlights: [
+      'Saurashtra circuit: Rajkot → Chotila → Khodaldham Kagvad → Virpur → Gondal.',
+      'Bhavnagar sea shrine: Bhavnagar → Nishkalank Mahadev (Koliyak low-tide darshan) → Palitana.',
+      'Central Gujarat circuit: Vadodara / Surat → Poicha (Nilkanthdham Swaminarayan Temple) → Statue of Unity.',
+      'Kutch pilgrimage: Bhuj → Matanamadh (Ashapura Mata) → Lakhpat → Narayan Sarovar → Koteshwar.',
+    ],
+    sections: [
+      {
+        heading: 'Popular Same-Day Temple Circuits by Private Cab',
+        content: `1. **Rajkot – Virpur – Khodaldham Kagvad Loop:** Just 65 km along NH-27 — comfortable 4 to 5 hour round trip for families and senior citizens.
+2. **Bhavnagar – Nishkalank Mahadev (Koliyak):** Visit the historic sea-submerged Shivling during daily low-tide hours (~25 km from Bhavnagar).
+3. **Vadodara – Poicha Nilkanthdham:** Popular 65 km drive famous for evening aarti and monumental temple architecture.
+4. **Bhuj – Matanamadh – Narayan Sarovar – Koteshwar:** Essential spiritual Kutch tour often paired with Rann Utsav.`,
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can we cover Virpur Jalaram Temple and Khodaldham Kagvad in one cab trip from Rajkot?',
+        answer: 'Yes, Virpur and Khodaldham Kagvad lie along the same NH-27 corridor south of Rajkot and can easily be covered in a half-day family round trip.',
+      },
+      {
+        question: 'Do you provide cabs from Bhuj to Matanamadh and Narayan Sarovar?',
+        answer: 'Yes! We run dedicated Dzire, Ertiga, and Innova Crysta cabs covering Matanamadh, Lakhpat Fort, Narayan Sarovar, and Koteshwar.',
+      },
+    ],
+    relatedRoutes: [
+      { name: 'Rajkot to Khodaldham Kagvad Cab', slug: 'rajkot-to-khodaldham-kagvad-cab' },
+      { name: 'Bhavnagar to Nishkalank Mahadev Cab', slug: 'bhavnagar-to-nishkalank-mahadev-cab' },
+      { name: 'Vadodara to Poicha Nilkanthdham Cab', slug: 'vadodara-to-poicha-nilkanthdham-cab' },
+      { name: 'Bhuj to Matanamadh Cab', slug: 'bhuj-to-matanamadh-cab' },
+    ],
+  },
+  {
+    slug: 'wedding-luxury-chauffeur-car-rental-gujarat-guide',
+    title: 'Wedding & Luxury Car Rental in Gujarat (With Driver): Innova Crysta, Ertiga & Udaipur Trips',
+    metaTitle: 'Wedding & Luxury Car Rental with Driver in Gujarat | Innova Crysta & Udaipur - Rajvee Cab',
+    metaDescription: 'Book chauffeur-driven wedding & luxury car rental in Rajkot, Ahmedabad, Vadodara & Surat. Clean Toyota Innova Crysta, Ertiga & Sedans for Baraat, VIP airport guests, and Udaipur trips — zero self-drive deposit.',
+    category: 'Wedding & Luxury',
+    readTime: '5 min read',
+    publishedDate: 'December 2026',
+    author: 'Rajvee Cab Travel Desk',
+    summary: 'Planning a Gujarat wedding, corporate VIP delegation, or a luxury family trip to Udaipur? Discover why families prefer uniformed chauffeur-driven Innova Crysta and Sedan car rentals over risky self-drive deposits.',
+    keyFacts: {
+      distance: 'All Gujarat & Udaipur Outstation',
+      drivingTime: 'Flexible 8hr / Full-Day / Multi-Day',
+      highway: 'Rajkot, Ahmedabad, Vadodara, Surat & Udaipur',
+      sedanFare: 'From ₹11–₹12 / KM (Dzire / Aura)',
+      suvFare: 'From ₹14 / KM (Ertiga) | ₹18 / KM (Innova Crysta)',
+      serviceType: '100% Chauffeur-Driven (With Driver)',
+    },
+    highlights: [
+      '100% chauffeur-driven fleet (with polite, uniformed local drivers) — zero self-drive security deposit or scratch disputes.',
+      'Toyota Innova Crysta (7+1) & Maruti Ertiga (6+1) fleet coordination for Baraat, guest shuttles, and Hirasar / SVPI airport pickups.',
+      'Popular Gujarat-to-Udaipur luxury family and destination wedding car rentals from Ahmedabad (~260 km), Vadodara (~355 km), and Rajkot (~475 km).',
+      'Clean dual-AC interiors, guaranteed on-time arrival, and single point of coordination for multi-car wedding bookings.',
+    ],
+    sections: [
+      {
+        heading: 'Chauffeur-Driven Car Rental vs Self-Drive: Why Families Prefer a Verified Driver',
+        content: `Many travelers searching for car rental assume they must pay hefty ₹10,000+ security deposits, sign liability waivers, and drive themselves in unfamiliar traffic. With **Rajvee Cab’s chauffeur-driven car rental**:
+- **Zero Security Deposit:** Pay strictly for your trip or package — no credit card blocks or damage disputes.
+- **Stress-Free Hospitality:** Wedding hosts and corporate managers don’t need to worry about parking, highway tolls, or driving late at night after receptions.
+- **Verified Local Drivers:** Polite, non-smoking chauffeurs experienced on Gujarat & Rajasthan highways and city venues.`,
+      },
+      {
+        heading: 'Multi-Car Wedding Logistics & Destination Udaipur Trips',
+        content: `We organize coordinated car fleets for:
+1. **VIP & NRI Guest Airport Transfers:** Continuous 24x7 pickups from **Rajkot Hirasar Airport (HSR)**, **Ahmedabad SVPI Airport**, **Vadodara**, and **Surat** directly to wedding resorts and hotels.
+2. **Wedding Baraat & Venue Shuttles:** Multiple clean white Swift Dzire, Maruti Ertiga, and Toyota Innova Crysta cars running on call between hotels, Mandap venues, and party plots.
+3. **Udaipur Luxury Car Rental Trips:** Seamless highway transfers from Ahmedabad (~4.5–5 hrs), Vadodara (~6 hrs), and Rajkot (~8.5 hrs) to Udaipur City Palace, Fateh Sagar, and Mount Abu.`,
+      },
+    ],
+    faqs: [
+      {
+        question: 'Does Rajvee Cab offer wedding car rental with a driver in Rajkot, Ahmedabad, and Vadodara?',
+        answer: 'Yes! We provide well-maintained white Toyota Innova Crysta, Maruti Ertiga, and Swift Dzire / Aura sedans strictly with verified drivers for weddings, guest airport pickups, and multi-day family functions across Gujarat.',
+      },
+      {
+        question: 'Is Rajvee Cab a self-drive car rental service?',
+        answer: 'No, all Rajvee Cab vehicles are 100% chauffeur-driven (with an experienced driver included). This saves you from self-drive security deposits, parking headaches, and highway fatigue.',
+      },
+      {
+        question: 'Can we book an Innova Crysta from Ahmedabad, Vadodara, or Rajkot to Udaipur?',
+        answer: 'Yes! One-way drops and multi-day round-trip luxury Innova Crysta & Ertiga rentals to Udaipur and Mount Abu are available 24x7.',
+      },
+    ],
+    relatedRoutes: [
+      { name: 'Ahmedabad to Udaipur Cab', slug: 'ahmedabad-to-udaipur-cab' },
+      { name: 'Vadodara to Udaipur Cab', slug: 'vadodara-to-udaipur-cab' },
+      { name: 'Rajkot to Udaipur Cab', slug: 'rajkot-to-udaipur-cab' },
+      { name: 'Cab Service in Ahmedabad', slug: 'cab-service-ahmedabad' },
+    ],
+  },
+  {
+    slug: 'gujarat-festivals-2027-modhera-kite-bhavnath-cab-guide',
+    title: 'Gujarat Festival Calendar 2027 Cab Guide: Kite Festival, Modhera Dance Festival & Bhavnath Mela',
+    metaTitle: 'Gujarat Festivals Jan–Mar 2027 Cab Guide | Kite Festival, Modhera & Bhavnath Mela - Rajvee Cab',
+    metaDescription: 'Plan your Jan–Mar 2027 Gujarat festival road trips by private cab: Ahmedabad International Kite Festival (Jan 10–15), Modhera Dance Festival (Jan 16–17), Rann Utsav Full Moon (Jan–Feb), Vasantotsav & Junagadh Bhavnath Mahashivratri Mela (Mar 1–6).',
+    category: 'Festivals & Events',
+    readTime: '5 min read',
+    publishedDate: 'December 2026',
+    author: 'Rajvee Cab Travel Desk',
+    summary: 'Winter and early spring (January to March 2027) bring Gujarat’s biggest cultural and spiritual festivals. Here are the key dates, highway distances, and hassle-free cab routes from Ahmedabad, Gandhinagar, and Rajkot.',
+    keyFacts: {
+      distance: '102 km (Modhera) | 108 km (Rajkot–Bhavnath)',
+      drivingTime: '2 hours (Modhera / Bhavnath from Hub)',
+      highway: 'Sabarmati Riverfront, Mehsana SH & Junagadh NH-27',
+      sedanFare: 'From ₹1,299 Round/One-Way | ₹11–₹12 / KM',
+      suvFare: 'From ₹1,699 | ₹14–₹15 / KM',
+      bestSeason: 'January to March 2027',
+    },
+    highlights: [
+      'Jan 10–15, 2027: International Kite Festival (Ahmedabad Sabarmati Riverfront) & Uttarayan celebrations.',
+      'Jan 16–17, 2027: Modhera Dance Festival (Uttarardh Mahotsav) at the historic Modhera Sun Temple (~102 km from Ahmedabad).',
+      'Jan 20–23 & Feb 18–21, 2027: Rann Utsav Full Moon Nights at Dhordo White Rann (open until March 7, 2027).',
+      'Feb 10–20, 2027: Vasantotsav at Sanskruti Kunj, Gandhinagar & Mar 1–6, 2027: Bhavnath Mahashivratri Mela, Junagadh.',
+    ],
+    sections: [
+      {
+        heading: 'Upcoming Gujarat Cultural & Spiritual Festivals (Jan – Mar 2027)',
+        content: `1. **International Kite Festival & Uttarayan (Jan 10–15, 2027 — Ahmedabad):** Watch international kite flyers at Sabarmati Riverfront; book hourly local cabs or airport transfers without parking stress.
+2. **Modhera Dance Festival / Uttarardh Mahotsav (Jan 16–17, 2027 — Mehsana):** Classical dance performances under the illuminated 11th-century Sun Temple (~102 km / 2 hrs from Ahmedabad, ~85 km from Gandhinagar). A private round-trip cab lets your family enjoy late-evening performances and return safely the same night.
+3. **Kutch Rann Utsav Full Moon Nights (Jan 20–23 & Feb 18–21, 2027; open till Mar 7, 2027):** Peak full-moon dates at Dhordo White Rann with direct cabs from Bhuj, Rajkot, and Ahmedabad.
+4. **Vasantotsav (Feb 10–20, 2027 — Sanskruti Kunj, Gandhinagar):** Folk music and dance showcase along the Sabarmati banks — easily reachable via Gandhinagar & Ahmedabad city cabs.
+5. **Bhavnath Mahashivratri Mela (Mar 1–6, 2027 — Junagadh Girnar Foothills):** Massive spiritual fair and Naga Sadhu procession at Bhavnath Taleti (~108 km / 2 hrs from Rajkot; ~320 km from Ahmedabad).`,
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can we book a same-evening round-trip cab from Ahmedabad to Modhera Dance Festival?',
+        answer: 'Yes! Modhera Sun Temple is about 2 hours from Ahmedabad (~102 km). Our driver takes you in the afternoon, waits during the evening cultural dance festival, and drops you safely back home the same night.',
+      },
+      {
+        question: 'Do you provide direct cabs from Rajkot or Ahmedabad to Junagadh Bhavnath Mahashivratri Mela?',
+        answer: 'Yes! During Mahashivratri Mela (March 1–6, 2027), Rajvee Cab runs 24x7 sedans and SUVs from Rajkot (~2 hours), Ahmedabad (~6 hours), and Somnath directly to Junagadh & Bhavnath drop points.',
+      },
+    ],
+    relatedRoutes: [
+      { name: 'Ahmedabad to Modhera Sun Temple Cab', slug: 'ahmedabad-to-modhera-cab' },
+      { name: 'Rajkot to Bhavnath Girnar Junagadh Cab', slug: 'rajkot-to-bhavnath-junagadh-cab' },
+      { name: 'Ahmedabad to Bhavnath Girnar Cab', slug: 'ahmedabad-to-bhavnath-junagadh-cab' },
+      { name: 'Ahmedabad to Rann Utsav Cab', slug: 'ahmedabad-to-rann-utsav-cab' },
     ],
   },
 ];

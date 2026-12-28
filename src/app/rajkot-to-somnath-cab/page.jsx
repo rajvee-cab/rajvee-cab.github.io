@@ -131,6 +131,14 @@ export default function RajkotToSomnathPage() {
       },
       {
         '@type': 'Question',
+        name: 'What is the Dwarka to Somnath distance by road, Somnath timings & Sasan Gir option?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Dwarka to Somnath road distance is ~235 KM (~4.5 hours) along coastal NH-51 via Porbandar and Madhavpur Beach. Somnath Temple opens daily 6:00 AM–10:00 PM (Aartis at 7 AM, 12 PM & 7 PM). We also offer combined cabs from Somnath to Gir National Park (~42 KM / 1 hr) and pickup from Somnath Trust guest houses.',
+        },
+      },
+      {
+        '@type': 'Question',
         name: 'How do I book a cab from Rajkot to Somnath?',
         acceptedAnswer: {
           '@type': 'Answer',

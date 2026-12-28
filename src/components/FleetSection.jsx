@@ -61,7 +61,7 @@ export default function FleetSection() {
             Car Rental Fleet &amp; Taxi Hire in Gujarat
           </h2>
           <p className="mt-2 sm:mt-4 text-xs sm:text-base text-slate-600 leading-relaxed">
-            Rent Swift Dzire, Maruti Ertiga, or Toyota Innova Crysta with verified chauffeur. Available for outstation one-way drops, round trips, and airport transfers.
+            Rent Swift Dzire, Maruti Ertiga, or Toyota Innova Crysta with verified chauffeur. Available for one-way cab booking, wedding &amp; luxury car rental, outstation tours, and airport transfers — zero self-drive deposit hassle.
           </p>
         </div>
 
