@@ -9,14 +9,44 @@ function getWhatsAppBaseUrl() {
   return `https://wa.me/${active.whatsappDigits}`;
 }
 
+/**
+ * Converts a 24-hour "HH:MM" input value into a clear 12-hour label (e.g. "10:30 AM").
+ */
+export function formatPickupTime12h(rawTime) {
+  const trimmed = String(rawTime || '').trim();
+  if (!trimmed) return '';
+  const match = /^(\d{1,2}):(\d{2})$/.exec(trimmed);
+  if (!match) return trimmed;
+  let hours = parseInt(match[1], 10);
+  const minutes = match[2];
+  if (Number.isNaN(hours) || hours < 0 || hours > 23) return trimmed;
+  const period = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12 || 12;
+  return `${String(hours).padStart(2, '0')}:${minutes} ${period}`;
+}
+
+/**
+ * Combines travel date and pickup time into one clean string for Sheets, MySQL, and Admin display.
+ */
+export function combineDateAndTime(date, time) {
+  const cleanDate = String(date || '').trim();
+  const formattedTime = formatPickupTime12h(time);
+  if (cleanDate && formattedTime) return `${cleanDate} • ${formattedTime}`;
+  if (formattedTime) return `Today • ${formattedTime}`;
+  if (cleanDate) return cleanDate;
+  return 'Immediate / Today';
+}
+
 export function formatWhatsAppBooking({
   tripType = 'One Way',
   carType = 'Swift Dzire (Sedan)',
   pickup = 'Rajkot',
   drop = 'Ahmedabad',
   date = 'Immediate / Today',
+  time = '',
   phone = '',
 }) {
+  const formattedTime = formatPickupTime12h(time);
   const parts = [
     '🚕 *RAJVEE CAB - CAB BOOKING INQUIRY*',
     '',
@@ -26,6 +56,10 @@ export function formatWhatsAppBooking({
     `🧭 *Trip Type:* ${tripType}`,
     `📅 *Date:* ${date || 'Immediate / Today'}`,
   ];
+
+  if (formattedTime) {
+    parts.push(`⏰ *Pickup Time:* ${formattedTime}`);
+  }
 
   if (phone && phone !== 'WhatsApp Lead') {
     parts.push(`📞 *Customer Phone:* ${phone}`);

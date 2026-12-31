@@ -1,8 +1,8 @@
 'use client';
 import { SITE_CONFIG } from '@/config/site';
 import { useState, useEffect } from 'react';
-import { Send, MapPin, Navigation, Calendar, Car, Phone, ShieldCheck, Zap, ArrowUpDown, ChevronDown } from 'lucide-react';
-import { formatWhatsAppBooking } from '@/utils/whatsapp';
+import { Send, MapPin, Navigation, Calendar, Clock, Car, Phone, ShieldCheck, Zap, ArrowUpDown, ChevronDown } from 'lucide-react';
+import { formatWhatsAppBooking, combineDateAndTime } from '@/utils/whatsapp';
 import { trackLeadSubmission } from '@/utils/analytics';
 import { recordLeadToGoogleSheet } from '@/utils/leads';
 
@@ -12,6 +12,7 @@ export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop 
   const [pickup, setPickup] = useState(defaultPickup);
   const [drop, setDrop] = useState(defaultDrop);
   const [date, setDate] = useState('');
+  const [time, setTime] = useState('');
   const [contactNo, setContactNo] = useState('');
 
   const [canPickContact, setCanPickContact] = useState(false);
@@ -67,7 +68,7 @@ export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop 
       carType,
       pickup,
       drop,
-      date: date || 'Immediate / Today',
+      date: combineDateAndTime(date, time),
       contactNo: contactNo || 'WhatsApp Lead',
       pageUrl: typeof window !== 'undefined' ? window.location.href : '',
     };
@@ -90,6 +91,7 @@ export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop 
       pickup,
       drop,
       date,
+      time,
       phone: contactNo,
     });
 
@@ -236,8 +238,8 @@ export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop 
           </button>
         </div>
 
-        {/* Car Selection & Travel Date */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        {/* Car Selection, Travel Date & Pickup Time */}
+        <div className="space-y-3 pt-1">
           <div>
             <label htmlFor="bookingCarType" className="block text-[10px] sm:text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
               Vehicle Type
@@ -260,20 +262,40 @@ export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop 
             </div>
           </div>
 
-          <div>
-            <label htmlFor="bookingTravelDate" className="block text-[10px] sm:text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
-              Travel Date
-            </label>
-            <div className="relative">
-              <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                id="bookingTravelDate"
-                name="travelDate"
-                type="date"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 sm:py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-semibold text-slate-900 outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition"
-              />
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+            <div>
+              <label htmlFor="bookingTravelDate" className="block text-[10px] sm:text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                Travel Date
+              </label>
+              <div className="relative">
+                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                <input
+                  id="bookingTravelDate"
+                  name="travelDate"
+                  type="date"
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="w-full pl-9 pr-2.5 py-2 sm:py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-semibold text-slate-900 outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="bookingPickupTime" className="block text-[10px] sm:text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                Pickup Time
+              </label>
+              <div className="relative">
+                <Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                <input
+                  id="bookingPickupTime"
+                  name="pickupTime"
+                  type="time"
+                  value={time}
+                  onChange={(e) => setTime(e.target.value)}
+                  aria-label="Pickup Time"
+                  className="w-full pl-9 pr-2.5 py-2 sm:py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-semibold text-slate-900 outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition"
+                />
+              </div>
             </div>
           </div>
         </div>

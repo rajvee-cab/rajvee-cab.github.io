@@ -1,8 +1,8 @@
 'use client';
 import { SITE_CONFIG } from '@/config/site';
 import { useState, useEffect } from 'react';
-import { MapPin, Navigation, Calendar, Car, Phone, Send, ArrowUpDown } from 'lucide-react';
-import { formatWhatsAppBooking } from '@/utils/whatsapp';
+import { MapPin, Navigation, Calendar, Clock, Car, Phone, Send, ArrowUpDown } from 'lucide-react';
+import { formatWhatsAppBooking, combineDateAndTime } from '@/utils/whatsapp';
 import { trackLeadSubmission } from '@/utils/analytics';
 import { recordLeadToGoogleSheet } from '@/utils/leads';
 
@@ -11,6 +11,7 @@ export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'A
   const [pickup, setPickup] = useState(defaultPickup);
   const [drop, setDrop] = useState(defaultDrop);
   const [date, setDate] = useState('');
+  const [time, setTime] = useState('');
   const [carType, setCarType] = useState('Maruti Dzire (Sedan - 4 Seater)');
   const [phone, setPhone] = useState('');
 
@@ -71,7 +72,7 @@ export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'A
       carType,
       pickup,
       drop,
-      date: date || 'Immediate / Today',
+      date: combineDateAndTime(date, time),
       contactNo: phone || 'WhatsApp Lead',
       pageUrl: typeof window !== 'undefined' ? window.location.href : '',
     };
@@ -98,6 +99,7 @@ export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'A
       pickup,
       drop,
       date,
+      time,
       phone,
     });
 
@@ -212,20 +214,36 @@ export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'A
           ))}
         </datalist>
 
-        {/* Date and Car Selection */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-          <div>
-            <label htmlFor="bfDate" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-slate-600 shrink-0" /> Journey Date
-            </label>
-            <input
-              id="bfDate"
-              type="date"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-              required
-              className="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm font-semibold text-slate-800"
-            />
+        {/* Date, Pickup Time and Car Selection */}
+        <div className="space-y-3.5">
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="bfDate" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-slate-600 shrink-0" /> Journey Date
+              </label>
+              <input
+                id="bfDate"
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                required
+                className="w-full px-3 sm:px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-xs sm:text-sm font-semibold text-slate-800"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="bfTime" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-slate-600 shrink-0" /> Pickup Time
+              </label>
+              <input
+                id="bfTime"
+                type="time"
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
+                aria-label="Pickup Time"
+                className="w-full px-3 sm:px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-xs sm:text-sm font-semibold text-slate-800"
+              />
+            </div>
           </div>
 
           <div>
