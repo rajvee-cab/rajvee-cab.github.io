@@ -5,8 +5,21 @@ require_once __DIR__ . '/config.php';
 handleCors();
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
+function ensureSoftDeleteColumn(PDO $pdo): void {
+    static $checked = false;
+    if ($checked) {
+        return;
+    }
+    $checked = true;
+    $col = $pdo->query("SHOW COLUMNS FROM leads LIKE 'deleted_at'")->fetch();
+    if (!$col) {
+        $pdo->exec('ALTER TABLE leads ADD COLUMN deleted_at TIMESTAMP NULL DEFAULT NULL, ADD INDEX idx_leads_deleted (deleted_at)');
+    }
+}
+
 try {
     $pdo = getDb();
+    ensureSoftDeleteColumn($pdo);
 
     // PUBLIC: Capture incoming booking form, WhatsApp click, or Call click
     if ($method === 'POST') {
@@ -80,11 +93,12 @@ try {
         $status = trim((string)($_GET['status'] ?? ''));
         $source = trim((string)($_GET['source'] ?? ''));
         $search = trim((string)($_GET['search'] ?? ''));
+        $showDeleted = (($_GET['deleted'] ?? '') === '1') || $status === 'Deleted';
         $limit = max(10, min(500, (int)($_GET['limit'] ?? 200)));
 
-        $where = [];
+        $where = [$showDeleted ? 'deleted_at IS NOT NULL' : 'deleted_at IS NULL'];
         $params = [];
-        if ($status !== '' && $status !== 'All') {
+        if ($status !== '' && $status !== 'All' && $status !== 'Deleted') {
             $where[] = 'status = ?';
             $params[] = $status;
         }
@@ -98,11 +112,7 @@ try {
             array_push($params, $like, $like, $like, $like, $like, $like);
         }
 
-        $sql = 'SELECT * FROM leads';
-        if (!empty($where)) {
-            $sql .= ' WHERE ' . implode(' AND ', $where);
-        }
-        $sql .= ' ORDER BY id DESC LIMIT ' . $limit;
+        $sql = 'SELECT * FROM leads WHERE ' . implode(' AND ', $where) . ' ORDER BY id DESC LIMIT ' . $limit;
 
         $stmt = $pdo->prepare($sql);
         $stmt->execute($params);
@@ -110,27 +120,34 @@ try {
 
         $stats = $pdo->query(
             "SELECT
-                COUNT(*) AS total,
-                SUM(DATE(created_at) = CURDATE()) AS today_count,
-                SUM(status = 'New') AS new_count,
-                SUM(status = 'Booked') AS booked_count,
-                SUM(status = 'Completed') AS completed_count,
-                SUM(lead_source = 'Form') AS form_count,
-                SUM(lead_source = 'WhatsApp') AS whatsapp_count,
-                SUM(lead_source = 'Call') AS call_count
+                SUM(deleted_at IS NULL) AS total,
+                SUM(deleted_at IS NULL AND DATE(created_at) = CURDATE()) AS today_count,
+                SUM(deleted_at IS NULL AND status = 'New') AS new_count,
+                SUM(deleted_at IS NULL AND status = 'Booked') AS booked_count,
+                SUM(deleted_at IS NULL AND status = 'Completed') AS completed_count,
+                SUM(deleted_at IS NULL AND lead_source = 'Form') AS form_count,
+                SUM(deleted_at IS NULL AND lead_source = 'WhatsApp') AS whatsapp_count,
+                SUM(deleted_at IS NULL AND lead_source = 'Call') AS call_count,
+                SUM(deleted_at IS NOT NULL) AS deleted_count
              FROM leads"
         )->fetch();
 
         sendJson(['ok' => true, 'leads' => $rows, 'stats' => $stats]);
     }
 
-    // ADMIN ONLY: Update lead route, travel date, status, driver, fare quote, or notes
+    // ADMIN ONLY: Update lead route, travel date, status, driver, fare quote, notes, or restore soft-deleted lead
     if ($method === 'PATCH') {
         requireAdminAuth();
         $in = readJsonInput();
         $id = (int)($in['id'] ?? 0);
         if ($id <= 0) {
             sendJson(['ok' => false, 'error' => 'Invalid lead ID'], 400);
+        }
+
+        if (!empty($in['restore'])) {
+            $stmt = $pdo->prepare('UPDATE leads SET deleted_at = NULL WHERE id = ?');
+            $stmt->execute([$id]);
+            sendJson(['ok' => true, 'restored' => true]);
         }
 
         $allowedStatuses = ['New', 'Contacted', 'Booked', 'Completed', 'Cancelled'];
@@ -170,16 +187,16 @@ try {
         sendJson(['ok' => true]);
     }
 
-    // ADMIN ONLY: Delete lead
+    // ADMIN ONLY: Soft-delete lead (keeps row preserved in MySQL with deleted_at timestamp)
     if ($method === 'DELETE') {
         requireAdminAuth();
         $id = (int)($_GET['id'] ?? (readJsonInput()['id'] ?? 0));
         if ($id <= 0) {
             sendJson(['ok' => false, 'error' => 'Invalid lead ID'], 400);
         }
-        $stmt = $pdo->prepare('DELETE FROM leads WHERE id = ?');
+        $stmt = $pdo->prepare('UPDATE leads SET deleted_at = COALESCE(deleted_at, NOW()) WHERE id = ?');
         $stmt->execute([$id]);
-        sendJson(['ok' => true]);
+        sendJson(['ok' => true, 'softDeleted' => true]);
     }
 
     sendJson(['ok' => false, 'error' => 'Method not allowed'], 405);

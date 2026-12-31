@@ -48,25 +48,29 @@
   <div id="appView" class="hidden min-h-screen flex flex-col">
     <!-- Top Header -->
     <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-30">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 font-black flex items-center justify-center shrink-0">RC</div>
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 min-h-[64px] flex items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-500 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center shrink-0">RC</div>
           <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-sm sm:text-base truncate">Rajvee Cab Admin</span>
-              <span id="envBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30"></span>
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <span class="font-extrabold text-[13px] sm:text-base leading-tight whitespace-nowrap">
+                <span class="sm:hidden">Rajvee Admin</span>
+                <span class="hidden sm:inline">Rajvee Cab Admin</span>
+              </span>
+              <span id="envBadge" class="text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap shrink-0"></span>
             </div>
-            <p class="text-[11px] text-slate-400 truncate">Active Call: <span id="headerCallPhone" class="text-white font-bold"></span></p>
+            <p class="text-[10px] sm:text-[11px] text-slate-400 truncate mt-0.5">Active Call: <span id="headerCallPhone" class="text-white font-bold"></span></p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <a href="../" target="_blank"
-            class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">
-            View Site
+            class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] sm:text-xs font-bold text-slate-200 transition whitespace-nowrap">
+            <span class="sm:hidden">Site</span>
+            <span class="hidden sm:inline">View Site</span>
           </a>
           <button id="logoutBtn" type="button"
-            class="px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/40 text-red-300 text-xs font-bold transition cursor-pointer">
+            class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/40 text-red-300 text-[11px] sm:text-xs font-bold transition cursor-pointer whitespace-nowrap">
             Logout
           </button>
         </div>
@@ -75,109 +79,121 @@
 
     <!-- Navigation Tabs -->
     <div class="bg-white border-b border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto py-2.5">
-        <button data-tab="leads" class="tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-900 text-white">
-          Inquiries &amp; Bookings
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 grid grid-cols-2 sm:flex items-center gap-2 py-2.5">
+        <button data-tab="leads" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-900 text-white text-center whitespace-nowrap">
+          <span class="sm:hidden">Bookings &amp; Leads</span>
+          <span class="hidden sm:inline">Inquiries &amp; Bookings</span>
         </button>
-        <button data-tab="settings" class="tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
-          Dynamic Number &amp; Site Config
+        <button data-tab="settings" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200 text-center whitespace-nowrap">
+          <span class="sm:hidden">Number &amp; Config</span>
+          <span class="hidden sm:inline">Dynamic Number &amp; Site Config</span>
         </button>
-        <button data-tab="drivers" class="tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
-          Drivers &amp; Fleet
+        <button data-tab="drivers" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200 text-center whitespace-nowrap">
+          <span class="sm:hidden">Drivers &amp; Fleet</span>
+          <span class="hidden sm:inline">Drivers &amp; Fleet</span>
         </button>
-        <button data-tab="security" class="tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
-          Security &amp; Hostinger Guide
+        <button data-tab="security" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200 text-center whitespace-nowrap">
+          <span class="sm:hidden">Hostinger &amp; Pass</span>
+          <span class="hidden sm:inline">Security &amp; Hostinger Guide</span>
         </button>
       </div>
     </div>
 
-    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow space-y-6">
+    <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex-grow space-y-4 sm:space-y-6">
 
       <!-- TAB 1: LEADS & BOOKINGS -->
-      <section id="tab-leads" class="space-y-6">
+      <section id="tab-leads" class="space-y-4 sm:space-y-6">
         <!-- KPI Cards -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-            <span class="text-[11px] font-bold uppercase text-slate-500 block">Total Leads</span>
-            <span id="statTotal" class="text-2xl font-black text-slate-900">0</span>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+          <div class="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase text-slate-500 block">Total Leads</span>
+            <span id="statTotal" class="text-xl sm:text-2xl font-black text-slate-900">0</span>
           </div>
-          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-            <span class="text-[11px] font-bold uppercase text-slate-500 block">Today</span>
-            <span id="statToday" class="text-2xl font-black text-amber-600">0</span>
+          <div class="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase text-slate-500 block">Today</span>
+            <span id="statToday" class="text-xl sm:text-2xl font-black text-amber-600">0</span>
           </div>
-          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-            <span class="text-[11px] font-bold uppercase text-slate-500 block">New / Pending</span>
-            <span id="statNew" class="text-2xl font-black text-blue-600">0</span>
+          <div class="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase text-slate-500 block">New / Pending</span>
+            <span id="statNew" class="text-xl sm:text-2xl font-black text-blue-600">0</span>
           </div>
-          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-            <span class="text-[11px] font-bold uppercase text-slate-500 block">Booked + Done</span>
-            <span id="statBooked" class="text-2xl font-black text-emerald-600">0</span>
+          <div class="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase text-slate-500 block">Booked + Done</span>
+            <span id="statBooked" class="text-xl sm:text-2xl font-black text-emerald-600">0</span>
           </div>
-          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-            <span class="text-[11px] font-bold uppercase text-slate-500 block">WhatsApp / Form</span>
-            <span id="statWaForm" class="text-xl font-black text-slate-900">0 / 0</span>
+          <div class="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase text-slate-500 block">WhatsApp / Form</span>
+            <span id="statWaForm" class="text-lg sm:text-xl font-black text-slate-900">0 / 0</span>
           </div>
-          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-            <span class="text-[11px] font-bold uppercase text-slate-500 block">Direct Calls</span>
-            <span id="statCalls" class="text-2xl font-black text-purple-600">0</span>
+          <div class="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase text-slate-500 block">Direct Calls</span>
+            <span id="statCalls" class="text-xl sm:text-2xl font-black text-purple-600">0</span>
           </div>
         </div>
 
         <!-- Filters & Actions -->
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2.5">
+        <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full lg:w-auto">
             <input id="filterSearch" type="text" placeholder="Search phone, pickup, drop, driver, URL..."
-              class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium w-full sm:w-64 focus:border-amber-500 focus:outline-none" />
-            <select id="filterStatus" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              class="col-span-2 px-3 py-2.5 sm:py-2 rounded-xl border border-slate-300 text-xs font-medium w-full sm:w-64 focus:border-amber-500 focus:outline-none" />
+            <select id="filterStatus" class="px-3 py-2.5 sm:py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white w-full sm:w-auto">
               <option value="All">All Statuses</option>
               <option value="New">New</option>
               <option value="Contacted">Contacted</option>
               <option value="Booked">Booked</option>
               <option value="Completed">Completed</option>
               <option value="Cancelled">Cancelled</option>
+              <option value="Deleted">Deleted (Trash)</option>
             </select>
-            <select id="filterSource" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+            <select id="filterSource" class="px-3 py-2.5 sm:py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white w-full sm:w-auto">
               <option value="All">All Channels</option>
               <option value="Form">Form</option>
               <option value="WhatsApp">WhatsApp</option>
               <option value="Call">Call</option>
             </select>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
             <button id="addManualLeadBtn" type="button"
-              class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer">
+              class="col-span-2 sm:col-span-1 px-3.5 py-2.5 sm:py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer text-center">
               + Add Manual Booking
             </button>
             <button id="exportCsvBtn" type="button"
-              class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+              class="px-3.5 py-2.5 sm:py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer text-center">
               Export CSV
             </button>
             <button id="refreshLeadsBtn" type="button"
-              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+              class="px-3.5 py-2.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer text-center">
               Refresh
             </button>
           </div>
         </div>
 
-        <!-- Leads Table -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-slate-900 text-white uppercase text-[11px] tracking-wider">
-                <tr>
-                  <th class="p-3.5">Inquiry Time / Source</th>
-                  <th class="p-3.5">Route, Trip &amp; Travel Date / Time</th>
-                  <th class="p-3.5">Customer Phone</th>
-                  <th class="p-3.5">Status &amp; Fare</th>
-                  <th class="p-3.5">Driver / Notes</th>
-                  <th class="p-3.5">SEO Page / UTM</th>
-                  <th class="p-3.5 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="leadsTableBody" class="divide-y divide-slate-200"></tbody>
-            </table>
+        <!-- Leads List (Mobile Cards + Desktop Table) -->
+        <div class="space-y-3">
+          <!-- Mobile Card View (Zero Horizontal Scroll) -->
+          <div id="leadsMobileList" class="block md:hidden space-y-3"></div>
+
+          <!-- Desktop Table View -->
+          <div class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-900 text-white uppercase text-[11px] tracking-wider">
+                  <tr>
+                    <th class="p-3.5">Inquiry Time / Source</th>
+                    <th class="p-3.5">Route, Trip &amp; Travel Date / Time</th>
+                    <th class="p-3.5">Customer Phone</th>
+                    <th class="p-3.5">Status &amp; Fare</th>
+                    <th class="p-3.5">Driver / Notes</th>
+                    <th class="p-3.5">SEO Page / UTM</th>
+                    <th class="p-3.5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="leadsTableBody" class="divide-y divide-slate-200"></tbody>
+              </table>
+            </div>
           </div>
-          <p id="leadsEmpty" class="hidden p-8 text-center text-sm text-slate-500 font-medium">No matching inquiries found.</p>
+
+          <p id="leadsEmpty" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500 font-medium">No matching inquiries found.</p>
         </div>
       </section>
 
@@ -314,15 +330,15 @@
   </div>
 
   <!-- EDIT / ADD LEAD MODAL -->
-  <div id="leadModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+  <div id="leadModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
-        <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900">Update Booking Lead</h3>
-        <button id="closeModalBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-lg cursor-pointer">&times;</button>
+        <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold text-slate-900">Update Booking Lead</h3>
+        <button id="closeModalBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-xl px-2 cursor-pointer">&times;</button>
       </div>
       <form id="leadEditForm" class="space-y-3 text-xs">
         <input type="hidden" id="editId" />
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-slate-600 mb-1">Pickup City</label>
             <input id="editPickup" type="text" required class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold" />
@@ -332,7 +348,7 @@
             <input id="editDrop" type="text" required class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold" />
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-slate-600 mb-1">Customer Phone</label>
             <input id="editPhone" type="text" required class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold" />
@@ -351,6 +367,7 @@
               <option value="Booked">Booked</option>
               <option value="Completed">Completed</option>
               <option value="Cancelled">Cancelled</option>
+              <option value="Deleted">Deleted (Trash)</option>
             </select>
           </div>
           <div>
@@ -358,7 +375,7 @@
             <input id="editFare" type="text" placeholder="e.g. ₹2,299" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold" />
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-slate-600 mb-1">Assign Driver</label>
             <select id="editDriverSelect" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold bg-white mb-1"></select>
@@ -366,7 +383,7 @@
           </div>
           <div>
             <label class="block font-bold text-slate-600 mb-1">Driver Mobile</label>
-            <input id="editDriverPhone" type="text" placeholder="Driver Phone" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold mt-6" />
+            <input id="editDriverPhone" type="text" placeholder="Driver Phone" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold sm:mt-6" />
           </div>
         </div>
         <div>
@@ -646,13 +663,20 @@ email: '${email}',`;
           }
         } else {
           const raw = JSON.parse(localStorage.getItem(STORAGE_LEADS) || '[]');
+          const activeRaw = raw.filter((item) => !item.deleted_at);
           const st = el('filterStatus').value;
           const src = el('filterSource').value;
           const q = el('filterSearch').value.trim().toLowerCase();
           leadsData = raw.filter((item) => {
+            const isDeleted = Boolean(item.deleted_at);
+            if (st === 'Deleted') {
+              if (!isDeleted) return false;
+            } else {
+              if (isDeleted) return false;
+              const itemStatus = item.status || 'New';
+              if (st !== 'All' && itemStatus !== st) return false;
+            }
             const itemSource = item.lead_source || item.leadSource || 'Form';
-            const itemStatus = item.status || 'New';
-            if (st !== 'All' && itemStatus !== st) return false;
             if (src !== 'All' && itemSource !== src) return false;
             if (q) {
               const hay = `${item.pickup} ${item.drop_location || item.drop} ${item.travel_date || item.travelDate || item.date || ''} ${item.contact_no || item.contactNo} ${item.driver_name || item.driverName} ${item.page_url || item.pageUrl}`.toLowerCase();
@@ -661,14 +685,14 @@ email: '${email}',`;
             return true;
           });
           const stats = {
-            total: raw.length,
-            today_count: raw.length,
-            new_count: raw.filter((x) => (x.status || 'New') === 'New').length,
-            booked_count: raw.filter((x) => x.status === 'Booked').length,
-            completed_count: raw.filter((x) => x.status === 'Completed').length,
-            whatsapp_count: raw.filter((x) => (x.lead_source || x.leadSource) === 'WhatsApp').length,
-            form_count: raw.filter((x) => (x.lead_source || x.leadSource || 'Form') === 'Form').length,
-            call_count: raw.filter((x) => (x.lead_source || x.leadSource) === 'Call').length
+            total: activeRaw.length,
+            today_count: activeRaw.length,
+            new_count: activeRaw.filter((x) => (x.status || 'New') === 'New').length,
+            booked_count: activeRaw.filter((x) => x.status === 'Booked').length,
+            completed_count: activeRaw.filter((x) => x.status === 'Completed').length,
+            whatsapp_count: activeRaw.filter((x) => (x.lead_source || x.leadSource) === 'WhatsApp').length,
+            form_count: activeRaw.filter((x) => (x.lead_source || x.leadSource || 'Form') === 'Form').length,
+            call_count: activeRaw.filter((x) => (x.lead_source || x.leadSource) === 'Call').length
           };
           renderStats(stats);
         }
@@ -694,7 +718,9 @@ email: '${email}',`;
 
       function renderLeadsTable() {
         const tbody = el('leadsTableBody');
+        const mobileList = el('leadsMobileList');
         tbody.innerHTML = '';
+        mobileList.innerHTML = '';
         if (!leadsData.length) {
           el('leadsEmpty').classList.remove('hidden');
           return;
@@ -717,13 +743,73 @@ email: '${email}',`;
           const utm = row.utm_source || row.utmSource || 'direct';
           const dt = row.created_at || row.timestamp || '';
 
-          const tr = document.createElement('tr');
-          tr.className = 'hover:bg-slate-50';
+          const srcBadgeCls = src === 'WhatsApp' ? 'bg-emerald-100 text-emerald-800' : src === 'Call' ? 'bg-purple-100 text-purple-800' : 'bg-amber-100 text-amber-900';
           const cleanDigits = phone.replace(/\D/g, '');
           const waPhone = cleanDigits.length === 10 ? '91' + cleanDigits : cleanDigits;
+          const hasPhone = cleanDigits.length >= 6;
+          const isDeletedRow = Boolean(row.deleted_at);
+
+          // 1. Mobile Card
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded font-extrabold text-[10px] ${srcBadgeCls}">${escHtml(src)}</span>
+                <span class="text-[11px] text-slate-500 ml-1.5">${escHtml(dt)}</span>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass(status)}">${escHtml(status)}</span>
+                ${isDeletedRow ? `<div class="text-[10px] font-bold text-red-600 mt-0.5">In Trash</div>` : ''}
+                ${fare && fare !== '-' ? `<div class="text-xs font-black text-slate-900 mt-0.5">${escHtml(fare)}</div>` : ''}
+              </div>
+            </div>
+
+            <div>
+              <div class="text-sm font-black text-slate-900 leading-snug">${escHtml(pickup)} &rarr; ${escHtml(drop)}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${escHtml(car)}${trip ? ' &bull; ' + escHtml(trip) : ''}</div>
+              <div class="mt-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200/70 text-[11px] font-bold">
+                Travel: ${escHtml(travelDate)}
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <div class="text-[10px] uppercase font-bold text-slate-400">Customer</div>
+                <div class="text-sm font-black text-slate-900">${escHtml(phone)}</div>
+              </div>
+              ${hasPhone ? `
+                <div class="flex items-center gap-1.5">
+                  <a href="tel:${escHtml(phone)}" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-900 text-[11px] font-extrabold">Call</a>
+                  <a href="https://wa.me/${waPhone}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">WhatsApp</a>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-2.5 text-[11px] space-y-1 text-slate-600">
+              <div class="flex items-center justify-between gap-2">
+                <span><strong>Driver:</strong> ${drvName ? escHtml(drvName) : '<span class="text-slate-400">Unassigned</span>'}</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-700 font-bold text-[10px]">${escHtml(utm)}</span>
+              </div>
+              <div class="text-slate-500 break-all"><strong>Page:</strong> ${escHtml(page)}</div>
+              ${notes ? `<div class="text-slate-700"><strong>Notes:</strong> ${escHtml(notes)}</div>` : ''}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button data-edit="${Number(row.id)}" class="py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold cursor-pointer">Edit / Assign</button>
+              ${isDeletedRow
+                ? `<button data-restore="${Number(row.id)}" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold cursor-pointer">Restore</button>`
+                : `<button data-del="${Number(row.id)}" class="py-2 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold cursor-pointer">Delete</button>`}
+            </div>
+          `;
+          mobileList.appendChild(card);
+
+          // 2. Desktop Table Row
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50';
           tr.innerHTML = `
             <td class="p-3.5 align-top">
-              <span class="inline-block px-2 py-0.5 rounded font-extrabold text-[10px] ${src === 'WhatsApp' ? 'bg-emerald-100 text-emerald-800' : src === 'Call' ? 'bg-purple-100 text-purple-800' : 'bg-amber-100 text-amber-900'}">${escHtml(src)}</span>
+              <span class="inline-block px-2 py-0.5 rounded font-extrabold text-[10px] ${srcBadgeCls}">${escHtml(src)}</span>
               <div class="text-[11px] text-slate-500 mt-1">${escHtml(dt)}</div>
             </td>
             <td class="p-3.5 align-top">
@@ -733,10 +819,11 @@ email: '${email}',`;
             </td>
             <td class="p-3.5 align-top">
               <div class="font-extrabold text-slate-900">${escHtml(phone)}</div>
-              ${/\d{6,}/.test(phone) ? `<a href="https://wa.me/${waPhone}" target="_blank" class="text-[11px] font-bold text-emerald-600 hover:underline">Reply WhatsApp</a>` : ''}
+              ${hasPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" class="text-[11px] font-bold text-emerald-600 hover:underline">Reply WhatsApp</a>` : ''}
             </td>
             <td class="p-3.5 align-top">
               <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass(status)}">${escHtml(status)}</span>
+              ${isDeletedRow ? `<div class="text-[10px] font-bold text-red-600 mt-0.5">Trash</div>` : ''}
               <div class="font-bold text-slate-700 mt-1">${escHtml(fare)}</div>
             </td>
             <td class="p-3.5 align-top max-w-[180px]">
@@ -749,17 +836,24 @@ email: '${email}',`;
             </td>
             <td class="p-3.5 align-top text-right whitespace-nowrap space-x-1">
               <button data-edit="${Number(row.id)}" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold cursor-pointer">Edit</button>
-              <button data-del="${Number(row.id)}" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-[11px] font-bold cursor-pointer">Del</button>
+              ${isDeletedRow
+                ? `<button data-restore="${Number(row.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">Restore</button>`
+                : `<button data-del="${Number(row.id)}" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-[11px] font-bold cursor-pointer">Del</button>`}
             </td>
           `;
           tbody.appendChild(tr);
         });
 
-        tbody.querySelectorAll('[data-edit]').forEach((b) => {
-          b.addEventListener('click', () => openEditModal(Number(b.dataset.edit)));
-        });
-        tbody.querySelectorAll('[data-del]').forEach((b) => {
-          b.addEventListener('click', () => deleteLead(Number(b.dataset.del)));
+        [tbody, mobileList].forEach((container) => {
+          container.querySelectorAll('[data-edit]').forEach((b) => {
+            b.addEventListener('click', () => openEditModal(Number(b.dataset.edit)));
+          });
+          container.querySelectorAll('[data-del]').forEach((b) => {
+            b.addEventListener('click', () => deleteLead(Number(b.dataset.del)));
+          });
+          container.querySelectorAll('[data-restore]').forEach((b) => {
+            b.addEventListener('click', () => restoreLead(Number(b.dataset.restore)));
+          });
         });
       }
 
@@ -893,11 +987,34 @@ email: '${email}',`;
       });
 
       async function deleteLead(id) {
-        if (!confirm('Delete lead #' + id + '?')) return;
+        if (!confirm('Move lead #' + id + ' to Deleted (Trash)? Data remains safely stored in the database.')) return;
         if (isLivePhpMode) {
           await fetch('/api/leads.php?id=' + id, { method: 'DELETE', credentials: 'include' });
         } else {
-          const raw = JSON.parse(localStorage.getItem(STORAGE_LEADS) || '[]').filter((x) => Number(x.id) !== id);
+          const raw = JSON.parse(localStorage.getItem(STORAGE_LEADS) || '[]');
+          const idx = raw.findIndex((x) => Number(x.id) === id);
+          if (idx !== -1) {
+            raw[idx].deleted_at = new Date().toISOString();
+          }
+          localStorage.setItem(STORAGE_LEADS, JSON.stringify(raw));
+        }
+        await loadLeads();
+      }
+
+      async function restoreLead(id) {
+        if (isLivePhpMode) {
+          await fetch('/api/leads.php', {
+            method: 'PATCH',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id, restore: true })
+          });
+        } else {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_LEADS) || '[]');
+          const idx = raw.findIndex((x) => Number(x.id) === id);
+          if (idx !== -1) {
+            delete raw[idx].deleted_at;
+          }
           localStorage.setItem(STORAGE_LEADS, JSON.stringify(raw));
         }
         await loadLeads();

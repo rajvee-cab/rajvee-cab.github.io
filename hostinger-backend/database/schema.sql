@@ -43,10 +43,12 @@ CREATE TABLE IF NOT EXISTS leads (
   utm_source VARCHAR(120) NOT NULL DEFAULT 'direct',
   client_timestamp VARCHAR(80) NOT NULL DEFAULT '',
   ip_hash CHAR(64) NOT NULL DEFAULT '',
+  deleted_at TIMESTAMP NULL DEFAULT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_leads_status (status),
   INDEX idx_leads_source (lead_source),
+  INDEX idx_leads_deleted (deleted_at),
   INDEX idx_leads_created (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
