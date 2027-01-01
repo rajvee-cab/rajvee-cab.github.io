@@ -28,6 +28,7 @@ yarn-error.log*
 *credentials*.json
 *service-account*.json
 gcp-key.json
+hostinger-backend/api/ai_config.php
 __pycache__/
 *.pyc
 *.key.json

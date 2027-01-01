@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import MobileStickyBar from '@/components/MobileStickyBar';
 import GlobalWhatsAppTracker from '@/components/GlobalWhatsAppTracker';
+import AiCabAssistant from '@/components/AiCabAssistant';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -275,6 +276,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <main className="flex-grow pt-[68px] sm:pt-[76px]">{children}</main>
         <Footer />
+        <AiCabAssistant />
         <MobileStickyBar />
       </body>
     </html>

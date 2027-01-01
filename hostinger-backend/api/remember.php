@@ -39,6 +39,18 @@ function ensureAdminSessionsTable(PDO $pdo): void {
     );
 }
 
+function ensureAdminUsersRoleColumn(PDO $pdo): void {
+    static $checked = false;
+    if ($checked) {
+        return;
+    }
+    $checked = true;
+    $col = $pdo->query("SHOW COLUMNS FROM admin_users LIKE 'role'")->fetch();
+    if (!$col) {
+        $pdo->exec("ALTER TABLE admin_users ADD COLUMN role ENUM('admin', 'staff') NOT NULL DEFAULT 'admin'");
+    }
+}
+
 function setRememberCookie(string $rawToken, int $expiresTs): void {
     setcookie(RAJVEE_REMEMBER_COOKIE, $rawToken, [
         'expires' => $expiresTs,
@@ -52,10 +64,13 @@ function setRememberCookie(string $rawToken, int $expiresTs): void {
 function issuePersistentAdminSession(PDO $pdo, array $user): void {
     startSecureSession();
     ensureAdminSessionsTable($pdo);
+    ensureAdminUsersRoleColumn($pdo);
 
+    $role = (($user['role'] ?? 'admin') === 'staff') ? 'staff' : 'admin';
     $_SESSION['rajvee_admin_id'] = (int)$user['id'];
     $_SESSION['rajvee_admin_user'] = (string)$user['username'];
     $_SESSION['rajvee_admin_name'] = (string)$user['full_name'];
+    $_SESSION['rajvee_admin_role'] = $role;
 
     $rawToken = bin2hex(random_bytes(32));
     $tokenHash = hash('sha256', $rawToken);
@@ -90,6 +105,7 @@ function resolvePersistentAdminSession(PDO $pdo): ?array {
             'id' => (int)$_SESSION['rajvee_admin_id'],
             'username' => (string)($_SESSION['rajvee_admin_user'] ?? 'admin'),
             'fullName' => (string)($_SESSION['rajvee_admin_name'] ?? 'Admin'),
+            'role' => (string)($_SESSION['rajvee_admin_role'] ?? 'admin'),
         ];
     }
 
@@ -99,9 +115,10 @@ function resolvePersistentAdminSession(PDO $pdo): ?array {
     }
 
     ensureAdminSessionsTable($pdo);
+    ensureAdminUsersRoleColumn($pdo);
     $tokenHash = hash('sha256', $rawToken);
     $stmt = $pdo->prepare(
-        'SELECT s.id AS session_id, u.id, u.username, u.full_name
+        'SELECT s.id AS session_id, u.id, u.username, u.full_name, u.role
          FROM admin_sessions s
          INNER JOIN admin_users u ON u.id = s.admin_id
          WHERE s.token_hash = ? AND s.expires_at > UTC_TIMESTAMP()
@@ -115,9 +132,11 @@ function resolvePersistentAdminSession(PDO $pdo): ?array {
 
     // Restore PHP session seamlessly
     session_regenerate_id(true);
+    $role = (($row['role'] ?? 'admin') === 'staff') ? 'staff' : 'admin';
     $_SESSION['rajvee_admin_id'] = (int)$row['id'];
     $_SESSION['rajvee_admin_user'] = (string)$row['username'];
     $_SESSION['rajvee_admin_name'] = (string)$row['full_name'];
+    $_SESSION['rajvee_admin_role'] = $role;
 
     // Slide expiry forward by 10 years
     $newExpiresTs = time() + RAJVEE_REMEMBER_TTL_SECONDS;
@@ -129,6 +148,7 @@ function resolvePersistentAdminSession(PDO $pdo): ?array {
         'id' => (int)$row['id'],
         'username' => (string)$row['username'],
         'fullName' => (string)$row['full_name'],
+        'role' => $role,
     ];
 }
 
@@ -136,6 +156,14 @@ function requirePersistentAdminAuth(PDO $pdo): array {
     $admin = resolvePersistentAdminSession($pdo);
     if (!$admin) {
         sendJson(['ok' => false, 'error' => 'Unauthorized. Please log in.'], 401);
+    }
+    return $admin;
+}
+
+function requireFullAdminAuth(PDO $pdo): array {
+    $admin = requirePersistentAdminAuth($pdo);
+    if (($admin['role'] ?? 'admin') !== 'admin') {
+        sendJson(['ok' => false, 'error' => 'Forbidden. Admin privileges required.'], 403);
     }
     return $admin;
 }

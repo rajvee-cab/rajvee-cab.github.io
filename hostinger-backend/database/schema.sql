@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS drivers (
 
 CREATE TABLE IF NOT EXISTS leads (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  lead_source ENUM('Form', 'WhatsApp', 'Call') NOT NULL DEFAULT 'Form',
+  lead_source ENUM('Form', 'WhatsApp', 'Call', 'AI Chat') NOT NULL DEFAULT 'Form',
   trip_type VARCHAR(100) NOT NULL DEFAULT 'One Way',
   car_type VARCHAR(100) NOT NULL DEFAULT 'Swift Dzire (Sedan)',
   pickup VARCHAR(180) NOT NULL DEFAULT 'Rajkot',
@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS leads (
   travel_date VARCHAR(80) NOT NULL DEFAULT 'Immediate / Today',
   contact_no VARCHAR(60) NOT NULL DEFAULT '',
   quoted_fare VARCHAR(40) NOT NULL DEFAULT '',
-  status ENUM('New', 'Contacted', 'Booked', 'Completed', 'Cancelled') NOT NULL DEFAULT 'New',
+  status ENUM('New', 'Contacted', 'Booked', 'Completed', 'No Message', 'Cancelled') NOT NULL DEFAULT 'New',
   driver_id INT UNSIGNED NULL,
   driver_name VARCHAR(100) NOT NULL DEFAULT '',
   driver_phone VARCHAR(25) NOT NULL DEFAULT '',
@@ -60,6 +60,7 @@ CREATE TABLE IF NOT EXISTS admin_users (
   username VARCHAR(60) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
   full_name VARCHAR(100) NOT NULL DEFAULT 'Rajvee Cab Admin',
+  role ENUM('admin', 'staff') NOT NULL DEFAULT 'admin',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -91,4 +92,22 @@ CREATE TABLE IF NOT EXISTS admin_push_subscriptions (
   device_label VARCHAR(150) NOT NULL DEFAULT '',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS ai_chat_logs (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  session_id VARCHAR(64) NOT NULL,
+  lang VARCHAR(10) NOT NULL DEFAULT '',
+  user_message TEXT NOT NULL,
+  reply_message TEXT NOT NULL,
+  pickup VARCHAR(180) NOT NULL DEFAULT '',
+  drop_location VARCHAR(180) NOT NULL DEFAULT '',
+  car_type VARCHAR(100) NOT NULL DEFAULT '',
+  estimated_fare VARCHAR(60) NOT NULL DEFAULT '',
+  phone VARCHAR(30) NOT NULL DEFAULT '',
+  user_location VARCHAR(180) NOT NULL DEFAULT '',
+  page_url VARCHAR(400) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_chat_session (session_id),
+  INDEX idx_chat_created (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

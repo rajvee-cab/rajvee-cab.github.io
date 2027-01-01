@@ -35,7 +35,7 @@ try {
     }
 
     if ($method === 'POST') {
-        requirePersistentAdminAuth($pdo);
+        requireFullAdminAuth($pdo);
         $in = readJsonInput();
 
         $domain = rtrim(trim((string)($in['domain'] ?? 'https://rajveecab.in')), '/');

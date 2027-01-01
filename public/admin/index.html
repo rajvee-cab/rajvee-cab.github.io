@@ -16,7 +16,7 @@
   <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen font-sans antialiased">
+<body class="bg-slate-100 text-slate-900 min-h-screen font-sans antialiased overflow-x-hidden">
 
   <!-- LOGIN VIEW -->
   <div id="loginView" class="min-h-screen flex items-center justify-center p-4">
@@ -33,8 +33,8 @@
 
       <form id="loginForm" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Username</label>
-          <input id="loginUser" type="text" required value="admin"
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Username / Email</label>
+          <input id="loginUser" type="text" required placeholder="admin or rajvee@gmail.com"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-semibold" />
         </div>
         <div>
@@ -56,11 +56,11 @@
     <!-- Top Header -->
     <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 min-h-[64px] flex items-center justify-between gap-2 sm:gap-4">
-        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
           <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-500 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center shrink-0">RC</div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5 sm:gap-2">
-              <span class="font-extrabold text-[13px] sm:text-base leading-tight whitespace-nowrap">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center flex-wrap gap-1 sm:gap-2">
+              <span class="font-extrabold text-[13px] sm:text-base leading-tight truncate">
                 <span class="sm:hidden">Rajvee Admin</span>
                 <span class="hidden sm:inline">Rajvee Cab Admin</span>
               </span>
@@ -86,35 +86,39 @@
 
     <!-- Navigation Tabs -->
     <div class="bg-white border-b border-slate-200">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 grid grid-cols-2 sm:flex items-center gap-2 py-2.5">
-        <button data-tab="leads" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-900 text-white text-center whitespace-nowrap">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 py-2.5">
+        <button data-tab="leads" class="tab-btn px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition cursor-pointer bg-slate-900 text-white text-center leading-tight sm:whitespace-nowrap">
           <span class="sm:hidden">Bookings &amp; Leads</span>
           <span class="hidden sm:inline">Inquiries &amp; Bookings</span>
         </button>
-        <button data-tab="settings" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200 text-center whitespace-nowrap">
+        <button data-tab="ai" class="tab-btn px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition cursor-pointer bg-indigo-50 text-indigo-800 hover:bg-indigo-100 text-center leading-tight sm:whitespace-nowrap">
+          <span class="sm:hidden">✨ AI &amp; Chats</span>
+          <span class="hidden sm:inline">✨ AI &amp; Chat Reports</span>
+        </button>
+        <button data-tab="settings" class="tab-btn px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200 text-center leading-tight sm:whitespace-nowrap">
           <span class="sm:hidden">Number &amp; Config</span>
           <span class="hidden sm:inline">Dynamic Number &amp; Site Config</span>
         </button>
-        <button data-tab="drivers" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200 text-center whitespace-nowrap">
+        <button data-tab="drivers" class="tab-btn px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200 text-center leading-tight sm:whitespace-nowrap">
           <span class="sm:hidden">Drivers &amp; Fleet</span>
           <span class="hidden sm:inline">Drivers &amp; Fleet</span>
         </button>
-        <button data-tab="security" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200 text-center whitespace-nowrap">
+        <button data-tab="security" class="tab-btn col-span-2 sm:col-span-1 px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200 text-center leading-tight sm:whitespace-nowrap">
           <span class="sm:hidden">Hostinger &amp; Pass</span>
           <span class="hidden sm:inline">Security &amp; Hostinger Guide</span>
         </button>
       </div>
     </div>
 
-    <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex-grow space-y-4 sm:space-y-6">
+    <main class="max-w-7xl w-full max-w-full overflow-x-hidden mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex-grow space-y-4 sm:space-y-6">
 
       <!-- ADMIN MOBILE APP & INSTANT INQUIRY ALERTS BAR -->
-      <div class="bg-slate-900 text-white rounded-2xl p-3 sm:px-4 sm:py-3 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span id="alertStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-          <div class="min-w-0">
-            <div class="text-xs font-extrabold truncate" id="alertStatusText">Live Inquiry Alerts (Sound + Mobile Push)</div>
-            <div class="text-[10px] text-slate-300 truncate" id="alertStatusSub">Tap "Enable Alerts" &amp; install Admin App on phone for instant notifications.</div>
+      <div class="bg-slate-900 text-white rounded-2xl p-3 sm:px-4 sm:py-3 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
+          <span id="alertStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0 mt-1 sm:mt-0"></span>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-extrabold break-words" id="alertStatusText">Live Inquiry Alerts (Sound + Mobile Push)</div>
+            <div class="text-[10px] text-slate-300 break-words" id="alertStatusSub">Tap "Enable Alerts" &amp; install Admin App on phone for instant notifications.</div>
           </div>
         </div>
         <div class="flex items-center gap-2 flex-wrap shrink-0">
@@ -174,6 +178,7 @@
               <option value="Contacted">Contacted</option>
               <option value="Booked">Booked</option>
               <option value="Completed">Completed</option>
+              <option value="No Message">No Message (Click Only)</option>
               <option value="Cancelled">Cancelled</option>
               <option value="Deleted">Deleted (Trash)</option>
             </select>
@@ -182,6 +187,7 @@
               <option value="Form">Form</option>
               <option value="WhatsApp">WhatsApp</option>
               <option value="Call">Call</option>
+              <option value="AI Chat">AI Chat (Rajvee)</option>
             </select>
           </div>
           <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
@@ -229,7 +235,104 @@
         </div>
       </section>
 
-      <!-- TAB 2: DYNAMIC NUMBER & SITE SETTINGS -->
+      <!-- TAB 2: DEDICATED AI INSIGHTS, KEYWORDS & CUSTOMER CHAT REPORTS -->
+      <section id="tab-ai" class="hidden space-y-4 sm:space-y-6">
+        <!-- AI & Chat KPIs -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase text-slate-500 block">Customer Chat Sessions</span>
+            <span id="aiStatSessions" class="text-xl sm:text-2xl font-black text-indigo-600">0</span>
+          </div>
+          <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase text-slate-500 block">Total Questions Asked</span>
+            <span id="aiStatMessages" class="text-xl sm:text-2xl font-black text-slate-900">0</span>
+          </div>
+          <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase text-slate-500 block">Chat Leads Captured</span>
+            <span id="aiStatConverted" class="text-xl sm:text-2xl font-black text-emerald-600">0</span>
+          </div>
+          <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase text-slate-500 block">Top Chat Language</span>
+            <span id="aiStatTopLang" class="text-xl sm:text-2xl font-black text-amber-600">-</span>
+          </div>
+        </div>
+
+        <!-- Executive AI Report Card -->
+        <div class="bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white rounded-2xl p-4 sm:p-6 shadow-md border border-indigo-800/40 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 text-[10px] font-extrabold uppercase tracking-wider mb-1">
+                Business &amp; SEO Intelligence
+              </span>
+              <h2 class="text-base sm:text-lg font-black">AI Route, Keyword &amp; Customer Chat Report</h2>
+              <p class="text-[11px] text-slate-300 mt-0.5">
+                Analyzes all customer chat questions, booking leads, Google SEO pages &amp; "No Message" clicks in simple Gujarati.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="refreshAiDataBtn" type="button"
+                class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">
+                Refresh Data
+              </button>
+              <button id="generateFullAiReportBtn" type="button"
+                class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer shadow-lg">
+                ✨ Generate AI Report
+              </button>
+            </div>
+          </div>
+          <div id="aiFullReportBox" class="bg-slate-900/80 border border-indigo-400/30 rounded-xl p-3.5 sm:p-4 text-xs sm:text-[13px] text-slate-100 whitespace-pre-line leading-relaxed">
+            Click "✨ Generate AI Report" to get today's smart summary of top demanded routes, working Google keywords, customer chat questions, and action steps.
+          </div>
+        </div>
+
+        <!-- 2-Column Data Breakdown: Hot Routes/Keywords + Languages/Cars -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+            <div>
+              <h3 class="text-sm font-black text-slate-900">Top Routes &amp; Working SEO Keywords</h3>
+              <p class="text-[11px] text-slate-500">Combined demand from Customer Chat + Form / WhatsApp / Call leads</p>
+            </div>
+            <div id="aiTopRoutesList" class="space-y-2 text-xs"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+            <div>
+              <h3 class="text-sm font-black text-slate-900">Languages, Cars &amp; Drop-Off Insights</h3>
+              <p class="text-[11px] text-slate-500">What customers ask most, car preference &amp; "No Message" WhatsApp clicks</p>
+            </div>
+            <div id="aiBreakdownList" class="space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Full Customer Chat Transcripts Section -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-slate-900">Customer Chat Conversations (રાજવી સાથેની વાતચીત)</h3>
+              <p class="text-[11px] text-slate-500">See every route question customers asked Rajvee, even if they didn't submit a phone number.</p>
+            </div>
+            <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+              <input id="aiChatSearch" type="text" placeholder="Search city, route, question..."
+                class="col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium sm:w-52 focus:border-indigo-500 focus:outline-none" />
+              <select id="aiChatFilter" class="col-span-2 sm:col-span-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                <option value="All">All Conversations</option>
+                <option value="Converted">With Phone (Lead)</option>
+                <option value="Inquiry">Inquiry Only (No Phone)</option>
+                <option value="gu">ગુજરાતી</option>
+                <option value="hi">हिन्दी</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="aiChatSessionsList" class="space-y-3"></div>
+          <p id="aiChatEmpty" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-6 text-center text-xs text-slate-500 font-medium">
+            No customer chat conversations recorded yet. Chats with Rajvee will appear here automatically.
+          </p>
+        </div>
+      </section>
+
+      <!-- TAB 3: DYNAMIC NUMBER & SITE SETTINGS -->
       <section id="tab-settings" class="hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
@@ -398,6 +501,7 @@
               <option value="Contacted">Contacted</option>
               <option value="Booked">Booked</option>
               <option value="Completed">Completed</option>
+              <option value="No Message">No Message (Click Only)</option>
               <option value="Cancelled">Cancelled</option>
             </select>
           </div>
@@ -426,6 +530,25 @@
           <textarea id="editNotes" rows="2" placeholder="Flight timing, pickup landmark, advance paid..."
             class="w-full px-3 py-2 rounded-lg border border-slate-300 font-medium"></textarea>
         </div>
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-extrabold text-indigo-950">✨ Customer WhatsApp Quote Helper</span>
+            <button id="generateAiQuoteBtn" type="button" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold cursor-pointer">
+              Generate AI Quote
+            </button>
+          </div>
+          <div id="aiQuoteBox" class="hidden space-y-2">
+            <textarea id="aiQuoteText" rows="4" class="w-full px-2.5 py-2 rounded-lg border border-indigo-200 bg-white text-[11px] font-medium text-slate-800"></textarea>
+            <div class="flex items-center gap-2">
+              <a id="aiQuoteWaLink" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold">
+                Send on WhatsApp
+              </a>
+              <button id="copyAiQuoteBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-indigo-200 text-indigo-900 text-[11px] font-bold cursor-pointer">
+                Copy Text
+              </button>
+            </div>
+          </div>
+        </div>
         <div class="flex justify-end gap-2 pt-2">
           <button id="cancelModalBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Cancel</button>
           <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 text-white font-extrabold cursor-pointer">Save Record</button>
@@ -439,7 +562,10 @@
       const STORAGE_SETTINGS = 'rajvee_local_admin_settings';
       const STORAGE_LEADS = 'rajvee_local_leads';
       const STORAGE_DRIVERS = 'rajvee_local_drivers';
+      const STORAGE_CHAT_LOGS = 'rajvee_local_chat_logs';
       const STORAGE_LOCAL_AUTH = 'rajvee_local_admin_session';
+      const STORAGE_LOCAL_ROLE = 'rajvee_local_admin_role';
+      const STORAGE_LOCAL_USER = 'rajvee_local_admin_user';
 
       const DEFAULT_SETTINGS = {
         domain: 'https://rajveecab.in',
@@ -450,8 +576,10 @@
       };
 
       let isLivePhpMode = false;
+      let currentUser = { username: 'admin', fullName: 'Admin', role: 'admin' };
       let leadsData = [];
       let driversData = [];
+      let chatLogsData = [];
       let currentSettings = { ...DEFAULT_SETTINGS };
       let swRegistration = null;
       let deferredInstallPrompt = null;
@@ -481,6 +609,52 @@
         };
       }
 
+      async function sha256Hex(text) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function applyRolePermissions() {
+        const isAdmin = (currentUser.role || 'admin') === 'admin';
+        ['ai', 'settings', 'security'].forEach((restrictedTab) => {
+          const btn = document.querySelector(`.tab-btn[data-tab="${restrictedTab}"]`);
+          const panel = el('tab-' + restrictedTab);
+          if (btn) btn.classList.toggle('hidden', !isAdmin);
+          if (!isAdmin && panel) panel.classList.add('hidden');
+        });
+        if (!isAdmin) {
+          switchAdminTab('leads');
+        }
+        el('envBadge').textContent = isLivePhpMode
+          ? (isAdmin ? 'Live MySQL' : 'Live • Staff')
+          : (isAdmin ? 'Local Preview' : 'Local • Staff');
+      }
+
+      function switchAdminTab(target) {
+        const isAdmin = (currentUser.role || 'admin') === 'admin';
+        if (!isAdmin && !['leads', 'drivers'].includes(target)) {
+          target = 'leads';
+        }
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          const isActive = b.dataset.tab === target;
+          const spanExtra = b.dataset.tab === 'security' ? ' col-span-2 sm:col-span-1' : '';
+          const hiddenExtra = (!isAdmin && !['leads', 'drivers'].includes(b.dataset.tab)) ? ' hidden' : '';
+          if (isActive) {
+            b.className = 'tab-btn px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition cursor-pointer bg-slate-900 text-white text-center leading-tight sm:whitespace-nowrap' + spanExtra + hiddenExtra;
+          } else if (b.dataset.tab === 'ai') {
+            b.className = 'tab-btn px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition cursor-pointer bg-indigo-50 text-indigo-800 hover:bg-indigo-100 text-center leading-tight sm:whitespace-nowrap' + spanExtra + hiddenExtra;
+          } else {
+            b.className = 'tab-btn px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200 text-center leading-tight sm:whitespace-nowrap' + spanExtra + hiddenExtra;
+          }
+        });
+        ['leads', 'ai', 'settings', 'drivers', 'security'].forEach((t) => {
+          el('tab-' + t).classList.toggle('hidden', t !== target);
+        });
+        if (target === 'ai' && isAdmin) {
+          loadAiReportsData();
+        }
+      }
+
       async function detectEnvironment() {
         if (window.location.protocol.startsWith('http')) {
           try {
@@ -490,8 +664,8 @@
               if (json && typeof json.authenticated === 'boolean') {
                 isLivePhpMode = true;
                 el('envBadgeLogin').textContent = 'Live Hostinger PHP';
-                el('envBadge').textContent = 'Live MySQL';
                 if (json.authenticated) {
+                  currentUser = json.user || { username: 'admin', fullName: 'Admin', role: 'admin' };
                   showDashboard();
                 }
                 return;
@@ -503,10 +677,14 @@
         // Local Review Fallback
         isLivePhpMode = false;
         el('envBadgeLogin').textContent = 'Local Review Mode';
-        el('envBadge').textContent = 'Local Preview';
 
         seedLocalDemoIfEmpty();
         if (localStorage.getItem(STORAGE_LOCAL_AUTH) === '1') {
+          currentUser = {
+            username: localStorage.getItem(STORAGE_LOCAL_USER) || 'admin',
+            fullName: localStorage.getItem(STORAGE_LOCAL_USER) || 'Admin',
+            role: localStorage.getItem(STORAGE_LOCAL_ROLE) || 'admin'
+          };
           showDashboard();
         }
       }
@@ -537,6 +715,13 @@
             { id: 1001, lead_source: 'WhatsApp', trip_type: 'City Inquiry', car_type: 'Maruti Ertiga (6+1)', pickup: 'Morbi', drop_location: 'Hirasar Airport', travel_date: 'Immediate / Today', contact_no: 'WhatsApp Lead', quoted_fare: '₹1,199', status: 'Booked', driver_name: 'Sanjaybhai Patel', driver_phone: '+91 98250 11223', notes: 'Flight at 6 PM', page_url: '/cab-service-morbi/', utm_source: 'direct', user_location: 'Morbi, Gujarat (IP)', user_lat: '', user_lng: '', created_at: nowStr }
           ]));
         }
+        if (!localStorage.getItem(STORAGE_CHAT_LOGS)) {
+          const nowStr = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+          localStorage.setItem(STORAGE_CHAT_LOGS, JSON.stringify([
+            { id: 2, session_id: 'demo_chat_1', lang: 'hi', user_message: 'muje surat se mumbai jana he kiraya kita hoga', reply_message: 'सूरत से मुंबई के लिए Dzire का किराया ₹3,499 रहेगा, टोल अलग से। आप कितने लोग हैं और किस दिन जाना है?', pickup: 'Surat', drop_location: 'Mumbai', car_type: 'Swift Dzire (Sedan)', estimated_fare: '₹3,499', phone: '', user_location: 'Surat, Gujarat (IP)', page_url: '/surat-to-mumbai-cab/', created_at: nowStr },
+            { id: 1, session_id: 'demo_chat_2', lang: 'gu', user_message: 'રાજકોટ થી સોમનાથ જવા માટે Ertiga જોઈએ છે', reply_message: 'રાજકોટથી સોમનાથનું Ertiga માં ₹3,400 જેવું થાય (ટોલ અલગ). તમારે કઈ તારીખે જવું છે?', pickup: 'Rajkot', drop_location: 'Somnath', car_type: 'Maruti Ertiga (SUV)', estimated_fare: '₹3,400', phone: '', user_location: 'Rajkot, Gujarat (IP)', page_url: '/rajkot-to-somnath-cab/', created_at: nowStr }
+          ]));
+        }
       }
 
       el('loginForm').addEventListener('submit', async (e) => {
@@ -558,13 +743,21 @@
             el('loginError').classList.remove('hidden');
             return;
           }
+          currentUser = json.user || { username, fullName: username, role: 'admin' };
           showDashboard();
         } else {
-          if (username === 'admin' && password === 'rajvee@2026') {
+          const pwHash = await sha256Hex(password);
+          const isAdminMatch = username.toLowerCase() === 'admin' && pwHash === 'e573084ed0160c40e83f0b14934a7852622f35923b047b853f395ca1b0fdea2d';
+          const isStaffMatch = username.toLowerCase() === 'rajvee@gmail.com' && pwHash === '127a55819678313eccc12414bd4ae495b78773da471116b20a1e47692b4b298f';
+          if (isAdminMatch || isStaffMatch) {
+            const role = isStaffMatch ? 'staff' : 'admin';
+            currentUser = { username, fullName: username, role };
             localStorage.setItem(STORAGE_LOCAL_AUTH, '1');
+            localStorage.setItem(STORAGE_LOCAL_ROLE, role);
+            localStorage.setItem(STORAGE_LOCAL_USER, username);
             showDashboard();
           } else {
-            el('loginError').textContent = 'Invalid local demo credentials (use admin / rajvee@2026)';
+            el('loginError').textContent = 'Invalid credentials';
             el('loginError').classList.remove('hidden');
           }
         }
@@ -584,7 +777,10 @@
           });
         } else {
           localStorage.removeItem(STORAGE_LOCAL_AUTH);
+          localStorage.removeItem(STORAGE_LOCAL_ROLE);
+          localStorage.removeItem(STORAGE_LOCAL_USER);
         }
+        currentUser = { username: 'admin', fullName: 'Admin', role: 'admin' };
         el('appView').classList.add('hidden');
         el('loginView').classList.remove('hidden');
       });
@@ -592,23 +788,19 @@
       async function showDashboard() {
         el('loginView').classList.add('hidden');
         el('appView').classList.remove('hidden');
+        applyRolePermissions();
         initAdminPwaAndAlerts();
-        await Promise.all([loadSettings(), loadDrivers(), loadLeads()]);
+        const tasks = [loadSettings(), loadDrivers(), loadLeads()];
+        if ((currentUser.role || 'admin') === 'admin') {
+          tasks.push(loadAiReportsData());
+        }
+        await Promise.all(tasks);
         startLiveLeadPolling();
       }
 
       // Tabs
       document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = btn.dataset.tab;
-          document.querySelectorAll('.tab-btn').forEach((b) => {
-            b.className = 'tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ' +
-              (b.dataset.tab === target ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
-          });
-          ['leads', 'settings', 'drivers', 'security'].forEach((t) => {
-            el('tab-' + t).classList.toggle('hidden', t !== target);
-          });
-        });
+        btn.addEventListener('click', () => switchAdminTab(btn.dataset.tab));
       });
 
       async function loadSettings() {
@@ -945,7 +1137,8 @@ email: '${email}',`;
             completed_count: activeRaw.filter((x) => x.status === 'Completed').length,
             whatsapp_count: activeRaw.filter((x) => (x.lead_source || x.leadSource) === 'WhatsApp').length,
             form_count: activeRaw.filter((x) => (x.lead_source || x.leadSource || 'Form') === 'Form').length,
-            call_count: activeRaw.filter((x) => (x.lead_source || x.leadSource) === 'Call').length
+            call_count: activeRaw.filter((x) => (x.lead_source || x.leadSource) === 'Call').length,
+            ai_chat_count: activeRaw.filter((x) => (x.lead_source || x.leadSource) === 'AI Chat').length
           };
           renderStats(stats);
         }
@@ -957,16 +1150,34 @@ email: '${email}',`;
         el('statToday').textContent = s.today_count || 0;
         el('statNew').textContent = s.new_count || 0;
         el('statBooked').textContent = (Number(s.booked_count || 0) + Number(s.completed_count || 0));
-        el('statWaForm').textContent = `${s.whatsapp_count || 0} / ${s.form_count || 0}`;
+        const aiCount = Number(s.ai_chat_count || 0);
+        el('statWaForm').textContent = `${s.whatsapp_count || 0} / ${s.form_count || 0}${aiCount > 0 ? ' · ' + aiCount + ' AI' : ''}`;
         el('statCalls').textContent = s.call_count || 0;
       }
 
       function badgeClass(st) {
-        if (st === 'Booked') return 'bg-emerald-100 text-emerald-800';
-        if (st === 'Completed') return 'bg-slate-200 text-slate-800';
-        if (st === 'Contacted') return 'bg-amber-100 text-amber-800';
-        if (st === 'Cancelled') return 'bg-red-100 text-red-700';
-        return 'bg-blue-100 text-blue-800';
+        if (st === 'Booked') return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        if (st === 'Completed') return 'bg-slate-200 text-slate-800 border-slate-300';
+        if (st === 'Contacted') return 'bg-amber-100 text-amber-800 border-amber-200';
+        if (st === 'No Message') return 'bg-violet-100 text-violet-800 border-violet-200';
+        if (st === 'Cancelled') return 'bg-red-100 text-red-700 border-red-200';
+        return 'bg-blue-100 text-blue-800 border-blue-200';
+      }
+
+      const LEAD_STATUS_OPTIONS = [
+        { value: 'New', label: 'New' },
+        { value: 'Contacted', label: 'Contacted' },
+        { value: 'Booked', label: 'Booked' },
+        { value: 'Completed', label: 'Completed' },
+        { value: 'No Message', label: 'No Message' },
+        { value: 'Cancelled', label: 'Cancelled' }
+      ];
+
+      function buildStatusSelectHtml(id, currentStatus) {
+        const opts = LEAD_STATUS_OPTIONS.map((o) =>
+          `<option value="${o.value}"${o.value === currentStatus ? ' selected' : ''}>${o.label}</option>`
+        ).join('');
+        return `<select data-quick-status="${Number(id)}" aria-label="Change status for lead #${Number(id)}" class="px-2 py-1 rounded-lg border text-[10px] sm:text-[11px] font-extrabold cursor-pointer outline-none max-w-[125px] ${badgeClass(currentStatus)}">${opts}</select>`;
       }
 
       const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -1105,11 +1316,20 @@ email: '${email}',`;
           const userLng = row.user_lng || row.userLng || '';
           const mapPinUrl = (userLat && userLng) ? `https://www.google.com/maps?q=${encodeURIComponent(userLat + ',' + userLng)}` : '';
           const page = (row.page_url || row.pageUrl || '').replace(/^https?:\/\/[^/]+/, '') || '/';
-          const utm = row.utm_source || row.utmSource || 'direct';
+          const rawUtm = row.utm_source || row.utmSource || 'direct';
+          const utm = /^https?:\/\/(localhost|127\.0\.0\.1|rajveecab\.in)/i.test(rawUtm) ? 'direct' : rawUtm;
           const dt = formatDateTimeAmPm(row.created_at || row.timestamp || '');
           const shareWaUrl = buildWhatsAppShareUrl(row);
 
-          const srcBadgeCls = src === 'WhatsApp' ? 'bg-emerald-100 text-emerald-800' : src === 'Call' ? 'bg-purple-100 text-purple-800' : 'bg-amber-100 text-amber-900';
+          const isAiChatLead = src === 'AI Chat' || /rajvee chat|ai chat|chatbot/i.test(notes) || /chat inquiry/i.test(trip);
+          const srcBadgeCls = isAiChatLead
+            ? 'bg-indigo-600 text-white'
+            : src === 'WhatsApp'
+              ? 'bg-emerald-100 text-emerald-800'
+              : src === 'Call'
+                ? 'bg-purple-100 text-purple-800'
+                : 'bg-amber-100 text-amber-900';
+          const srcLabel = isAiChatLead ? '🤖 AI Chatbot' : src;
           const cleanDigits = phone.replace(/\D/g, '');
           const waPhone = cleanDigits.length === 10 ? '91' + cleanDigits : cleanDigits;
           const hasPhone = cleanDigits.length >= 6;
@@ -1117,15 +1337,17 @@ email: '${email}',`;
 
           // 1. Mobile Card
           const card = document.createElement('div');
-          card.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3';
+          card.className = isAiChatLead
+            ? 'bg-indigo-50/40 rounded-2xl border-2 border-indigo-300 shadow-sm p-4 space-y-3'
+            : 'bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3';
           card.innerHTML = `
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <span class="inline-block px-2 py-0.5 rounded font-extrabold text-[10px] ${srcBadgeCls}">${escHtml(src)}</span>
+                <span class="inline-block px-2 py-0.5 rounded font-extrabold text-[10px] ${srcBadgeCls}">${escHtml(srcLabel)}</span>
                 <span class="text-[11px] font-medium text-slate-600 ml-1.5">${escHtml(dt)}</span>
               </div>
               <div class="text-right shrink-0">
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass(status)}">${escHtml(status)}</span>
+                ${buildStatusSelectHtml(row.id, status)}
                 ${isDeletedRow ? `<div class="text-[10px] font-bold text-red-600 mt-0.5">In Trash</div>` : ''}
                 ${fare && fare !== '-' ? `<div class="text-xs font-black text-slate-900 mt-0.5">${escHtml(fare)}</div>` : ''}
               </div>
@@ -1157,7 +1379,10 @@ email: '${email}',`;
             <div class="bg-slate-50 rounded-xl p-3 text-xs space-y-1.5 text-slate-700 leading-relaxed">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span><strong>Driver:</strong> ${drvName ? escHtml(drvName) : '<span class="text-slate-400">Unassigned</span>'}</span>
-                <span class="px-2 py-0.5 rounded bg-slate-200/80 text-slate-800 font-bold text-[10px]">${escHtml(utm)}</span>
+                <div class="flex items-center gap-1.5 flex-wrap max-w-full">
+                  ${isAiChatLead ? `<span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white font-extrabold text-[10px]">🤖 Via AI Chatbot</span>` : ''}
+                  <span class="px-2 py-0.5 rounded bg-slate-200/80 text-slate-800 font-bold text-[10px] break-all max-w-full">${escHtml(utm)}</span>
+                </div>
               </div>
               ${userLoc ? `
                 <div class="text-slate-800 flex items-center justify-between gap-2 flex-wrap">
@@ -1181,10 +1406,12 @@ email: '${email}',`;
 
           // 2. Desktop Table Row
           const tr = document.createElement('tr');
-          tr.className = 'hover:bg-slate-50';
+          tr.className = isAiChatLead
+            ? 'bg-indigo-50/50 hover:bg-indigo-50/90 border-l-4 border-l-indigo-600'
+            : 'hover:bg-slate-50';
           tr.innerHTML = `
             <td class="p-3.5 align-top">
-              <span class="inline-block px-2 py-0.5 rounded font-extrabold text-[10px] ${srcBadgeCls}">${escHtml(src)}</span>
+              <span class="inline-block px-2 py-0.5 rounded font-extrabold text-[10px] ${srcBadgeCls}">${escHtml(srcLabel)}</span>
               <div class="text-[11px] text-slate-600 font-medium mt-1 whitespace-nowrap">${escHtml(dt)}</div>
             </td>
             <td class="p-3.5 align-top">
@@ -1197,7 +1424,7 @@ email: '${email}',`;
               ${hasPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" rel="noopener" class="text-[11px] font-bold text-emerald-600 hover:underline">Reply WhatsApp</a>` : ''}
             </td>
             <td class="p-3.5 align-top">
-              <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass(status)}">${escHtml(status)}</span>
+              ${buildStatusSelectHtml(row.id, status)}
               ${isDeletedRow ? `<div class="text-[10px] font-bold text-red-600 mt-0.5">Trash</div>` : ''}
               <div class="font-bold text-slate-700 mt-1">${escHtml(fare)}</div>
             </td>
@@ -1208,6 +1435,13 @@ email: '${email}',`;
             <td class="p-3.5 align-top max-w-[200px]">
               <div class="text-[11px] font-semibold text-slate-700 truncate">${escHtml(page)}</div>
               <div class="text-[10px] text-slate-400">Source: ${escHtml(utm)}</div>
+              ${isAiChatLead ? `
+                <div class="mt-1">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-extrabold shadow-xs">
+                    🤖 Via AI Chatbot
+                  </span>
+                </div>
+              ` : ''}
               ${userLoc ? `
                 <div class="mt-1 text-[10px] font-bold text-blue-700 truncate" title="${escHtml(userLoc)}">
                   📍 ${escHtml(userLoc)}
@@ -1227,6 +1461,9 @@ email: '${email}',`;
         });
 
         [tbody, mobileList].forEach((container) => {
+          container.querySelectorAll('[data-quick-status]').forEach((sel) => {
+            sel.addEventListener('change', () => quickUpdateStatus(Number(sel.dataset.quickStatus), sel.value, sel));
+          });
           container.querySelectorAll('[data-edit]').forEach((b) => {
             b.addEventListener('click', () => openEditModal(Number(b.dataset.edit)));
           });
@@ -1237,6 +1474,37 @@ email: '${email}',`;
             b.addEventListener('click', () => restoreLead(Number(b.dataset.restore)));
           });
         });
+      }
+
+      async function quickUpdateStatus(id, newStatus, selectEl) {
+        if (selectEl) {
+          selectEl.disabled = true;
+          selectEl.classList.add('opacity-60');
+        }
+        try {
+          if (isLivePhpMode) {
+            const res = await fetch('/api/leads.php', {
+              method: 'PATCH',
+              credentials: 'include',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id, status: newStatus })
+            });
+            const json = await res.json();
+            if (!res.ok || !json.ok) {
+              alert(json.error || 'Could not update status');
+            }
+          } else {
+            const raw = JSON.parse(localStorage.getItem(STORAGE_LEADS) || '[]');
+            const idx = raw.findIndex((x) => Number(x.id) === id);
+            if (idx !== -1) {
+              raw[idx].status = newStatus;
+              localStorage.setItem(STORAGE_LEADS, JSON.stringify(raw));
+            }
+          }
+        } catch (_) {
+          alert('Network error updating status');
+        }
+        await loadLeads();
       }
 
       ['filterStatus', 'filterSource'].forEach((id) => el(id).addEventListener('change', loadLeads));
@@ -1262,6 +1530,8 @@ email: '${email}',`;
         sel.innerHTML = '<option value="">-- Select Saved Driver --</option>' +
           driversData.map((d) => `<option value="${Number(d.id)}">${escHtml(d.name)} (${escHtml(d.vehicle_type)})</option>`).join('');
 
+        el('aiQuoteBox').classList.add('hidden');
+        el('aiQuoteText').value = '';
         el('leadModal').classList.remove('hidden');
       }
 
@@ -1514,11 +1784,368 @@ email: '${email}',`;
         localStorage.removeItem(STORAGE_SETTINGS);
         localStorage.removeItem(STORAGE_LEADS);
         localStorage.removeItem(STORAGE_DRIVERS);
+        localStorage.removeItem(STORAGE_CHAT_LOGS);
         currentSettings = { ...DEFAULT_SETTINGS };
         seedLocalDemoIfEmpty();
         loadSettings();
         loadDrivers();
         loadLeads();
+        loadAiReportsData();
+      });
+
+      // DEDICATED AI & CHAT REPORTS TAB LOGIC
+      function langDisplayName(code) {
+        if (code === 'gu') return 'ગુજરાતી';
+        if (code === 'hi') return 'हिन्दी';
+        if (code === 'en') return 'English';
+        return code || 'Auto';
+      }
+
+      async function loadAiReportsData() {
+        if (isLivePhpMode) {
+          try {
+            const res = await fetch('/api/ai.php', {
+              method: 'POST',
+              credentials: 'include',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'chat_logs' })
+            });
+            const json = await res.json();
+            if (json && json.ok && Array.isArray(json.logs)) {
+              chatLogsData = json.logs;
+            }
+          } catch (_) {}
+        } else {
+          chatLogsData = JSON.parse(localStorage.getItem(STORAGE_CHAT_LOGS) || '[]');
+        }
+        renderAiAnalytics();
+        renderChatTranscripts();
+      }
+
+      function renderAiAnalytics() {
+        const sessionsMap = new Map();
+        const langCounts = { gu: 0, hi: 0, en: 0 };
+        const routeCounts = new Map();
+        const pageCounts = new Map();
+        const carCounts = new Map();
+        const noMsgRoutes = new Map();
+
+        chatLogsData.forEach((msg) => {
+          const sid = msg.session_id || 'default';
+          if (!sessionsMap.has(sid)) {
+            sessionsMap.set(sid, { lang: msg.lang || '', hasPhone: false });
+          }
+          const sObj = sessionsMap.get(sid);
+          if (msg.lang && !sObj.lang) sObj.lang = msg.lang;
+          if (msg.phone) sObj.hasPhone = true;
+
+          if (msg.lang === 'gu' || msg.lang === 'hi' || msg.lang === 'en') {
+            langCounts[msg.lang]++;
+          }
+          if (msg.pickup && msg.drop_location) {
+            const rk = `${msg.pickup} → ${msg.drop_location}`;
+            routeCounts.set(rk, (routeCounts.get(rk) || 0) + 1);
+          }
+          if (msg.car_type) {
+            carCounts.set(msg.car_type, (carCounts.get(msg.car_type) || 0) + 1);
+          }
+          if (msg.page_url) {
+            const slug = String(msg.page_url).replace(/^https?:\/\/[^/]+/, '') || '/';
+            pageCounts.set(slug, (pageCounts.get(slug) || 0) + 1);
+          }
+        });
+
+        leadsData.forEach((l) => {
+          if (l.deleted_at) return;
+          const p = l.pickup || '';
+          const d = l.drop_location || l.drop || '';
+          if (p && d) {
+            const rk = `${p} → ${d}`;
+            routeCounts.set(rk, (routeCounts.get(rk) || 0) + 1);
+            if ((l.status || '') === 'No Message') {
+              noMsgRoutes.set(rk, (noMsgRoutes.get(rk) || 0) + 1);
+            }
+          }
+          const pg = String(l.page_url || l.pageUrl || '').replace(/^https?:\/\/[^/]+/, '') || '/';
+          pageCounts.set(pg, (pageCounts.get(pg) || 0) + 1);
+          const car = l.car_type || l.carType || '';
+          if (car && car !== 'Phone Inquiry') {
+            carCounts.set(car, (carCounts.get(car) || 0) + 1);
+          }
+        });
+
+        const totalSessions = sessionsMap.size;
+        const convertedCount = Array.from(sessionsMap.values()).filter((x) => x.hasPhone).length;
+        let topLang = '-';
+        let maxLang = 0;
+        Object.entries(langCounts).forEach(([k, v]) => {
+          if (v > maxLang) {
+            maxLang = v;
+            topLang = langDisplayName(k);
+          }
+        });
+
+        el('aiStatSessions').textContent = totalSessions;
+        el('aiStatMessages').textContent = chatLogsData.length;
+        el('aiStatConverted').textContent = convertedCount;
+        el('aiStatTopLang').textContent = topLang;
+
+        const topRoutes = Array.from(routeCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6);
+        const topPages = Array.from(pageCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 5);
+        el('aiTopRoutesList').innerHTML =
+          (topRoutes.length
+            ? topRoutes.map(([route, cnt]) => `
+                <div class="flex items-center justify-between gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+                  <span class="font-bold text-slate-800 truncate">${escHtml(route)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-[11px] shrink-0">${cnt} inquiries</span>
+                </div>
+              `).join('')
+            : '<p class="text-slate-400">No route data yet.</p>') +
+          (topPages.length
+            ? `<div class="pt-2 border-t border-slate-100">
+                 <div class="text-[10px] font-bold uppercase text-slate-400 mb-1.5">Top Active SEO Pages / Keywords</div>
+                 <div class="flex flex-wrap gap-1.5">
+                   ${topPages.map(([pg, cnt]) => `<span class="px-2 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 text-[11px] font-bold">${escHtml(pg)} (${cnt})</span>`).join('')}
+                 </div>
+               </div>`
+            : '');
+
+        const topCars = Array.from(carCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 4);
+        const topNoMsg = Array.from(noMsgRoutes.entries()).sort((a, b) => b[1] - a[1]).slice(0, 4);
+        const totalLangMsgs = langCounts.gu + langCounts.hi + langCounts.en || 1;
+        el('aiBreakdownList').innerHTML = `
+          <div class="space-y-1.5">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Chat Languages Used</div>
+            ${[['gu', 'ગુજરાતી', 'bg-amber-500'], ['hi', 'हिन्दी', 'bg-indigo-500'], ['en', 'English', 'bg-emerald-500']].map(([code, label, colorCls]) => {
+              const cnt = langCounts[code] || 0;
+              const pct = Math.round((cnt / totalLangMsgs) * 100);
+              return `
+                <div class="space-y-0.5">
+                  <div class="flex justify-between text-[11px] font-bold text-slate-700">
+                    <span>${label}</span><span>${cnt} (${pct}%)</span>
+                  </div>
+                  <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full ${colorCls}" style="width: ${pct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          ${topCars.length ? `
+            <div class="pt-2 border-t border-slate-100">
+              <div class="text-[10px] font-bold uppercase text-slate-400 mb-1.5">Most Requested Cars</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${topCars.map(([car, cnt]) => `<span class="px-2 py-1 rounded-lg bg-slate-100 text-slate-800 text-[11px] font-bold">${escHtml(car)} (${cnt})</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+          ${topNoMsg.length ? `
+            <div class="pt-2 border-t border-slate-100">
+              <div class="text-[10px] font-bold uppercase text-violet-600 mb-1.5">No Message (WhatsApp Click Drop-Offs)</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${topNoMsg.map(([rt, cnt]) => `<span class="px-2 py-1 rounded-lg bg-violet-50 text-violet-800 border border-violet-200 text-[11px] font-bold">${escHtml(rt)} (${cnt})</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      function renderChatTranscripts() {
+        const listEl = el('aiChatSessionsList');
+        const emptyEl = el('aiChatEmpty');
+        const q = (el('aiChatSearch').value || '').trim().toLowerCase();
+        const flt = el('aiChatFilter').value || 'All';
+
+        const sessions = new Map();
+        const ascLogs = [...chatLogsData].reverse();
+        ascLogs.forEach((m) => {
+          const sid = m.session_id || ('row_' + m.id);
+          if (!sessions.has(sid)) {
+            sessions.set(sid, {
+              sessionId: sid,
+              lang: m.lang || '',
+              pickup: m.pickup || '',
+              drop: m.drop_location || '',
+              car: m.car_type || '',
+              fare: m.estimated_fare || '',
+              phone: m.phone || '',
+              location: m.user_location || '',
+              page: String(m.page_url || '').replace(/^https?:\/\/[^/]+/, '') || '/',
+              lastTime: m.created_at || '',
+              turns: [],
+            });
+          }
+          const s = sessions.get(sid);
+          if (m.lang) s.lang = m.lang;
+          if (m.pickup) s.pickup = m.pickup;
+          if (m.drop_location) s.drop = m.drop_location;
+          if (m.car_type) s.car = m.car_type;
+          if (m.estimated_fare) s.fare = m.estimated_fare;
+          if (m.phone) s.phone = m.phone;
+          if (m.user_location) s.location = m.user_location;
+          if (m.created_at) s.lastTime = m.created_at;
+          s.turns.push(m);
+        });
+
+        const grouped = Array.from(sessions.values()).reverse().filter((s) => {
+          if (flt === 'Converted' && !s.phone) return false;
+          if (flt === 'Inquiry' && s.phone) return false;
+          if ((flt === 'gu' || flt === 'hi' || flt === 'en') && s.lang !== flt) return false;
+          if (q) {
+            const hay = `${s.pickup} ${s.drop} ${s.car} ${s.phone} ${s.page} ${s.location} ${s.turns.map((t) => t.user_message + ' ' + t.reply_message).join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (!grouped.length) {
+          listEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        listEl.innerHTML = grouped.map((s) => {
+          const dt = formatDateTimeAmPm(s.lastTime);
+          const hasRoute = s.pickup && s.drop;
+          const cleanPhone = String(s.phone || '').replace(/\D/g, '');
+          const waPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
+
+          return `
+            <div class="rounded-2xl border ${s.phone ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200 bg-slate-50/60'} p-3.5 sm:p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-2.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-extrabold">${escHtml(langDisplayName(s.lang))}</span>
+                  ${hasRoute ? `<span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[10px] font-extrabold">${escHtml(s.pickup)} &rarr; ${escHtml(s.drop)}</span>` : ''}
+                  ${s.car ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-bold">${escHtml(s.car)}</span>` : ''}
+                  ${s.fare ? `<span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-800 text-[10px] font-extrabold">${escHtml(s.fare)}</span>` : ''}
+                </div>
+                <div class="flex items-center gap-2 text-[11px]">
+                  ${s.phone
+                    ? `<a href="https://wa.me/${waPhone}" target="_blank" rel="noopener" class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-extrabold text-[10px]">📞 ${escHtml(s.phone)}</a>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold text-[10px]">Inquiry Only</span>`}
+                  <span class="text-slate-500 font-medium">${escHtml(dt)}</span>
+                </div>
+              </div>
+
+              <div class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                ${s.turns.map((t) => `
+                  <div class="space-y-1.5 text-xs">
+                    <div class="flex justify-end">
+                      <div class="max-w-[85%] bg-slate-900 text-white rounded-2xl rounded-br-sm px-3 py-2 leading-relaxed">
+                        <span class="block text-[9px] uppercase tracking-wider text-amber-300 font-bold mb-0.5">Customer</span>
+                        ${escHtml(t.user_message)}
+                      </div>
+                    </div>
+                    <div class="flex justify-start">
+                      <div class="max-w-[85%] bg-white border border-slate-200 text-slate-800 rounded-2xl rounded-bl-sm px-3 py-2 leading-relaxed">
+                        <span class="block text-[9px] uppercase tracking-wider text-indigo-600 font-bold mb-0.5">Rajvee Reply</span>
+                        ${escHtml(t.reply_message)}
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500 pt-1">
+                <span><strong>Page:</strong> ${escHtml(s.page)}</span>
+                ${s.location ? `<span>📍 ${escHtml(s.location)}</span>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      el('aiChatSearch').addEventListener('input', renderChatTranscripts);
+      el('aiChatFilter').addEventListener('change', renderChatTranscripts);
+      el('refreshAiDataBtn').addEventListener('click', loadAiReportsData);
+
+      el('generateFullAiReportBtn').addEventListener('click', async () => {
+        const btn = el('generateFullAiReportBtn');
+        const box = el('aiFullReportBox');
+        btn.disabled = true;
+        btn.textContent = 'Analyzing...';
+        box.textContent = 'Reading all customer chat conversations, keywords, and booking leads...';
+        try {
+          const res = await fetch('/api/ai.php', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'insights',
+              leads: leadsData.slice(0, 40),
+              chatLogs: chatLogsData.slice(0, 60)
+            })
+          });
+          const json = await res.json();
+          box.textContent = (json && json.ok && json.insights)
+            ? json.insights
+            : (json.error || 'Could not generate AI report right now.');
+        } catch (_) {
+          box.textContent = 'Unable to reach /api/ai.php right now.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '✨ Generate AI Report';
+        }
+      });
+
+      function syncAiQuoteWaHref() {
+        const cleanDigits = el('editPhone').value.replace(/\D/g, '');
+        const waPhone = cleanDigits.length === 10 ? '91' + cleanDigits : cleanDigits;
+        const msg = el('aiQuoteText').value.trim();
+        el('aiQuoteWaLink').href = waPhone.length >= 10
+          ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
+          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      }
+
+      el('aiQuoteText').addEventListener('input', syncAiQuoteWaHref);
+
+      el('generateAiQuoteBtn').addEventListener('click', async () => {
+        const btn = el('generateAiQuoteBtn');
+        btn.disabled = true;
+        btn.textContent = 'Generating...';
+        el('aiQuoteBox').classList.remove('hidden');
+        el('aiQuoteText').value = 'Drafting Gujarati WhatsApp quotation...';
+        try {
+          const res = await fetch('/api/ai.php', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'quote',
+              lang: 'gu',
+              lead: {
+                pickup: el('editPickup').value.trim(),
+                drop: el('editDrop').value.trim(),
+                carType: el('editCar').value.trim(),
+                tripType: 'Cab Booking',
+                travelDate: el('editTravelDate').value.trim(),
+                quotedFare: el('editFare').value.trim(),
+                driverName: el('editDriverName').value.trim(),
+                driverPhone: el('editDriverPhone').value.trim(),
+                notes: el('editNotes').value.trim()
+              }
+            })
+          });
+          const json = await res.json();
+          if (json && json.ok && json.message) {
+            el('aiQuoteText').value = json.message;
+            syncAiQuoteWaHref();
+          } else {
+            el('aiQuoteText').value = json.error || 'Could not generate quote.';
+          }
+        } catch (_) {
+          el('aiQuoteText').value = 'Unable to reach /api/ai.php right now.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Generate AI Quote';
+        }
+      });
+
+      el('copyAiQuoteBtn').addEventListener('click', () => {
+        navigator.clipboard.writeText(el('aiQuoteText').value);
+        el('copyAiQuoteBtn').textContent = 'Copied!';
+        setTimeout(() => (el('copyAiQuoteBtn').textContent = 'Copy Text'), 1500);
       });
 
       detectEnvironment();

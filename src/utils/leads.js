@@ -71,7 +71,10 @@ export function recordLeadToGoogleSheet(payload = {}) {
       try {
         const sp = new URLSearchParams(window.location.search);
         utmSource = utmSource || sp.get('utm_source') || '';
-        referrer = typeof document !== 'undefined' ? document.referrer || '' : '';
+        const rawRef = typeof document !== 'undefined' ? document.referrer || '' : '';
+        if (rawRef && !rawRef.includes(window.location.host)) {
+          referrer = rawRef;
+        }
       } catch (_) {}
     }
 
@@ -88,6 +91,7 @@ export function recordLeadToGoogleSheet(payload = {}) {
       drop: payload.drop || payload.to || 'Ahmedabad',
       date: payload.date || 'Immediate / Today',
       contactNo: payload.contactNo || payload.phone || savedPhone || 'WhatsApp Lead',
+      notes: payload.notes || '',
       pageUrl: pageUrl,
       pageLink: pageUrl,
       utmSource: utmSource || (isPwaStandalone() ? 'pwa_app' : referrer.includes('google') ? 'google' : referrer ? referrer : 'direct'),

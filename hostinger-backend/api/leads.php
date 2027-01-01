@@ -27,6 +27,16 @@ function ensureLeadsColumns(PDO $pdo): void {
             $pdo->exec($ddl);
         }
     }
+
+    $statusCol = $pdo->query("SHOW COLUMNS FROM leads LIKE 'status'")->fetch();
+    if ($statusCol && isset($statusCol['Type']) && !str_contains((string)$statusCol['Type'], 'No Message')) {
+        $pdo->exec("ALTER TABLE leads MODIFY COLUMN status ENUM('New', 'Contacted', 'Booked', 'Completed', 'No Message', 'Cancelled') NOT NULL DEFAULT 'New'");
+    }
+
+    $sourceCol = $pdo->query("SHOW COLUMNS FROM leads LIKE 'lead_source'")->fetch();
+    if ($sourceCol && isset($sourceCol['Type']) && !str_contains((string)$sourceCol['Type'], 'AI Chat')) {
+        $pdo->exec("ALTER TABLE leads MODIFY COLUMN lead_source ENUM('Form', 'WhatsApp', 'Call', 'AI Chat') NOT NULL DEFAULT 'Form'");
+    }
 }
 
 function getRealClientIp(): string {
@@ -171,7 +181,7 @@ try {
         $hits[] = $now;
         @file_put_contents($floodFile, json_encode($hits));
 
-        $allowedSources = ['Form', 'WhatsApp', 'Call'];
+        $allowedSources = ['Form', 'WhatsApp', 'Call', 'AI Chat'];
         $source = in_array($in['leadSource'] ?? '', $allowedSources, true) ? $in['leadSource'] : 'Form';
 
         $rawLat = trim((string)($in['userLat'] ?? ''));
@@ -195,15 +205,16 @@ try {
             'user_location' => $resolvedLoc,
             'user_lat' => $cleanLat,
             'user_lng' => $cleanLng,
+            'notes' => mb_substr(trim((string)($in['notes'] ?? '')), 0, 500),
             'ip_hash' => $ipKey,
         ];
 
         $stmt = $pdo->prepare(
             'INSERT INTO leads (
                 lead_source, trip_type, car_type, pickup, drop_location,
-                travel_date, contact_no, page_url, utm_source, client_timestamp,
+                travel_date, contact_no, notes, page_url, utm_source, client_timestamp,
                 user_location, user_lat, user_lng, ip_hash
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
         );
         $stmt->execute([
             $lead['lead_source'],
@@ -213,6 +224,7 @@ try {
             $lead['drop_location'],
             $lead['travel_date'],
             $lead['contact_no'],
+            $lead['notes'],
             $lead['page_url'],
             $lead['utm_source'],
             $lead['client_timestamp'],
@@ -279,6 +291,7 @@ try {
                 SUM(deleted_at IS NULL AND lead_source = 'Form') AS form_count,
                 SUM(deleted_at IS NULL AND lead_source = 'WhatsApp') AS whatsapp_count,
                 SUM(deleted_at IS NULL AND lead_source = 'Call') AS call_count,
+                SUM(deleted_at IS NULL AND lead_source = 'AI Chat') AS ai_chat_count,
                 SUM(deleted_at IS NOT NULL) AS deleted_count,
                 COALESCE(MAX(CASE WHEN deleted_at IS NULL THEN id ELSE 0 END), 0) AS latest_id
              FROM leads"
@@ -302,16 +315,31 @@ try {
             sendJson(['ok' => true, 'restored' => true]);
         }
 
-        $allowedStatuses = ['New', 'Contacted', 'Booked', 'Completed', 'Cancelled'];
-        $status = in_array($in['status'] ?? '', $allowedStatuses, true) ? $in['status'] : 'New';
-        $quotedFare = mb_substr(trim((string)($in['quotedFare'] ?? '')), 0, 40);
-        $driverName = mb_substr(trim((string)($in['driverName'] ?? '')), 0, 100);
-        $driverPhone = mb_substr(trim((string)($in['driverPhone'] ?? '')), 0, 25);
-        $notes = trim((string)($in['notes'] ?? ''));
+        $allowedStatuses = ['New', 'Contacted', 'Booked', 'Completed', 'No Message', 'Cancelled'];
+        $fields = [];
+        $values = [];
 
-        $fields = ['status = ?', 'quoted_fare = ?', 'driver_name = ?', 'driver_phone = ?', 'notes = ?'];
-        $values = [$status, $quotedFare, $driverName, $driverPhone, $notes];
-
+        if (array_key_exists('status', $in)) {
+            $status = in_array($in['status'], $allowedStatuses, true) ? $in['status'] : 'New';
+            $fields[] = 'status = ?';
+            $values[] = $status;
+        }
+        if (array_key_exists('quotedFare', $in)) {
+            $fields[] = 'quoted_fare = ?';
+            $values[] = mb_substr(trim((string)$in['quotedFare']), 0, 40);
+        }
+        if (array_key_exists('driverName', $in)) {
+            $fields[] = 'driver_name = ?';
+            $values[] = mb_substr(trim((string)$in['driverName']), 0, 100);
+        }
+        if (array_key_exists('driverPhone', $in)) {
+            $fields[] = 'driver_phone = ?';
+            $values[] = mb_substr(trim((string)$in['driverPhone']), 0, 25);
+        }
+        if (array_key_exists('notes', $in)) {
+            $fields[] = 'notes = ?';
+            $values[] = trim((string)$in['notes']);
+        }
         if (array_key_exists('pickup', $in)) {
             $fields[] = 'pickup = ?';
             $values[] = mb_substr(trim((string)$in['pickup']), 0, 180);
@@ -331,6 +359,10 @@ try {
         if (array_key_exists('travelDate', $in)) {
             $fields[] = 'travel_date = ?';
             $values[] = mb_substr(trim((string)$in['travelDate']), 0, 80);
+        }
+
+        if (empty($fields)) {
+            sendJson(['ok' => false, 'error' => 'No fields to update'], 400);
         }
 
         $values[] = $id;

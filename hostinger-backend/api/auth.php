@@ -9,13 +9,22 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 try {
     $pdo = getDb();
+    ensureAdminUsersRoleColumn($pdo);
 
     // Ensure at least one default admin exists on fresh DB setup
     $count = (int)$pdo->query('SELECT COUNT(*) FROM admin_users')->fetchColumn();
     if ($count === 0) {
         $hash = password_hash(DEFAULT_ADMIN_PASS, PASSWORD_BCRYPT);
-        $stmt = $pdo->prepare('INSERT INTO admin_users (username, password_hash, full_name) VALUES (?, ?, ?)');
+        $stmt = $pdo->prepare("INSERT INTO admin_users (username, password_hash, full_name, role) VALUES (?, ?, ?, 'admin')");
         $stmt->execute([DEFAULT_ADMIN_USER, $hash, 'Rajvee Cab Owner']);
+    }
+
+    // Ensure staff dispatcher account rajvee@gmail.com exists (Bookings & Drivers only)
+    $staffCheck = $pdo->prepare('SELECT id FROM admin_users WHERE username = ? LIMIT 1');
+    $staffCheck->execute(['rajvee@gmail.com']);
+    if (!$staffCheck->fetch()) {
+        $staffStmt = $pdo->prepare("INSERT INTO admin_users (username, password_hash, full_name, role) VALUES (?, ?, ?, 'staff')");
+        $staffStmt->execute(['rajvee@gmail.com', '$2y$10$PTrIrIvfDOKNn.uDuDXShumMm1HCAzuMK1R2piEgZtNUgFSpezFq6', 'Rajvee Staff']);
     }
 
     if ($method === 'GET') {
@@ -27,6 +36,7 @@ try {
                 'user' => [
                     'username' => $admin['username'],
                     'fullName' => $admin['fullName'],
+                    'role' => $admin['role'] ?? 'admin',
                 ],
             ]);
         }
@@ -43,7 +53,7 @@ try {
         }
 
         if ($action === 'change_password') {
-            $admin = requirePersistentAdminAuth($pdo);
+            $admin = requireFullAdminAuth($pdo);
             $current = (string)($input['currentPassword'] ?? '');
             $next = (string)($input['newPassword'] ?? '');
             if (strlen($next) < 6) {
@@ -77,7 +87,7 @@ try {
 
         $username = trim((string)($input['username'] ?? ''));
         $password = (string)($input['password'] ?? '');
-        $stmt = $pdo->prepare('SELECT id, username, password_hash, full_name FROM admin_users WHERE username = ? LIMIT 1');
+        $stmt = $pdo->prepare('SELECT id, username, password_hash, full_name, role FROM admin_users WHERE username = ? LIMIT 1');
         $stmt->execute([$username]);
         $user = $stmt->fetch();
 
@@ -100,6 +110,7 @@ try {
             'user' => [
                 'username' => $user['username'],
                 'fullName' => $user['full_name'],
+                'role' => (($user['role'] ?? 'admin') === 'staff') ? 'staff' : 'admin',
             ],
         ]);
     }
