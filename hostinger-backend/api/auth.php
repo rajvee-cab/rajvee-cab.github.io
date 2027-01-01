@@ -20,11 +20,16 @@ try {
     }
 
     // Ensure staff dispatcher account rajvee@gmail.com exists (Bookings & Drivers only)
-    $staffCheck = $pdo->prepare('SELECT id FROM admin_users WHERE username = ? LIMIT 1');
+    $staffHash = '$2y$10$NjItee4hbWdvzPYjjsDc8.wHRqCPXj/If4v3SrLnMP3tblifKccdS';
+    $staffCheck = $pdo->prepare('SELECT id, password_hash FROM admin_users WHERE username = ? LIMIT 1');
     $staffCheck->execute(['rajvee@gmail.com']);
-    if (!$staffCheck->fetch()) {
+    $staffRow = $staffCheck->fetch();
+    if (!$staffRow) {
         $staffStmt = $pdo->prepare("INSERT INTO admin_users (username, password_hash, full_name, role) VALUES (?, ?, ?, 'staff')");
-        $staffStmt->execute(['rajvee@gmail.com', '$2y$10$PTrIrIvfDOKNn.uDuDXShumMm1HCAzuMK1R2piEgZtNUgFSpezFq6', 'Rajvee Staff']);
+        $staffStmt->execute(['rajvee@gmail.com', $staffHash, 'Rajvee Staff']);
+    } elseif ($staffRow['password_hash'] === '$2y$10$PTrIrIvfDOKNn.uDuDXShumMm1HCAzuMK1R2piEgZtNUgFSpezFq6') {
+        $updStaff = $pdo->prepare("UPDATE admin_users SET password_hash = ?, role = 'staff' WHERE id = ?");
+        $updStaff->execute([$staffHash, (int)$staffRow['id']]);
     }
 
     if ($method === 'GET') {
