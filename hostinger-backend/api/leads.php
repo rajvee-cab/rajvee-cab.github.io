@@ -214,13 +214,17 @@ try {
 
         // Update existing AI Chat session lead in-place when customer later shares phone/details
         if ($source === 'AI Chat' && $chatSessionId !== '') {
-            $findStmt = $pdo->prepare('SELECT id, contact_no FROM leads WHERE chat_session_id = ? AND deleted_at IS NULL LIMIT 1');
+            $findStmt = $pdo->prepare('SELECT id, contact_no, notes FROM leads WHERE chat_session_id = ? AND deleted_at IS NULL LIMIT 1');
             $findStmt->execute([$chatSessionId]);
             $existing = $findStmt->fetch();
             if ($existing) {
                 $existingId = (int)$existing['id'];
                 $newPhone = $lead['contact_no'];
-                $hadNoPhone = in_array($existing['contact_no'], ['', 'AI Chat Inquiry', 'WhatsApp Lead'], true);
+                $hasValidNewPhone = !in_array($newPhone, ['', 'AI Chat Inquiry', 'WhatsApp Lead'], true);
+                $hadNoPhone = in_array((string)($existing['contact_no'] ?? ''), ['', 'AI Chat Inquiry', 'WhatsApp Lead'], true);
+                $finalPhone = $hasValidNewPhone ? $newPhone : (string)($existing['contact_no'] ?? 'AI Chat Inquiry');
+                $finalNotes = $lead['notes'] !== '' ? $lead['notes'] : (string)($existing['notes'] ?? '');
+
                 $updStmt = $pdo->prepare(
                     'UPDATE leads SET
                         trip_type = ?,
@@ -228,8 +232,8 @@ try {
                         pickup = ?,
                         drop_location = ?,
                         travel_date = ?,
-                        contact_no = CASE WHEN ? NOT IN (\'\', \'AI Chat Inquiry\', \'WhatsApp Lead\') THEN ? ELSE contact_no END,
-                        notes = CASE WHEN ? <> \'\' THEN ? ELSE notes END
+                        contact_no = ?,
+                        notes = ?
                      WHERE id = ?'
                 );
                 $updStmt->execute([
@@ -238,13 +242,11 @@ try {
                     $lead['pickup'],
                     $lead['drop_location'],
                     $lead['travel_date'],
-                    $newPhone,
-                    $newPhone,
-                    $lead['notes'],
-                    $lead['notes'],
+                    $finalPhone,
+                    $finalNotes,
                     $existingId,
                 ]);
-                if ($hadNoPhone && !in_array($newPhone, ['', 'AI Chat Inquiry', 'WhatsApp Lead'], true)) {
+                if ($hadNoPhone && $hasValidNewPhone) {
                     sendLeadWebPushNotification($pdo, $lead, $existingId);
                     notifyNewLead($lead);
                 }
