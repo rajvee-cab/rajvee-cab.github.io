@@ -174,32 +174,37 @@ export default function AiCabAssistant() {
       const ext = json.extracted || {};
       let autoSaved = false;
 
-      if (ext.phone && ext.phone.length >= 10 && ext.pickup && ext.drop) {
-        const cleanPhone = ext.phone.slice(-10);
-        const dedupKey = `${cleanPhone}|${ext.pickup}|${ext.drop}`;
+      if (ext.pickup && ext.drop) {
+        const cleanPhone = ext.phone && ext.phone.length >= 10 ? ext.phone.slice(-10) : '';
+        const dedupKey = `${cleanPhone || 'nophone'}|${ext.pickup}|${ext.drop}|${ext.travelDate || ''}`;
         if (!savedLeadKeysRef.current.has(dedupKey)) {
           savedLeadKeysRef.current.add(dedupKey);
-          try {
-            localStorage.setItem('rajvee_user_phone', cleanPhone);
-          } catch (_) {}
+          if (cleanPhone) {
+            try {
+              localStorage.setItem('rajvee_user_phone', cleanPhone);
+            } catch (_) {}
+          }
           recordLeadToGoogleSheet({
             leadSource: 'AI Chat',
+            chatSessionId: sessionId,
             tripType: ext.tripType || 'One Way',
             carType: ext.carType || 'Swift Dzire (Sedan)',
             pickup: ext.pickup,
             drop: ext.drop,
             date: ext.travelDate || 'Immediate / Today',
-            contactNo: cleanPhone,
+            contactNo: cleanPhone || 'AI Chat Inquiry',
             notes: ext.estimatedFare ? `Via Rajvee Chat (Est: ${ext.estimatedFare})` : 'Via Rajvee Chat',
-            pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+            pageUrl,
           });
-          trackLeadSubmission({
-            tripType: ext.tripType || 'Chat Inquiry',
-            carType: ext.carType || 'Swift Dzire',
-            pickup: ext.pickup,
-            drop: ext.drop,
-          });
-          autoSaved = true;
+          if (cleanPhone) {
+            trackLeadSubmission({
+              tripType: ext.tripType || 'AI Chat Lead',
+              carType: ext.carType || 'Swift Dzire',
+              pickup: ext.pickup,
+              drop: ext.drop,
+            });
+            autoSaved = true;
+          }
         }
       }
 

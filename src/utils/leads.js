@@ -40,6 +40,21 @@ function saveLocalPreviewLead(enrichedPayload) {
     if (host === 'localhost' || host === '127.0.0.1' || window.location.protocol === 'file:') {
       const raw = window.localStorage.getItem(LOCAL_LEADS_STORAGE_KEY);
       const list = raw ? JSON.parse(raw) : [];
+      if (enrichedPayload.chatSessionId) {
+        const idx = list.findIndex((item) => item && item.chatSessionId === enrichedPayload.chatSessionId && !item.deleted_at);
+        if (idx !== -1) {
+          const prev = list[idx];
+          const hasNewPhone = enrichedPayload.contactNo && enrichedPayload.contactNo !== 'AI Chat Inquiry' && enrichedPayload.contactNo !== 'WhatsApp Lead';
+          list[idx] = {
+            ...prev,
+            ...enrichedPayload,
+            contactNo: hasNewPhone ? enrichedPayload.contactNo : (prev.contactNo || enrichedPayload.contactNo),
+            notes: enrichedPayload.notes || prev.notes || '',
+          };
+          window.localStorage.setItem(LOCAL_LEADS_STORAGE_KEY, JSON.stringify(list.slice(0, 200)));
+          return;
+        }
+      }
       list.unshift({
         id: Date.now(),
         status: 'New',
@@ -98,6 +113,7 @@ export function recordLeadToGoogleSheet(payload = {}) {
       userLat: payload.userLat || (geo && geo.lat) || '',
       userLng: payload.userLng || (geo && geo.lng) || '',
       userLocation: payload.userLocation || (geo && geo.locationLabel) || '',
+      chatSessionId: payload.chatSessionId || '',
     };
 
     const data = JSON.stringify(enrichedPayload);

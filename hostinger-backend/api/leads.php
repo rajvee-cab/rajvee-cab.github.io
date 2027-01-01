@@ -19,6 +19,7 @@ function ensureLeadsColumns(PDO $pdo): void {
         'user_location' => "ALTER TABLE leads ADD COLUMN user_location VARCHAR(180) NOT NULL DEFAULT ''",
         'user_lat' => "ALTER TABLE leads ADD COLUMN user_lat VARCHAR(30) NOT NULL DEFAULT ''",
         'user_lng' => "ALTER TABLE leads ADD COLUMN user_lng VARCHAR(30) NOT NULL DEFAULT ''",
+        'chat_session_id' => "ALTER TABLE leads ADD COLUMN chat_session_id VARCHAR(64) NOT NULL DEFAULT ''",
     ];
 
     foreach ($migrations as $col => $ddl) {
@@ -190,6 +191,7 @@ try {
         $cleanLng = is_numeric($rawLng) ? mb_substr(number_format((float)$rawLng, 5, '.', ''), 0, 30) : '';
         $clientLoc = trim((string)($in['userLocation'] ?? ''));
         $resolvedLoc = resolveUserLocationLabel($clientLoc, $cleanLat, $cleanLng, $clientIp);
+        $chatSessionId = mb_substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string)($in['chatSessionId'] ?? '')), 0, 64);
 
         $lead = [
             'lead_source' => $source,
@@ -205,16 +207,57 @@ try {
             'user_location' => $resolvedLoc,
             'user_lat' => $cleanLat,
             'user_lng' => $cleanLng,
+            'chat_session_id' => $chatSessionId,
             'notes' => mb_substr(trim((string)($in['notes'] ?? '')), 0, 500),
             'ip_hash' => $ipKey,
         ];
+
+        // Update existing AI Chat session lead in-place when customer later shares phone/details
+        if ($source === 'AI Chat' && $chatSessionId !== '') {
+            $findStmt = $pdo->prepare('SELECT id, contact_no FROM leads WHERE chat_session_id = ? AND deleted_at IS NULL LIMIT 1');
+            $findStmt->execute([$chatSessionId]);
+            $existing = $findStmt->fetch();
+            if ($existing) {
+                $existingId = (int)$existing['id'];
+                $newPhone = $lead['contact_no'];
+                $hadNoPhone = in_array($existing['contact_no'], ['', 'AI Chat Inquiry', 'WhatsApp Lead'], true);
+                $updStmt = $pdo->prepare(
+                    'UPDATE leads SET
+                        trip_type = ?,
+                        car_type = ?,
+                        pickup = ?,
+                        drop_location = ?,
+                        travel_date = ?,
+                        contact_no = CASE WHEN ? NOT IN (\'\', \'AI Chat Inquiry\', \'WhatsApp Lead\') THEN ? ELSE contact_no END,
+                        notes = CASE WHEN ? <> \'\' THEN ? ELSE notes END
+                     WHERE id = ?'
+                );
+                $updStmt->execute([
+                    $lead['trip_type'],
+                    $lead['car_type'],
+                    $lead['pickup'],
+                    $lead['drop_location'],
+                    $lead['travel_date'],
+                    $newPhone,
+                    $newPhone,
+                    $lead['notes'],
+                    $lead['notes'],
+                    $existingId,
+                ]);
+                if ($hadNoPhone && !in_array($newPhone, ['', 'AI Chat Inquiry', 'WhatsApp Lead'], true)) {
+                    sendLeadWebPushNotification($pdo, $lead, $existingId);
+                    notifyNewLead($lead);
+                }
+                sendJson(['ok' => true, 'id' => $existingId, 'updated' => true, 'userLocation' => $lead['user_location']], 200);
+            }
+        }
 
         $stmt = $pdo->prepare(
             'INSERT INTO leads (
                 lead_source, trip_type, car_type, pickup, drop_location,
                 travel_date, contact_no, notes, page_url, utm_source, client_timestamp,
-                user_location, user_lat, user_lng, ip_hash
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                user_location, user_lat, user_lng, chat_session_id, ip_hash
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
         );
         $stmt->execute([
             $lead['lead_source'],
@@ -231,6 +274,7 @@ try {
             $lead['user_location'],
             $lead['user_lat'],
             $lead['user_lng'],
+            $lead['chat_session_id'],
             $lead['ip_hash'],
         ]);
 
