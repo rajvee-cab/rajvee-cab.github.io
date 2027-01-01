@@ -11,6 +11,13 @@ import { trackLeadSubmission, trackWhatsAppClick, trackCallClick } from '@/utils
 
 const CHAT_LOGS_STORAGE_KEY = 'rajvee_local_chat_logs';
 const CHAT_SID_STORAGE_KEY = 'rajvee_chat_sid_v1';
+const CHAT_TEASER_DISMISSED_KEY = 'rajvee_teaser_dismissed_v1';
+const TEASER_PREFIX = 'Hi! 👋 I am ';
+const TEASER_NAME = 'Rajvee';
+const TEASER_SUFFIX = ' from Rajvee Cab. How can I help you?';
+const TEASER_CHARS = Array.from(`${TEASER_PREFIX}${TEASER_NAME}${TEASER_SUFFIX}`);
+const TEASER_PREFIX_LEN = Array.from(TEASER_PREFIX).length;
+const TEASER_NAME_END = TEASER_PREFIX_LEN + Array.from(TEASER_NAME).length;
 
 function getChatSessionId() {
   if (typeof window === 'undefined') return 'chat_' + Date.now();
@@ -86,7 +93,9 @@ const LANG_CONFIG = {
 
 export default function AiCabAssistant() {
   const [isOpen, setIsOpen] = useState(false);
-  const [showTeaser, setShowTeaser] = useState(true);
+  const [showTeaser, setShowTeaser] = useState(false);
+  const [teaserPhase, setTeaserPhase] = useState('idle'); // 'idle' | 'typing' | 'writing' | 'done'
+  const [typedCount, setTypedCount] = useState(0);
   const [selectedLang, setSelectedLang] = useState('');
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -100,6 +109,51 @@ export default function AiCabAssistant() {
 
   const savedLeadKeysRef = useRef(new Set());
   const scrollEndRef = useRef(null);
+
+  const dismissTeaser = () => {
+    setShowTeaser(false);
+    try {
+      window.sessionStorage.setItem(CHAT_TEASER_DISMISSED_KEY, '1');
+    } catch (_) {}
+  };
+
+  useEffect(() => {
+    if (isOpen || typeof window === 'undefined') return undefined;
+    try {
+      if (window.sessionStorage.getItem(CHAT_TEASER_DISMISSED_KEY) === '1') {
+        return undefined;
+      }
+    } catch (_) {}
+
+    let writeTimer = null;
+    let intervalId = null;
+
+    const popTimer = window.setTimeout(() => {
+      setShowTeaser(true);
+      setTeaserPhase('typing');
+      setTypedCount(0);
+
+      writeTimer = window.setTimeout(() => {
+        setTeaserPhase('writing');
+        let idx = 0;
+        intervalId = window.setInterval(() => {
+          idx += 1;
+          setTypedCount(idx);
+          if (idx >= TEASER_CHARS.length) {
+            window.clearInterval(intervalId);
+            intervalId = null;
+            setTeaserPhase('done');
+          }
+        }, 24);
+      }, 750);
+    }, 1800);
+
+    return () => {
+      window.clearTimeout(popTimer);
+      if (writeTimer) window.clearTimeout(writeTimer);
+      if (intervalId) window.clearInterval(intervalId);
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (isOpen && scrollEndRef.current) {
@@ -255,42 +309,69 @@ export default function AiCabAssistant() {
   return (
     <>
       {!isOpen && (
-        <div className="fixed bottom-[76px] right-3 md:bottom-6 md:right-6 z-40 flex flex-col items-end gap-2 max-w-[calc(100vw-24px)]">
+        <div className="fixed bottom-[76px] right-3 md:bottom-6 md:right-6 z-40 flex flex-col items-end gap-2.5 max-w-[calc(100vw-24px)]">
           {showTeaser && (
-            <div className="bg-white text-slate-900 border border-slate-200 rounded-2xl rounded-br-sm shadow-xl px-3 py-2 flex items-center gap-2 max-w-[260px]">
+            <div className="rajvee-teaser-pop relative bg-slate-950/95 backdrop-blur-md text-white border-2 border-amber-400/85 rounded-2xl rounded-br-sm shadow-[0_14px_34px_-6px_rgba(2,6,23,0.7),0_0_20px_rgba(245,158,11,0.22)] px-3.5 py-2.5 flex items-start gap-2.5 max-w-[272px]">
               <button
                 type="button"
                 onClick={() => {
-                  setShowTeaser(false);
+                  dismissTeaser();
                   setIsOpen(true);
                 }}
-                className="text-left text-[11px] font-bold leading-snug text-slate-800 hover:text-amber-700 cursor-pointer"
+                className="text-left text-[11.5px] font-semibold leading-snug text-slate-100 hover:text-amber-200 cursor-pointer flex-1 min-w-0"
               >
-                Hi! 👋 I am <span className="font-black">Rajvee</span> from Rajvee Cab. How can I help you?
+                {teaserPhase === 'typing' ? (
+                  <span className="inline-flex items-center gap-1.5 py-0.5 text-amber-300 font-bold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 rajvee-typing-dot" style={{ animationDelay: '0ms' }} />
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 rajvee-typing-dot" style={{ animationDelay: '150ms' }} />
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 rajvee-typing-dot" style={{ animationDelay: '300ms' }} />
+                    <span className="ml-1 text-[11px] text-slate-300 font-medium">Rajvee is typing...</span>
+                  </span>
+                ) : (
+                  <span>
+                    {TEASER_CHARS.slice(0, Math.min(typedCount, TEASER_PREFIX_LEN)).join('')}
+                    {typedCount > TEASER_PREFIX_LEN && (
+                      <span className="font-black text-amber-400">
+                        {TEASER_CHARS.slice(TEASER_PREFIX_LEN, Math.min(typedCount, TEASER_NAME_END)).join('')}
+                      </span>
+                    )}
+                    {typedCount > TEASER_NAME_END && TEASER_CHARS.slice(TEASER_NAME_END, typedCount).join('')}
+                    {teaserPhase === 'writing' && (
+                      <span className="inline-block w-0.5 h-3.5 bg-amber-400 align-middle ml-0.5 rajvee-caret" />
+                    )}
+                  </span>
+                )}
               </button>
               <button
                 type="button"
-                onClick={() => setShowTeaser(false)}
+                onClick={dismissTeaser}
                 aria-label="Dismiss greeting"
-                className="text-slate-400 hover:text-slate-700 text-xs font-bold px-1 shrink-0 cursor-pointer"
+                className="text-slate-400 hover:text-amber-300 text-xs font-bold px-1 -mr-1 shrink-0 cursor-pointer leading-none"
               >
                 &times;
               </button>
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-[7px] right-5 w-3 h-3 bg-slate-950 border-r-2 border-b-2 border-amber-400/85 rotate-45"
+              />
             </div>
           )}
 
           <button
             type="button"
             onClick={() => {
-              setShowTeaser(false);
+              dismissTeaser();
               setIsOpen(true);
             }}
             aria-label="Chat with Rajvee"
-            className="flex items-center gap-2 rounded-full bg-slate-950 hover:bg-slate-900 text-white border border-amber-400/50 pl-2 pr-4 py-2 shadow-2xl transition active:scale-95 cursor-pointer"
+            className="rajvee-btn-glow flex items-center gap-2 rounded-full bg-slate-950 hover:bg-slate-900 text-white border-2 border-amber-400/80 pl-2 pr-4 py-2 transition active:scale-95 cursor-pointer"
           >
             <span className="relative w-7 h-7 rounded-full bg-amber-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">
               R
-              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-slate-950" />
+              <span className="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 border-2 border-slate-950" />
+              </span>
             </span>
             <span className="text-xs font-extrabold tracking-wide whitespace-nowrap">Chat with Rajvee</span>
           </button>
