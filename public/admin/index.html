@@ -969,16 +969,78 @@ email: '${email}',`;
         return 'bg-blue-100 text-blue-800';
       }
 
+      const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      function to12HourTime(hh, mm) {
+        const h = parseInt(hh, 10);
+        if (Number.isNaN(h) || h < 0 || h > 23) return '';
+        const period = h >= 12 ? 'PM' : 'AM';
+        const h12 = h % 12 || 12;
+        return `${String(h12).padStart(2, '0')}:${mm} ${period}`;
+      }
+
+      function formatDateHuman(rawVal) {
+        const text = String(rawVal || '').trim();
+        if (!text) return 'Immediate / Today';
+        return text
+          .replace(/(\d{4})-(\d{2})-(\d{2})/g, (_, y, m, d) => {
+            const mi = parseInt(m, 10) - 1;
+            const di = parseInt(d, 10);
+            if (mi < 0 || mi > 11 || Number.isNaN(di)) return `${y}-${m}-${d}`;
+            return `${di} ${SHORT_MONTHS[mi]} ${y}`;
+          })
+          .replace(/\b(\d{1,2}):(\d{2})(?::\d{2})?\b(?!\s*[AaPp][Mm])/g, (full, hh, mm) => {
+            const t12 = to12HourTime(hh, mm);
+            return t12 || full;
+          });
+      }
+
+      function formatDateTimeAmPm(rawVal) {
+        const text = String(rawVal || '').trim();
+        if (!text) return '';
+
+        // 1. MySQL format: YYYY-MM-DD HH:MM(:SS)
+        const mysqlMatch = /^(\d{4})-(\d{2})-(\d{2})[T\s](\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(text);
+        if (mysqlMatch) {
+          const [, y, m, d, hh, mm] = mysqlMatch;
+          const mi = parseInt(m, 10) - 1;
+          const di = parseInt(d, 10);
+          const monthName = SHORT_MONTHS[mi] || m;
+          const t12 = to12HourTime(hh, mm);
+          return `${di} ${monthName} ${y}, ${t12}`;
+        }
+
+        // 2. Date-only YYYY-MM-DD
+        const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+        if (dateOnly) {
+          return formatDateHuman(text);
+        }
+
+        // 3. Locale DD/MM/YYYY, HH:MM:SS am/pm
+        const locMatch = /^(\d{1,2})\/(\d{1,2})\/(\d{4}),?\s+(\d{1,2}):(\d{2})(?::\d{2})?\s*([AaPp][Mm])?/.exec(text);
+        if (locMatch) {
+          const [, d, m, y, hh, mm, ap] = locMatch;
+          const mi = parseInt(m, 10) - 1;
+          const monthName = SHORT_MONTHS[mi] || m;
+          if (ap) {
+            return `${parseInt(d, 10)} ${monthName} ${y}, ${String(parseInt(hh, 10)).padStart(2, '0')}:${mm} ${ap.toUpperCase()}`;
+          }
+          return `${parseInt(d, 10)} ${monthName} ${y}, ${to12HourTime(hh, mm)}`;
+        }
+
+        return formatDateHuman(text);
+      }
+
       function buildWhatsAppShareUrl(row) {
         const id = row.id || '-';
         const src = row.lead_source || row.leadSource || 'Form';
         const status = row.status || 'New';
-        const dt = row.created_at || row.timestamp || '';
+        const dt = formatDateTimeAmPm(row.created_at || row.timestamp || '');
         const pickup = row.pickup || 'Rajkot';
         const drop = row.drop_location || row.drop || 'Ahmedabad';
         const car = row.car_type || row.carType || '';
         const trip = row.trip_type || row.tripType || '';
-        const travelDate = row.travel_date || row.travelDate || row.date || 'Immediate / Today';
+        const travelDate = formatDateHuman(row.travel_date || row.travelDate || row.date || 'Immediate / Today');
         const phone = row.contact_no || row.contactNo || 'WhatsApp Lead';
         const fare = row.quoted_fare || row.quotedFare || '';
         const drvName = row.driver_name || row.driverName || '';
@@ -988,27 +1050,29 @@ email: '${email}',`;
         const lat = row.user_lat || row.userLat || '';
         const lng = row.user_lng || row.userLng || '';
         const page = (row.page_url || row.pageUrl || '').replace(/^https?:\/\/[^/]+/, '') || '/';
+        const cleanSlug = page === '/' ? 'Home Page' : page.replace(/^\/+|\/+$/g, '');
         const utm = row.utm_source || row.utmSource || 'direct';
 
         const lines = [
           '🚕 *RAJVEE CAB — BOOKING DETAILS*',
-          '━━━━━━━━━━━━━━━━━━',
-          `🆔 *Lead ID:* #${id}`,
-          `📌 *Source:* ${src} | *Status:* ${status}`,
+          '──────────────',
+          `🆔 *Lead:* #${id} | *${src}* (${status})`,
         ];
-        if (dt) lines.push(`🕒 *Inquiry Time:* ${dt}`);
+        if (dt) lines.push(`🕒 *Time:* ${dt}`);
         lines.push('');
-        lines.push(`📍 *Route:* ${pickup} ➔ ${drop}`);
-        lines.push(`🚗 *Vehicle:* ${car}${trip ? ' • ' + trip : ''}`);
-        lines.push(`📅 *Travel Date & Time:* ${travelDate}`);
-        lines.push(`📞 *Customer Phone:* ${phone}`);
-        if (userLoc) lines.push(`📌 *User Location:* ${userLoc}`);
-        if (lat && lng) lines.push(`🗺️ *Customer GPS Pin:* https://www.google.com/maps?q=${lat},${lng}`);
-        if (fare && fare !== '-') lines.push(`💰 *Quoted Fare:* ${fare}`);
+        lines.push(`📍 *Pickup:* ${pickup}`);
+        lines.push(`🏁 *Drop:* ${drop}`);
+        if (car) lines.push(`🚗 *Car:* ${car}`);
+        if (trip) lines.push(`🧭 *Trip:* ${trip}`);
+        lines.push(`📅 *Travel Date:* ${travelDate}`);
+        lines.push(`📞 *Phone:* ${phone}`);
+        if (userLoc) lines.push(`📌 *User City:* ${userLoc}`);
+        if (lat && lng) lines.push(`🗺️ *GPS Pin:* https://www.google.com/maps?q=${lat},${lng}`);
+        if (fare && fare !== '-') lines.push(`💰 *Fare:* ${fare}`);
         if (drvName) lines.push(`🧑‍✈️ *Driver:* ${drvName}${drvPhone ? ' (' + drvPhone + ')' : ''}`);
         if (notes) lines.push(`📝 *Notes:* ${notes}`);
-        lines.push(`🌐 *Page:* ${page} (${utm})`);
-        lines.push('━━━━━━━━━━━━━━━━━━');
+        lines.push(`🌐 *Source:* ${utm} (${cleanSlug})`);
+        lines.push('──────────────');
 
         return `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
       }
@@ -1031,7 +1095,7 @@ email: '${email}',`;
           const phone = row.contact_no || row.contactNo || 'WhatsApp Lead';
           const car = row.car_type || row.carType || '';
           const trip = row.trip_type || row.tripType || '';
-          const travelDate = row.travel_date || row.travelDate || row.date || 'Immediate / Today';
+          const travelDate = formatDateHuman(row.travel_date || row.travelDate || row.date || 'Immediate / Today');
           const status = row.status || 'New';
           const fare = row.quoted_fare || row.quotedFare || '-';
           const drvName = row.driver_name || row.driverName || '';
@@ -1042,7 +1106,7 @@ email: '${email}',`;
           const mapPinUrl = (userLat && userLng) ? `https://www.google.com/maps?q=${encodeURIComponent(userLat + ',' + userLng)}` : '';
           const page = (row.page_url || row.pageUrl || '').replace(/^https?:\/\/[^/]+/, '') || '/';
           const utm = row.utm_source || row.utmSource || 'direct';
-          const dt = row.created_at || row.timestamp || '';
+          const dt = formatDateTimeAmPm(row.created_at || row.timestamp || '');
           const shareWaUrl = buildWhatsAppShareUrl(row);
 
           const srcBadgeCls = src === 'WhatsApp' ? 'bg-emerald-100 text-emerald-800' : src === 'Call' ? 'bg-purple-100 text-purple-800' : 'bg-amber-100 text-amber-900';
@@ -1056,9 +1120,9 @@ email: '${email}',`;
           card.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3';
           card.innerHTML = `
             <div class="flex items-start justify-between gap-2">
-              <div>
+              <div class="min-w-0">
                 <span class="inline-block px-2 py-0.5 rounded font-extrabold text-[10px] ${srcBadgeCls}">${escHtml(src)}</span>
-                <span class="text-[11px] text-slate-500 ml-1.5">${escHtml(dt)}</span>
+                <span class="text-[11px] font-medium text-slate-600 ml-1.5">${escHtml(dt)}</span>
               </div>
               <div class="text-right shrink-0">
                 <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass(status)}">${escHtml(status)}</span>
@@ -1067,11 +1131,13 @@ email: '${email}',`;
               </div>
             </div>
 
-            <div>
-              <div class="text-sm font-black text-slate-900 leading-snug">${escHtml(pickup)} &rarr; ${escHtml(drop)}</div>
-              <div class="text-xs text-slate-500 mt-0.5">${escHtml(car)}${trip ? ' &bull; ' + escHtml(trip) : ''}</div>
-              <div class="mt-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200/70 text-[11px] font-bold">
-                Travel: ${escHtml(travelDate)}
+            <div class="space-y-1">
+              <div class="text-[15px] font-black text-slate-900 leading-snug">${escHtml(pickup)} &rarr; ${escHtml(drop)}</div>
+              <div class="text-xs font-medium text-slate-600">${escHtml(car)}${trip ? ' &bull; ' + escHtml(trip) : ''}</div>
+              <div class="pt-1">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-900 border border-indigo-200/80 text-xs font-extrabold">
+                  Travel: ${escHtml(travelDate)}
+                </span>
               </div>
             </div>
 
@@ -1088,19 +1154,19 @@ email: '${email}',`;
               ` : ''}
             </div>
 
-            <div class="bg-slate-50 rounded-xl p-2.5 text-[11px] space-y-1 text-slate-600">
-              <div class="flex items-center justify-between gap-2">
+            <div class="bg-slate-50 rounded-xl p-3 text-xs space-y-1.5 text-slate-700 leading-relaxed">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span><strong>Driver:</strong> ${drvName ? escHtml(drvName) : '<span class="text-slate-400">Unassigned</span>'}</span>
-                <span class="px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-700 font-bold text-[10px]">${escHtml(utm)}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-200/80 text-slate-800 font-bold text-[10px]">${escHtml(utm)}</span>
               </div>
               ${userLoc ? `
-                <div class="text-slate-700 flex items-center justify-between gap-2 flex-wrap">
+                <div class="text-slate-800 flex items-center justify-between gap-2 flex-wrap">
                   <span><strong>User Location:</strong> 📍 ${escHtml(userLoc)}</span>
-                  ${mapPinUrl ? `<a href="${mapPinUrl}" target="_blank" rel="noopener" class="text-[10px] font-extrabold text-blue-600 underline">Open GPS Map</a>` : ''}
+                  ${mapPinUrl ? `<a href="${mapPinUrl}" target="_blank" rel="noopener" class="text-[11px] font-extrabold text-blue-600 underline">Open GPS Map</a>` : ''}
                 </div>
               ` : ''}
-              <div class="text-slate-500 break-all"><strong>Page:</strong> ${escHtml(page)}</div>
-              ${notes ? `<div class="text-slate-700"><strong>Notes:</strong> ${escHtml(notes)}</div>` : ''}
+              <div class="text-slate-600 break-words"><strong>Page:</strong> ${escHtml(page)}</div>
+              ${notes ? `<div class="text-slate-800"><strong>Notes:</strong> ${escHtml(notes)}</div>` : ''}
             </div>
 
             <div class="grid grid-cols-3 gap-2 pt-1">
@@ -1119,7 +1185,7 @@ email: '${email}',`;
           tr.innerHTML = `
             <td class="p-3.5 align-top">
               <span class="inline-block px-2 py-0.5 rounded font-extrabold text-[10px] ${srcBadgeCls}">${escHtml(src)}</span>
-              <div class="text-[11px] text-slate-500 mt-1">${escHtml(dt)}</div>
+              <div class="text-[11px] text-slate-600 font-medium mt-1 whitespace-nowrap">${escHtml(dt)}</div>
             </td>
             <td class="p-3.5 align-top">
               <div class="font-extrabold text-slate-900">${escHtml(pickup)} &rarr; ${escHtml(drop)}</div>

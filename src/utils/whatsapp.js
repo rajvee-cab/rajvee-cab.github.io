@@ -25,11 +25,24 @@ export function formatPickupTime12h(rawTime) {
   return `${String(hours).padStart(2, '0')}:${minutes} ${period}`;
 }
 
+const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export function formatReadableDate(rawDate) {
+  const clean = String(rawDate || '').trim();
+  if (!clean) return '';
+  return clean.replace(/(\d{4})-(\d{2})-(\d{2})/g, (_, y, m, d) => {
+    const mi = parseInt(m, 10) - 1;
+    const di = parseInt(d, 10);
+    if (mi < 0 || mi > 11 || Number.isNaN(di)) return `${y}-${m}-${d}`;
+    return `${di} ${SHORT_MONTHS[mi]} ${y}`;
+  });
+}
+
 /**
  * Combines travel date and pickup time into one clean string for Sheets, MySQL, and Admin display.
  */
 export function combineDateAndTime(date, time) {
-  const cleanDate = String(date || '').trim();
+  const cleanDate = formatReadableDate(date);
   const formattedTime = formatPickupTime12h(time);
   if (cleanDate && formattedTime) return `${cleanDate} • ${formattedTime}`;
   if (formattedTime) return `Today • ${formattedTime}`;
@@ -46,6 +59,7 @@ export function formatWhatsAppBooking({
   time = '',
   phone = '',
 }) {
+  const formattedDate = formatReadableDate(date) || 'Immediate / Today';
   const formattedTime = formatPickupTime12h(time);
   const parts = [
     '🚕 *RAJVEE CAB - CAB BOOKING INQUIRY*',
@@ -54,7 +68,7 @@ export function formatWhatsAppBooking({
     `🏁 *Drop:* ${drop}`,
     `🚗 *Vehicle:* ${carType}`,
     `🧭 *Trip Type:* ${tripType}`,
-    `📅 *Date:* ${date || 'Immediate / Today'}`,
+    `📅 *Date:* ${formattedDate}`,
   ];
 
   if (formattedTime) {
