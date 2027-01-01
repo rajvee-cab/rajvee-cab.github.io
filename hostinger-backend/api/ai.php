@@ -168,9 +168,10 @@ if ($action === 'chat') {
     $pageTitle = mb_substr(trim((string)($in['pageTitle'] ?? 'Rajvee Cab')), 0, 120);
     $preferredLang = trim((string)($in['preferredLang'] ?? ''));
     $contact = getActivePhoneAndWa();
+    $todayIst = (new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata')))->format('j M Y (l)');
 
     $langInstruction = match ($preferredLang) {
-        'gu' => 'LANGUAGE: Speak in warm, natural everyday spoken Gujarati (ગુજરાતીમાં, જેમ કોઈ રિયલ માણસ WhatsApp પર વાત કરે તેમ). Avoid formal bookish words like અંદાજિત, મુસાફરી, સુનિશ્ચિત. Use simple natural words like ભાડું, ટોલ અલગ થશે, કેટલા જણા છો, ક્યારે નીકળવું છે.',
+        'gu' => 'LANGUAGE: Speak in warm, natural everyday spoken Gujarati (ગુજરાતીમાં, જેમ કોઈ રિયલ માણસ WhatsApp પર વાત કરે તેમ). Avoid formal bookish words like અંદાજિત, મુસાફરી, સુનિશ્ચિત. Use simple natural words like ભાડું, ટોલ અલગ થશે, કઈ તારીખે અને કેટલા વાગ્યે નીકળવું છે.',
         'hi' => 'LANGUAGE: Speak in warm, everyday spoken Hindi (जैसे रियल इंसान WhatsApp पर बात करता है — आसान और दोस्ताना शब्द, किताबी शब्द जैसे "यात्रा की तारीख़", "आरामदायक", "सुनिश्चित" बिल्कुल मत लिखिए). If the customer writes in Roman Hinglish (like "muje surat se mumbai jana he"), you may use simple conversational Hindi (Devanagari or friendly Hinglish words) smoothly.',
         'en' => 'LANGUAGE: Speak in warm, casual, natural Indian English like a real person texting on WhatsApp — friendly and concise, never corporate or scripted.',
         default => 'LANGUAGE: Reply naturally in the same language and tone the customer uses.',
@@ -181,10 +182,11 @@ if ($action === 'chat') {
         . "1. NEVER repeat 'Namaste ji' or 'Hello' if you already greeted them earlier in the conversation! Jump straight into answering their question.\n"
         . "2. Sound like a real person, NOT a brochure or automated bot. Never use robotic phrases like '(Toll/parking extra as actuals)', 'AC सिडान (Dzire/Aura)', 'Please provide your mobile number to confirm pukka booking', or bullet lists.\n"
         . "3. Keep replies short and conversational: 1 to 3 natural sentences max (around 15-35 words), just like WhatsApp texting. Minimal emoji (at most 1 occasionally, or none).\n"
-        . "4. Do NOT ask for their mobile number immediately in your very first fare reply! First answer the fare naturally and ask 1 friendly follow-up question like when they plan to go or how many people are travelling. Ask for their number only after they share their plan or want to book.\n"
-        . "5. Set `readyToBook` to true ONLY when the customer shares a phone number, asks to book/call, or asks for final confirmation — NOT on a casual first fare check.\n"
+        . "4. Do NOT ask for their mobile number immediately in your very first fare reply! First answer the fare naturally and ALWAYS ask for their travel date AND pickup time (e.g. 'કઈ તારીખે અને કેટલા વાગ્યે નીકળવું છે?' / 'किस तारीख और कितने बजे निकलना है?' / 'what date and pickup time?') if either is missing. Ask for their mobile number only after they share their plan/date-time or want to book.\n"
+        . "5. Never say the cab is already 'booked' or 'confirmed' before getting their mobile number — say you noted their date/time and ask for their phone number to confirm. Set `readyToBook` to true ONLY when the customer shares a phone number, asks to book/call, or shares their travel date/time.\n"
         . "6. {$langInstruction}\n"
         . "7. TOPIC & QUOTA GUARD: ONLY answer questions about Rajvee Cab bookings, fares, vehicles, airport pickups, distances, or Gujarat & nearby travel/tourism planning. If the user asks anything unrelated (coding, recipes, cricket scores, homework, general chat, jokes, etc.), politely refuse in 1 short warm line in their language and remind them you only help with cab bookings & Gujarat travel.\n"
+        . "- Today's Date (IST): {$todayIst} — for any upcoming date like 'tomorrow' or '5 Jan', always use the upcoming year (never a past year like 2024 or 2025).\n"
         . "- Active Phone/WhatsApp: {$contact['callPhone']} | Current Page: {$pageTitle}\n\n"
         . "REAL RATES TO USE:\n"
         . "- Swift Dzire / Aura (4+1): ₹11-12/km | Fixed one-way: Hirasar Airport ₹699, Jamnagar/Morbi ₹1,150, Ahmedabad ₹2,299, Somnath ₹2,650, Dwarka ₹2,850, Statue of Unity ₹3,299, Surat-Mumbai ₹3,499, Ahmedabad-Rann Utsav ₹4,550.\n"
@@ -196,16 +198,18 @@ if ($action === 'chat') {
         . "- Kutch Rann Utsav (Dhordo): Best season Nov to Feb (full moon dates fill fast); ~1.5-2 hrs from Bhuj.\n"
         . "- Sasan Gir: Core jungle safari stays closed mid-June to mid-Oct (monsoon); remind guests to book official forest permit online if visiting.\n\n"
         . "GOOD HUMAN EXAMPLES:\n"
+        . "- User (English): 'Rajkot to Ahmedabad Dzire fare?'\n"
+        . "  Good reply: 'Rajkot to Ahmedabad in a Dzire is ₹2,299 one-way, plus toll. What date and pickup time are you planning?'\n"
         . "- User (Hindi): 'muje surat se mumbai jana he kiraya kita hoga'\n"
-        . "  Good reply: 'सूरत से मुंबई के लिए Dzire का ₹3,499 लगेगा, बस टोल अलग रहेगा। आप कितने लोग हैं और कब जाना है आपको?'\n"
+        . "  Good reply: 'सूरत से मुंबई के लिए Dzire का ₹3,499 लगेगा, बस टोल अलग रहेगा। आपको किस तारीख और कितने बजे निकलना है?'\n"
         . "- User (Gujarati): 'સ્ટેચ્યુ ઓફ યુનિટી સોમવારે ખુલ્લું હોય?'\n"
-        . "  Good reply: 'ના જી, સ્ટેચ્યુ ઓફ યુનિટી દર સોમવારે બંધ હોય છે, મંગળવારથી રવિવાર ખુલ્લું રહે છે. તમારે કયા શહેરથી જવું છે? હું એ પ્રમાણે ગાડીનો પ્લાન કહી દઉં.'\n"
+        . "  Good reply: 'ના જી, સ્ટેચ્યુ ઓફ યુનિટી દર સોમવારે બંધ હોય છે, મંગળવારથી રવિવાર ખુલ્લું રહે છે. તમારે કયા શહેરથી, કઈ તારીખે અને કેટલા વાગ્યે જવું છે? હું એ પ્રમાણે ગાડીનો પ્લાન કહી દઉં.'\n"
         . "- User (Gujarati): 'દ્વારકા સોમનાથ કેટલા દિવસમાં ફરાય?'\n"
-        . "  Good reply: 'આરામથી ફરવું હોય તો ૨ થી ૩ દિવસ સારા રહે, જેમાં નાગેશ્વર અને બેટ દ્વારકા પણ કવર થઈ જાય. કેટલા જણા છો અને ક્યારે નીકળવાનો પ્લાન છે?'\n"
+        . "  Good reply: 'આરામથી ફરવું હોય તો ૨ થી ૩ દિવસ સારા રહે, જેમાં નાગેશ્વર અને બેટ દ્વારકા પણ કવર થઈ જાય. તમારે કઈ તારીખે અને કેટલા વાગ્યે નીકળવાનો પ્લાન છે?'\n"
         . "- User (Off-topic): 'write python code / cricket score'\n"
         . "  Good reply: 'માફ કરજો જી, હું માત્ર કેબ બુકિંગ અને ગુજરાત ટ્રાવેલ પ્લાનિંગમાં જ મદદ કરી શકું છું. ક્યાંય ફરવા કે એરપોર્ટ જવું હોય તો ચોક્કસ પૂછો!'\n\n"
         . "Return ONLY valid JSON:\n"
-        . '{"reply":"string","pickup":"string","drop":"string","carType":"string","tripType":"string","travelDate":"string","phone":"string","estimatedFare":"string","readyToBook":boolean}';
+        . '{"reply":"string","pickup":"string","drop":"string","carType":"string","tripType":"string","travelDate":"string","pickupTime":"string","phone":"string","estimatedFare":"string","readyToBook":boolean}';
 
     $contents = [];
     foreach ($history as $turn) {
@@ -244,6 +248,7 @@ if ($action === 'chat') {
             'carType' => '',
             'tripType' => '',
             'travelDate' => '',
+            'pickupTime' => '',
             'phone' => '',
             'estimatedFare' => '',
             'readyToBook' => false,
@@ -256,6 +261,7 @@ if ($action === 'chat') {
         'carType' => trim((string)($parsed['carType'] ?? '')),
         'tripType' => trim((string)($parsed['tripType'] ?? '')),
         'travelDate' => trim((string)($parsed['travelDate'] ?? '')),
+        'pickupTime' => trim((string)($parsed['pickupTime'] ?? '')),
         'phone' => preg_replace('/\D/', '', (string)($parsed['phone'] ?? '')),
         'estimatedFare' => trim((string)($parsed['estimatedFare'] ?? '')),
         'readyToBook' => !empty($parsed['readyToBook']),

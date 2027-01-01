@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { X, Send, MessageCircle, Phone, CheckCircle2 } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { getActiveSiteSettings } from '@/utils/siteRuntime';
-import { formatWhatsAppBooking } from '@/utils/whatsapp';
+import { formatWhatsAppBooking, combineDateAndTime } from '@/utils/whatsapp';
 import { recordLeadToGoogleSheet } from '@/utils/leads';
 import { getCachedUserGeo } from '@/utils/geo';
 import { trackLeadSubmission, trackWhatsAppClick, trackCallClick } from '@/utils/analytics';
@@ -50,7 +50,7 @@ const LANG_CONFIG = {
   gu: {
     label: 'ગુજરાતી',
     greeting:
-      'હા જી, હું રાજવી બોલું છું 😊\nબોલો, તમારે ક્યાંથી ક્યાં જવું છે?',
+      'હા જી, હું રાજવી બોલું છું 😊\nબોલો, તમારે ક્યાંથી ક્યાં જવું છે, અને કઈ તારીખ અને કેટલા વાગ્યાનો પ્લાન છે?',
     typing: 'રાજવી ટાઈપ કરે છે...',
     placeholder: 'અહીં મેસેજ લખો...',
     savedMsg: 'વિગત નોંધી લીધી છે! હમણાં જ તમને કોલ/WhatsApp કરું છું.',
@@ -64,7 +64,7 @@ const LANG_CONFIG = {
   hi: {
     label: 'हिन्दी',
     greeting:
-      'हाँ जी, मैं राजवी बोल रही हूँ 😊\nबताइए, आपको कहाँ से कहाँ जाना है?',
+      'हाँ जी, मैं राजवी बोल रही हूँ 😊\nबताइए, आपको कहाँ से कहाँ जाना है, और किस तारीख व कितने बजे कैब चाहिए?',
     typing: 'राजवी टाइप कर रही हैं...',
     placeholder: 'यहाँ लिखें...',
     savedMsg: 'डिटेल्स नोट कर ली हैं! मैं अभी आपको कॉल/WhatsApp करती हूँ।',
@@ -78,7 +78,7 @@ const LANG_CONFIG = {
   en: {
     label: 'English',
     greeting:
-      "Hey! Rajvee here 😊\nTell me your pickup and drop city — where are you planning to go?",
+      "Hey! Rajvee here 😊\nTell me your pickup, drop city, date & pickup time — where are you planning to go?",
     typing: 'Rajvee is typing...',
     placeholder: 'Type your message...',
     savedMsg: 'Noted! I will call or WhatsApp you shortly.',
@@ -230,7 +230,8 @@ export default function AiCabAssistant() {
 
       if (ext.pickup && ext.drop) {
         const cleanPhone = ext.phone && ext.phone.length >= 10 ? ext.phone.slice(-10) : '';
-        const dedupKey = `${cleanPhone || 'nophone'}|${ext.pickup}|${ext.drop}|${ext.travelDate || ''}`;
+        const combinedDateTime = combineDateAndTime(ext.travelDate, ext.pickupTime);
+        const dedupKey = `${cleanPhone || 'nophone'}|${ext.pickup}|${ext.drop}|${combinedDateTime}`;
         if (!savedLeadKeysRef.current.has(dedupKey)) {
           savedLeadKeysRef.current.add(dedupKey);
           if (cleanPhone) {
@@ -245,7 +246,7 @@ export default function AiCabAssistant() {
             carType: ext.carType || 'Swift Dzire (Sedan)',
             pickup: ext.pickup,
             drop: ext.drop,
-            date: ext.travelDate || 'Immediate / Today',
+            date: combinedDateTime,
             contactNo: cleanPhone || 'AI Chat Inquiry',
             notes: ext.estimatedFare ? `Via Rajvee Chat (Est: ${ext.estimatedFare})` : 'Via Rajvee Chat',
             pageUrl,
@@ -263,7 +264,7 @@ export default function AiCabAssistant() {
       }
 
       const showActionCard = Boolean(autoSaved || ext.readyToBook);
-      const replyStr = json.reply || 'Please share your pickup, drop city, and date so I can check the fare.';
+      const replyStr = json.reply || 'Please share your pickup, drop city, date, and pickup time so I can check the fare.';
 
       saveLocalChatLog({
         session_id: sessionId,
@@ -470,6 +471,7 @@ export default function AiCabAssistant() {
                           pickup: msg.extracted.pickup || 'Rajkot',
                           drop: msg.extracted.drop || 'Ahmedabad',
                           date: msg.extracted.travelDate || 'Immediate / Today',
+                          time: msg.extracted.pickupTime || '',
                           phone: msg.extracted.phone || '',
                         })}
                         onClick={() => trackWhatsAppClick('rajvee_chat_cta')}
