@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { recordLeadToGoogleSheet } from '@/utils/leads';
 import { trackWhatsAppClick, trackCallClick, trackPwaInstalled, trackPwaAppOpen } from '@/utils/analytics';
 import { syncDynamicSiteSettings } from '@/utils/siteRuntime';
+import { initGeoCaptureOnInteraction } from '@/utils/geo';
 
 /**
  * Global Lead, Click & Dynamic Settings Tracker for Rajvee Cab
@@ -15,6 +16,7 @@ export default function GlobalWhatsAppTracker() {
     // Sync dynamic phone/WhatsApp/email overrides cleanly in background
     syncDynamicSiteSettings();
     trackPwaAppOpen();
+    const cleanupGeo = initGeoCaptureOnInteraction();
 
     const handleAppInstalled = () => {
       trackPwaInstalled();
@@ -127,6 +129,7 @@ export default function GlobalWhatsAppTracker() {
 
     document.addEventListener('click', handleDocumentClick, { capture: true });
     return () => {
+      cleanupGeo();
       window.removeEventListener('appinstalled', handleAppInstalled);
       document.removeEventListener('click', handleDocumentClick, { capture: true });
     };

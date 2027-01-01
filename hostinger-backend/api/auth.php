@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/remember.php';
 
 handleCors();
 startSecureSession();
@@ -18,13 +19,14 @@ try {
     }
 
     if ($method === 'GET') {
-        if (!empty($_SESSION['rajvee_admin_id'])) {
+        $admin = resolvePersistentAdminSession($pdo);
+        if ($admin) {
             sendJson([
                 'ok' => true,
                 'authenticated' => true,
                 'user' => [
-                    'username' => $_SESSION['rajvee_admin_user'] ?? 'admin',
-                    'fullName' => $_SESSION['rajvee_admin_name'] ?? 'Admin',
+                    'username' => $admin['username'],
+                    'fullName' => $admin['fullName'],
                 ],
             ]);
         }
@@ -36,13 +38,12 @@ try {
         $action = $input['action'] ?? 'login';
 
         if ($action === 'logout') {
-            $_SESSION = [];
-            session_destroy();
+            clearPersistentAdminSession($pdo);
             sendJson(['ok' => true, 'authenticated' => false]);
         }
 
         if ($action === 'change_password') {
-            $admin = requireAdminAuth();
+            $admin = requirePersistentAdminAuth($pdo);
             $current = (string)($input['currentPassword'] ?? '');
             $next = (string)($input['newPassword'] ?? '');
             if (strlen($next) < 6) {
@@ -91,9 +92,7 @@ try {
         }
 
         session_regenerate_id(true);
-        $_SESSION['rajvee_admin_id'] = (int)$user['id'];
-        $_SESSION['rajvee_admin_user'] = $user['username'];
-        $_SESSION['rajvee_admin_name'] = $user['full_name'];
+        issuePersistentAdminSession($pdo, $user);
 
         sendJson([
             'ok' => true,

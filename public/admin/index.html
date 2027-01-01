@@ -4,7 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Rajvee Admin" />
   <title>Rajvee Cab — Admin &amp; Lead Record Panel</title>
+  <link rel="manifest" href="/admin/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <link rel="icon" href="/favicon-32x32.png?v=3" sizes="32x32" type="image/png" />
   <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -100,6 +107,31 @@
     </div>
 
     <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex-grow space-y-4 sm:space-y-6">
+
+      <!-- ADMIN MOBILE APP & INSTANT INQUIRY ALERTS BAR -->
+      <div class="bg-slate-900 text-white rounded-2xl p-3 sm:px-4 sm:py-3 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="alertStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold truncate" id="alertStatusText">Live Inquiry Alerts (Sound + Mobile Push)</div>
+            <div class="text-[10px] text-slate-300 truncate" id="alertStatusSub">Tap "Enable Alerts" &amp; install Admin App on phone for instant notifications.</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap shrink-0">
+          <button id="enableAlertsBtn" type="button"
+            class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap">
+            🔔 Enable Alerts
+          </button>
+          <button id="testAlertBtn" type="button"
+            class="hidden px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-[11px] font-bold cursor-pointer transition whitespace-nowrap">
+            Test Alert
+          </button>
+          <button id="installAdminAppBtn" type="button"
+            class="hidden px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap">
+            📲 Install Admin App
+          </button>
+        </div>
+      </div>
 
       <!-- TAB 1: LEADS & BOOKINGS -->
       <section id="tab-leads" class="space-y-4 sm:space-y-6">
@@ -367,7 +399,6 @@
               <option value="Booked">Booked</option>
               <option value="Completed">Completed</option>
               <option value="Cancelled">Cancelled</option>
-              <option value="Deleted">Deleted (Trash)</option>
             </select>
           </div>
           <div>
@@ -422,6 +453,10 @@
       let leadsData = [];
       let driversData = [];
       let currentSettings = { ...DEFAULT_SETTINGS };
+      let swRegistration = null;
+      let deferredInstallPrompt = null;
+      let pollTimer = null;
+      let lastKnownLeadId = 0;
 
       const el = (id) => document.getElementById(id);
       const escHtml = (val) => String(val ?? '')
@@ -471,7 +506,7 @@
         el('envBadge').textContent = 'Local Preview';
 
         seedLocalDemoIfEmpty();
-        if (sessionStorage.getItem(STORAGE_LOCAL_AUTH) === '1') {
+        if (localStorage.getItem(STORAGE_LOCAL_AUTH) === '1') {
           showDashboard();
         }
       }
@@ -498,8 +533,8 @@
         if (!localStorage.getItem(STORAGE_LEADS)) {
           const nowStr = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
           localStorage.setItem(STORAGE_LEADS, JSON.stringify([
-            { id: 1002, lead_source: 'Form', trip_type: 'One Way', car_type: 'Swift Dzire (Sedan 4+1)', pickup: 'Rajkot', drop_location: 'Ahmedabad', travel_date: 'Tomorrow 7:00 AM', contact_no: '98765 43210', quoted_fare: '₹2,299', status: 'New', driver_name: '', driver_phone: '', notes: 'SVPI Airport Terminal 2 drop', page_url: '/rajkot-to-ahmedabad-cab/', utm_source: 'google', created_at: nowStr },
-            { id: 1001, lead_source: 'WhatsApp', trip_type: 'City Inquiry', car_type: 'Maruti Ertiga (6+1)', pickup: 'Morbi', drop_location: 'Hirasar Airport', travel_date: 'Immediate / Today', contact_no: 'WhatsApp Lead', quoted_fare: '₹1,199', status: 'Booked', driver_name: 'Sanjaybhai Patel', driver_phone: '+91 98250 11223', notes: 'Flight at 6 PM', page_url: '/cab-service-morbi/', utm_source: 'direct', created_at: nowStr }
+            { id: 1002, lead_source: 'Form', trip_type: 'One Way', car_type: 'Swift Dzire (Sedan 4+1)', pickup: 'Rajkot', drop_location: 'Ahmedabad', travel_date: 'Tomorrow 7:00 AM', contact_no: '98765 43210', quoted_fare: '₹2,299', status: 'New', driver_name: '', driver_phone: '', notes: 'SVPI Airport Terminal 2 drop', page_url: '/rajkot-to-ahmedabad-cab/', utm_source: 'google', user_location: 'Rajkot, Gujarat (GPS)', user_lat: '22.30390', user_lng: '70.80220', created_at: nowStr },
+            { id: 1001, lead_source: 'WhatsApp', trip_type: 'City Inquiry', car_type: 'Maruti Ertiga (6+1)', pickup: 'Morbi', drop_location: 'Hirasar Airport', travel_date: 'Immediate / Today', contact_no: 'WhatsApp Lead', quoted_fare: '₹1,199', status: 'Booked', driver_name: 'Sanjaybhai Patel', driver_phone: '+91 98250 11223', notes: 'Flight at 6 PM', page_url: '/cab-service-morbi/', utm_source: 'direct', user_location: 'Morbi, Gujarat (IP)', user_lat: '', user_lng: '', created_at: nowStr }
           ]));
         }
       }
@@ -526,7 +561,7 @@
           showDashboard();
         } else {
           if (username === 'admin' && password === 'rajvee@2026') {
-            sessionStorage.setItem(STORAGE_LOCAL_AUTH, '1');
+            localStorage.setItem(STORAGE_LOCAL_AUTH, '1');
             showDashboard();
           } else {
             el('loginError').textContent = 'Invalid local demo credentials (use admin / rajvee@2026)';
@@ -536,6 +571,10 @@
       });
 
       el('logoutBtn').addEventListener('click', async () => {
+        if (pollTimer) {
+          clearInterval(pollTimer);
+          pollTimer = null;
+        }
         if (isLivePhpMode) {
           await fetch('/api/auth.php', {
             method: 'POST',
@@ -544,7 +583,7 @@
             body: JSON.stringify({ action: 'logout' })
           });
         } else {
-          sessionStorage.removeItem(STORAGE_LOCAL_AUTH);
+          localStorage.removeItem(STORAGE_LOCAL_AUTH);
         }
         el('appView').classList.add('hidden');
         el('loginView').classList.remove('hidden');
@@ -553,7 +592,9 @@
       async function showDashboard() {
         el('loginView').classList.add('hidden');
         el('appView').classList.remove('hidden');
+        initAdminPwaAndAlerts();
         await Promise.all([loadSettings(), loadDrivers(), loadLeads()]);
+        startLiveLeadPolling();
       }
 
       // Tabs
@@ -648,6 +689,215 @@ email: '${email}',`;
         setTimeout(() => (el('copySiteJsBtn').textContent = 'Copy src/config/site.js Values'), 2000);
       });
 
+      function urlBase64ToUint8Array(base64String) {
+        const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+        const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+        const rawData = atob(base64);
+        const outputArray = new Uint8Array(rawData.length);
+        for (let i = 0; i < rawData.length; i++) {
+          outputArray[i] = rawData.charCodeAt(i);
+        }
+        return outputArray;
+      }
+
+      function playAlertChime() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const now = ctx.currentTime;
+          [880, 1174.66].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.24);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.25);
+          });
+        } catch (_) {}
+      }
+
+      async function showSystemLeadNotification(title, body, tag) {
+        if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+        const opts = {
+          body,
+          icon: '/icon-192.png',
+          badge: '/icon-192.png',
+          tag: tag || ('rajvee-lead-' + Date.now()),
+          renotify: true,
+          requireInteraction: true,
+          data: { url: '/admin/' }
+        };
+        try {
+          if (swRegistration && swRegistration.showNotification) {
+            await swRegistration.showNotification(title, opts);
+            return;
+          }
+        } catch (_) {}
+        try {
+          new Notification(title, opts);
+        } catch (_) {}
+      }
+
+      function updateAlertBannerUi(mode, subMsg) {
+        const dot = el('alertStatusDot');
+        const txt = el('alertStatusText');
+        const sub = el('alertStatusSub');
+        const btn = el('enableAlertsBtn');
+        const testBtn = el('testAlertBtn');
+        if (mode === 'active') {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0';
+          txt.textContent = 'Inquiry Alerts Active (On-the-Spot Notifications)';
+          sub.textContent = subMsg || 'Mobile Push + Sound alerts are active for new bookings & inquiries.';
+          btn.textContent = '🔔 Alerts On';
+          btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-extrabold cursor-pointer whitespace-nowrap';
+          testBtn.classList.remove('hidden');
+        } else if (mode === 'blocked') {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-red-400 shrink-0';
+          txt.textContent = 'Notifications Blocked in Browser';
+          sub.textContent = subMsg || 'Allow notifications in browser Site Settings to get instant alerts.';
+          testBtn.classList.add('hidden');
+        } else {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+          txt.textContent = 'Live Inquiry Alerts (Sound + Mobile Push)';
+          sub.textContent = subMsg || 'Tap "Enable Alerts" & install Admin App on phone for instant notifications.';
+          if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+            testBtn.classList.remove('hidden');
+          }
+        }
+      }
+
+      async function subscribeToWebPush() {
+        if (!isLivePhpMode || !swRegistration || !('PushManager' in window)) return false;
+        try {
+          const keyRes = await fetch('/api/push.php', { credentials: 'include' });
+          const keyJson = await keyRes.json();
+          if (!keyJson.ok || !keyJson.publicKey) return false;
+
+          let sub = await swRegistration.pushManager.getSubscription();
+          if (!sub) {
+            sub = await swRegistration.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: urlBase64ToUint8Array(keyJson.publicKey)
+            });
+          }
+          const subJson = sub.toJSON();
+          const saveRes = await fetch('/api/push.php', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              endpoint: subJson.endpoint,
+              keys: subJson.keys,
+              deviceLabel: navigator.userAgent.slice(0, 120)
+            })
+          });
+          const saveData = await saveRes.json();
+          return Boolean(saveData.ok);
+        } catch (_) {
+          return false;
+        }
+      }
+
+      async function initAdminPwaAndAlerts() {
+        if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+          try {
+            swRegistration = await navigator.serviceWorker.register('/admin/sw.js', { scope: '/admin/' });
+          } catch (_) {}
+        }
+
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (deferredInstallPrompt && !isStandalone) {
+          el('installAdminAppBtn').classList.remove('hidden');
+        }
+
+        if (typeof Notification !== 'undefined') {
+          if (Notification.permission === 'granted') {
+            const pushed = await subscribeToWebPush();
+            updateAlertBannerUi('active', pushed ? 'Phone Push + Live Sound alerts active (works even when app is closed).' : 'Browser notifications & live sound alerts active.');
+          } else if (Notification.permission === 'denied') {
+            updateAlertBannerUi('blocked');
+          }
+        }
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (!el('appView').classList.contains('hidden')) {
+          el('installAdminAppBtn').classList.remove('hidden');
+        }
+      });
+
+      el('installAdminAppBtn').addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        el('installAdminAppBtn').classList.add('hidden');
+      });
+
+      el('enableAlertsBtn').addEventListener('click', async () => {
+        playAlertChime();
+        if (typeof Notification === 'undefined') {
+          updateAlertBannerUi('active', 'Sound alerts enabled for live dashboard polling.');
+          return;
+        }
+        const perm = await Notification.requestPermission();
+        if (perm === 'granted') {
+          const pushed = await subscribeToWebPush();
+          updateAlertBannerUi('active', pushed ? 'Phone Push + Live Sound alerts active (works even when app is closed).' : 'Browser notifications & live sound alerts active.');
+          await showSystemLeadNotification('🚕 Rajvee Admin Alerts Enabled', 'You will now get instant alerts whenever a customer books or clicks WhatsApp/Call.', 'rajvee-alerts-ready');
+        } else {
+          updateAlertBannerUi('blocked');
+        }
+      });
+
+      el('testAlertBtn').addEventListener('click', async () => {
+        playAlertChime();
+        await showSystemLeadNotification('🚕 Test Lead Alert (#0)', 'Rajkot → Ahmedabad Airport | +91 82383 83222', 'rajvee-test-alert-' + Date.now());
+        if (isLivePhpMode) {
+          try {
+            await fetch('/api/push.php', {
+              method: 'POST',
+              credentials: 'include',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'test' })
+            });
+          } catch (_) {}
+        }
+      });
+
+      function startLiveLeadPolling() {
+        if (pollTimer) clearInterval(pollTimer);
+        if (!isLivePhpMode) return;
+        pollTimer = setInterval(async () => {
+          if (el('appView').classList.contains('hidden') || lastKnownLeadId <= 0) return;
+          try {
+            const res = await fetch('/api/leads.php?since_id=' + lastKnownLeadId, { credentials: 'include' });
+            if (!res.ok) return;
+            const json = await res.json();
+            if (json.ok && Array.isArray(json.newLeads) && json.newLeads.length > 0) {
+              const newest = json.newLeads[0];
+              lastKnownLeadId = Number(json.latestId || newest.id || lastKnownLeadId);
+              playAlertChime();
+              const loc = newest.user_location ? ` • From: ${newest.user_location}` : '';
+              await showSystemLeadNotification(
+                `🚕 New ${newest.lead_source || 'Form'} Inquiry #${newest.id}`,
+                `${newest.pickup} → ${newest.drop_location} | ${newest.contact_no}${loc}`,
+                'rajvee-lead-' + newest.id
+              );
+              await loadLeads();
+            }
+          } catch (_) {}
+        }, 15000);
+      }
+
       async function loadLeads() {
         if (isLivePhpMode) {
           const params = new URLSearchParams({
@@ -659,6 +909,9 @@ email: '${email}',`;
           const json = await res.json();
           if (json.ok) {
             leadsData = json.leads || [];
+            const statsLatest = Number((json.stats && json.stats.latest_id) || 0);
+            const listLatest = leadsData.reduce((acc, item) => Math.max(acc, Number(item.id || 0)), 0);
+            lastKnownLeadId = Math.max(lastKnownLeadId, statsLatest, listLatest);
             renderStats(json.stats || {});
           }
         } else {
@@ -679,7 +932,7 @@ email: '${email}',`;
             const itemSource = item.lead_source || item.leadSource || 'Form';
             if (src !== 'All' && itemSource !== src) return false;
             if (q) {
-              const hay = `${item.pickup} ${item.drop_location || item.drop} ${item.travel_date || item.travelDate || item.date || ''} ${item.contact_no || item.contactNo} ${item.driver_name || item.driverName} ${item.page_url || item.pageUrl}`.toLowerCase();
+              const hay = `${item.pickup} ${item.drop_location || item.drop} ${item.travel_date || item.travelDate || item.date || ''} ${item.contact_no || item.contactNo} ${item.driver_name || item.driverName} ${item.page_url || item.pageUrl} ${item.user_location || item.userLocation || ''}`.toLowerCase();
               if (!hay.includes(q)) return false;
             }
             return true;
@@ -716,6 +969,50 @@ email: '${email}',`;
         return 'bg-blue-100 text-blue-800';
       }
 
+      function buildWhatsAppShareUrl(row) {
+        const id = row.id || '-';
+        const src = row.lead_source || row.leadSource || 'Form';
+        const status = row.status || 'New';
+        const dt = row.created_at || row.timestamp || '';
+        const pickup = row.pickup || 'Rajkot';
+        const drop = row.drop_location || row.drop || 'Ahmedabad';
+        const car = row.car_type || row.carType || '';
+        const trip = row.trip_type || row.tripType || '';
+        const travelDate = row.travel_date || row.travelDate || row.date || 'Immediate / Today';
+        const phone = row.contact_no || row.contactNo || 'WhatsApp Lead';
+        const fare = row.quoted_fare || row.quotedFare || '';
+        const drvName = row.driver_name || row.driverName || '';
+        const drvPhone = row.driver_phone || row.driverPhone || '';
+        const notes = row.notes || '';
+        const userLoc = row.user_location || row.userLocation || '';
+        const lat = row.user_lat || row.userLat || '';
+        const lng = row.user_lng || row.userLng || '';
+        const page = (row.page_url || row.pageUrl || '').replace(/^https?:\/\/[^/]+/, '') || '/';
+        const utm = row.utm_source || row.utmSource || 'direct';
+
+        const lines = [
+          '🚕 *RAJVEE CAB — BOOKING DETAILS*',
+          '━━━━━━━━━━━━━━━━━━',
+          `🆔 *Lead ID:* #${id}`,
+          `📌 *Source:* ${src} | *Status:* ${status}`,
+        ];
+        if (dt) lines.push(`🕒 *Inquiry Time:* ${dt}`);
+        lines.push('');
+        lines.push(`📍 *Route:* ${pickup} ➔ ${drop}`);
+        lines.push(`🚗 *Vehicle:* ${car}${trip ? ' • ' + trip : ''}`);
+        lines.push(`📅 *Travel Date & Time:* ${travelDate}`);
+        lines.push(`📞 *Customer Phone:* ${phone}`);
+        if (userLoc) lines.push(`📌 *User Location:* ${userLoc}`);
+        if (lat && lng) lines.push(`🗺️ *Customer GPS Pin:* https://www.google.com/maps?q=${lat},${lng}`);
+        if (fare && fare !== '-') lines.push(`💰 *Quoted Fare:* ${fare}`);
+        if (drvName) lines.push(`🧑‍✈️ *Driver:* ${drvName}${drvPhone ? ' (' + drvPhone + ')' : ''}`);
+        if (notes) lines.push(`📝 *Notes:* ${notes}`);
+        lines.push(`🌐 *Page:* ${page} (${utm})`);
+        lines.push('━━━━━━━━━━━━━━━━━━');
+
+        return `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
+      }
+
       function renderLeadsTable() {
         const tbody = el('leadsTableBody');
         const mobileList = el('leadsMobileList');
@@ -739,9 +1036,14 @@ email: '${email}',`;
           const fare = row.quoted_fare || row.quotedFare || '-';
           const drvName = row.driver_name || row.driverName || '';
           const notes = row.notes || '';
+          const userLoc = row.user_location || row.userLocation || '';
+          const userLat = row.user_lat || row.userLat || '';
+          const userLng = row.user_lng || row.userLng || '';
+          const mapPinUrl = (userLat && userLng) ? `https://www.google.com/maps?q=${encodeURIComponent(userLat + ',' + userLng)}` : '';
           const page = (row.page_url || row.pageUrl || '').replace(/^https?:\/\/[^/]+/, '') || '/';
           const utm = row.utm_source || row.utmSource || 'direct';
           const dt = row.created_at || row.timestamp || '';
+          const shareWaUrl = buildWhatsAppShareUrl(row);
 
           const srcBadgeCls = src === 'WhatsApp' ? 'bg-emerald-100 text-emerald-800' : src === 'Call' ? 'bg-purple-100 text-purple-800' : 'bg-amber-100 text-amber-900';
           const cleanDigits = phone.replace(/\D/g, '');
@@ -781,7 +1083,7 @@ email: '${email}',`;
               ${hasPhone ? `
                 <div class="flex items-center gap-1.5">
                   <a href="tel:${escHtml(phone)}" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-900 text-[11px] font-extrabold">Call</a>
-                  <a href="https://wa.me/${waPhone}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">WhatsApp</a>
+                  <a href="https://wa.me/${waPhone}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">WhatsApp</a>
                 </div>
               ` : ''}
             </div>
@@ -791,14 +1093,21 @@ email: '${email}',`;
                 <span><strong>Driver:</strong> ${drvName ? escHtml(drvName) : '<span class="text-slate-400">Unassigned</span>'}</span>
                 <span class="px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-700 font-bold text-[10px]">${escHtml(utm)}</span>
               </div>
+              ${userLoc ? `
+                <div class="text-slate-700 flex items-center justify-between gap-2 flex-wrap">
+                  <span><strong>User Location:</strong> 📍 ${escHtml(userLoc)}</span>
+                  ${mapPinUrl ? `<a href="${mapPinUrl}" target="_blank" rel="noopener" class="text-[10px] font-extrabold text-blue-600 underline">Open GPS Map</a>` : ''}
+                </div>
+              ` : ''}
               <div class="text-slate-500 break-all"><strong>Page:</strong> ${escHtml(page)}</div>
               ${notes ? `<div class="text-slate-700"><strong>Notes:</strong> ${escHtml(notes)}</div>` : ''}
             </div>
 
-            <div class="grid grid-cols-2 gap-2 pt-1">
-              <button data-edit="${Number(row.id)}" class="py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold cursor-pointer">Edit / Assign</button>
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <a href="${shareWaUrl}" target="_blank" rel="noopener" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold text-center">Share WA</a>
+              <button data-edit="${Number(row.id)}" class="py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold cursor-pointer">Edit</button>
               ${isDeletedRow
-                ? `<button data-restore="${Number(row.id)}" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold cursor-pointer">Restore</button>`
+                ? `<button data-restore="${Number(row.id)}" class="py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">Restore</button>`
                 : `<button data-del="${Number(row.id)}" class="py-2 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold cursor-pointer">Delete</button>`}
             </div>
           `;
@@ -819,7 +1128,7 @@ email: '${email}',`;
             </td>
             <td class="p-3.5 align-top">
               <div class="font-extrabold text-slate-900">${escHtml(phone)}</div>
-              ${hasPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" class="text-[11px] font-bold text-emerald-600 hover:underline">Reply WhatsApp</a>` : ''}
+              ${hasPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" rel="noopener" class="text-[11px] font-bold text-emerald-600 hover:underline">Reply WhatsApp</a>` : ''}
             </td>
             <td class="p-3.5 align-top">
               <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass(status)}">${escHtml(status)}</span>
@@ -830,11 +1139,18 @@ email: '${email}',`;
               <div class="font-semibold text-slate-800">${drvName ? escHtml(drvName) : '<span class="text-slate-400">Unassigned</span>'}</div>
               <div class="text-[11px] text-slate-500 truncate">${escHtml(notes)}</div>
             </td>
-            <td class="p-3.5 align-top max-w-[180px]">
+            <td class="p-3.5 align-top max-w-[200px]">
               <div class="text-[11px] font-semibold text-slate-700 truncate">${escHtml(page)}</div>
               <div class="text-[10px] text-slate-400">Source: ${escHtml(utm)}</div>
+              ${userLoc ? `
+                <div class="mt-1 text-[10px] font-bold text-blue-700 truncate" title="${escHtml(userLoc)}">
+                  📍 ${escHtml(userLoc)}
+                  ${mapPinUrl ? ` · <a href="${mapPinUrl}" target="_blank" rel="noopener" class="underline text-blue-600">Map</a>` : ''}
+                </div>
+              ` : ''}
             </td>
             <td class="p-3.5 align-top text-right whitespace-nowrap space-x-1">
+              <a href="${shareWaUrl}" target="_blank" rel="noopener" title="Share full booking details on WhatsApp" class="inline-block px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">Share</a>
               <button data-edit="${Number(row.id)}" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold cursor-pointer">Edit</button>
               ${isDeletedRow
                 ? `<button data-restore="${Number(row.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">Restore</button>`
@@ -1021,7 +1337,7 @@ email: '${email}',`;
       }
 
       el('exportCsvBtn').addEventListener('click', () => {
-        const headers = ['ID', 'Source', 'Created Date', 'Travel Date', 'Pickup', 'Drop', 'Car', 'Phone', 'Status', 'Fare', 'Driver', 'Notes', 'Page'];
+        const headers = ['ID', 'Source', 'Created Date', 'Travel Date', 'Pickup', 'Drop', 'Car', 'Phone', 'Status', 'Fare', 'Driver', 'Notes', 'User Location', 'GPS Map', 'Page'];
         const lines = [headers.join(',')].concat(leadsData.map((r) => [
           r.id,
           r.lead_source || r.leadSource || '',
@@ -1035,6 +1351,8 @@ email: '${email}',`;
           `"${(r.quoted_fare || r.quotedFare || '').replace(/"/g, '""')}"`,
           `"${(r.driver_name || r.driverName || '').replace(/"/g, '""')}"`,
           `"${(r.notes || '').replace(/"/g, '""')}"`,
+          `"${(r.user_location || r.userLocation || '').replace(/"/g, '""')}"`,
+          `"${(r.user_lat && r.user_lng) ? `https://www.google.com/maps?q=${r.user_lat},${r.user_lng}` : ''}"`,
           `"${(r.page_url || r.pageUrl || '').replace(/"/g, '""')}"`
         ].join(',')));
         const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });

@@ -5,6 +5,7 @@ import { MapPin, Navigation, Calendar, Clock, Car, Phone, Send, ArrowUpDown } fr
 import { formatWhatsAppBooking, combineDateAndTime } from '@/utils/whatsapp';
 import { trackLeadSubmission } from '@/utils/analytics';
 import { recordLeadToGoogleSheet } from '@/utils/leads';
+import { getCachedUserGeo, requestUserGeo } from '@/utils/geo';
 
 export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'Ahmedabad' }) {
   const [tripType, setTripType] = useState('one_way');
@@ -16,6 +17,7 @@ export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'A
   const [phone, setPhone] = useState('');
 
   const [canPickContact, setCanPickContact] = useState(false);
+  const [geoStatus, setGeoStatus] = useState('');
 
   useEffect(() => {
     try {
@@ -25,7 +27,21 @@ export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'A
     if (typeof navigator !== 'undefined' && 'contacts' in navigator && 'ContactsManager' in window) {
       setCanPickContact(true);
     }
+    const existing = getCachedUserGeo();
+    if (existing && existing.lat) {
+      setGeoStatus(existing.locationLabel ? `📍 ${existing.locationLabel}` : '📍 GPS Ready');
+    }
   }, []);
+
+  const handleEnableGps = async () => {
+    setGeoStatus('Detecting...');
+    const res = await requestUserGeo({ force: true, resolveCity: true });
+    if (res && res.lat) {
+      setGeoStatus(res.locationLabel ? `📍 ${res.locationLabel}` : '📍 GPS Ready');
+    } else {
+      setGeoStatus('');
+    }
+  };
 
   const handlePickContact = async () => {
     try {
@@ -163,9 +179,19 @@ export default function BookingForm({ defaultPickup = 'Rajkot', defaultDrop = 'A
         {/* Pickup & Drop with Swap Button */}
         <div className="relative space-y-2.5 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-3">
           <div>
-            <label htmlFor="bfPickup" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-amber-700 shrink-0" /> Pickup Location
-            </label>
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <label htmlFor="bfPickup" className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-amber-700 shrink-0" /> Pickup Location
+              </label>
+              <button
+                type="button"
+                onClick={handleEnableGps}
+                className="text-[10px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded border border-emerald-200 transition cursor-pointer truncate max-w-[140px]"
+                title="Share your current city / GPS location for faster pickup"
+              >
+                {geoStatus || '📍 Use GPS'}
+              </button>
+            </div>
             <input
               id="bfPickup"
               type="text"

@@ -9,6 +9,7 @@
 import { SITE_CONFIG } from '@/config/site';
 import { LOCAL_LEADS_STORAGE_KEY } from '@/utils/siteRuntime';
 import { isPwaStandalone } from '@/utils/analytics';
+import { getCachedUserGeo } from '@/utils/geo';
 
 function sendToEndpoint(url, jsonBody, isSameOriginJson = false) {
   if (!url) return;
@@ -74,6 +75,8 @@ export function recordLeadToGoogleSheet(payload = {}) {
       } catch (_) {}
     }
 
+    const geo = getCachedUserGeo();
+
     const enrichedPayload = {
       timestamp:
         payload.timestamp ||
@@ -88,6 +91,9 @@ export function recordLeadToGoogleSheet(payload = {}) {
       pageUrl: pageUrl,
       pageLink: pageUrl,
       utmSource: utmSource || (isPwaStandalone() ? 'pwa_app' : referrer.includes('google') ? 'google' : referrer ? referrer : 'direct'),
+      userLat: payload.userLat || (geo && geo.lat) || '',
+      userLng: payload.userLng || (geo && geo.lng) || '',
+      userLocation: payload.userLocation || (geo && geo.locationLabel) || '',
     };
 
     const data = JSON.stringify(enrichedPayload);

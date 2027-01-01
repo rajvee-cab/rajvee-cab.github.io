@@ -1,13 +1,14 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/remember.php';
 
 handleCors();
-requireAdminAuth();
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 try {
     $pdo = getDb();
+    requirePersistentAdminAuth($pdo);
 
     if ($method === 'GET') {
         $rows = $pdo->query('SELECT * FROM drivers ORDER BY is_active DESC, id DESC')->fetchAll();

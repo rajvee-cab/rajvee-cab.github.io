@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/remember.php';
 
 handleCors();
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
@@ -34,7 +35,7 @@ try {
     }
 
     if ($method === 'POST') {
-        requireAdminAuth();
+        requirePersistentAdminAuth($pdo);
         $in = readJsonInput();
 
         $domain = rtrim(trim((string)($in['domain'] ?? 'https://rajveecab.in')), '/');

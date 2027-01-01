@@ -1,25 +1,149 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/remember.php';
+require_once __DIR__ . '/push.php';
 
 handleCors();
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
-function ensureSoftDeleteColumn(PDO $pdo): void {
+function ensureLeadsColumns(PDO $pdo): void {
     static $checked = false;
     if ($checked) {
         return;
     }
     $checked = true;
-    $col = $pdo->query("SHOW COLUMNS FROM leads LIKE 'deleted_at'")->fetch();
-    if (!$col) {
-        $pdo->exec('ALTER TABLE leads ADD COLUMN deleted_at TIMESTAMP NULL DEFAULT NULL, ADD INDEX idx_leads_deleted (deleted_at)');
+
+    $migrations = [
+        'deleted_at' => 'ALTER TABLE leads ADD COLUMN deleted_at TIMESTAMP NULL DEFAULT NULL, ADD INDEX idx_leads_deleted (deleted_at)',
+        'user_location' => "ALTER TABLE leads ADD COLUMN user_location VARCHAR(180) NOT NULL DEFAULT ''",
+        'user_lat' => "ALTER TABLE leads ADD COLUMN user_lat VARCHAR(30) NOT NULL DEFAULT ''",
+        'user_lng' => "ALTER TABLE leads ADD COLUMN user_lng VARCHAR(30) NOT NULL DEFAULT ''",
+    ];
+
+    foreach ($migrations as $col => $ddl) {
+        $exists = $pdo->query("SHOW COLUMNS FROM leads LIKE '{$col}'")->fetch();
+        if (!$exists) {
+            $pdo->exec($ddl);
+        }
     }
+}
+
+function getRealClientIp(): string {
+    $candidates = [];
+    if (!empty($_SERVER['HTTP_CF_CONNECTING_IP'])) {
+        $candidates[] = trim((string)$_SERVER['HTTP_CF_CONNECTING_IP']);
+    }
+    if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+        foreach (explode(',', (string)$_SERVER['HTTP_X_FORWARDED_FOR']) as $part) {
+            $candidates[] = trim($part);
+        }
+    }
+    if (!empty($_SERVER['HTTP_X_REAL_IP'])) {
+        $candidates[] = trim((string)$_SERVER['HTTP_X_REAL_IP']);
+    }
+    if (!empty($_SERVER['REMOTE_ADDR'])) {
+        $candidates[] = trim((string)$_SERVER['REMOTE_ADDR']);
+    }
+    foreach ($candidates as $ip) {
+        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            return $ip;
+        }
+    }
+    foreach ($candidates as $ip) {
+        if (filter_var($ip, FILTER_VALIDATE_IP)) {
+            return $ip;
+        }
+    }
+    return '';
+}
+
+function fetchJsonShortTimeout(string $url, int $timeoutSec = 2): ?array {
+    try {
+        if (function_exists('curl_init')) {
+            $ch = curl_init($url);
+            curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => $timeoutSec,
+                CURLOPT_CONNECTTIMEOUT => 1,
+                CURLOPT_USERAGENT => 'RajveeCab/1.0 (https://rajveecab.in)',
+            ]);
+            $raw = curl_exec($ch);
+            $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+            if ($code >= 200 && $code < 300 && is_string($raw) && $raw !== '') {
+                $decoded = json_decode($raw, true);
+                return is_array($decoded) ? $decoded : null;
+            }
+            return null;
+        }
+
+        $ctx = stream_context_create([
+            'http' => [
+                'method' => 'GET',
+                'header' => "User-Agent: RajveeCab/1.0 (https://rajveecab.in)\r\n",
+                'timeout' => $timeoutSec,
+            ],
+        ]);
+        $raw = @file_get_contents($url, false, $ctx);
+        if (is_string($raw) && $raw !== '') {
+            $decoded = json_decode($raw, true);
+            return is_array($decoded) ? $decoded : null;
+        }
+    } catch (Throwable $e) {}
+    return null;
+}
+
+function resolveUserLocationLabel(string $clientLocation, string $lat, string $lng, string $ip): string {
+    $cleanLat = is_numeric($lat) ? number_format((float)$lat, 5, '.', '') : '';
+    $cleanLng = is_numeric($lng) ? number_format((float)$lng, 5, '.', '') : '';
+
+    if ($cleanLat !== '' && $cleanLng !== '') {
+        if ($clientLocation !== '') {
+            return mb_substr($clientLocation, 0, 165) . ' (GPS)';
+        }
+        $rev = fetchJsonShortTimeout(
+            "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat={$cleanLat}&lon={$cleanLng}&zoom=12&accept-language=en",
+            2
+        );
+        if (is_array($rev) && !empty($rev['address']) && is_array($rev['address'])) {
+            $addr = $rev['address'];
+            $city = $addr['city'] ?? $addr['town'] ?? $addr['village'] ?? $addr['suburb'] ?? $addr['county'] ?? '';
+            $state = $addr['state'] ?? '';
+            $parts = array_values(array_filter([$city, $state], fn($v) => is_string($v) && trim($v) !== ''));
+            if ($parts) {
+                return mb_substr(implode(', ', $parts) . ' (GPS)', 0, 180);
+            }
+        }
+        return "GPS Pin ({$cleanLat}, {$cleanLng})";
+    }
+
+    if ($clientLocation !== '') {
+        return mb_substr($clientLocation, 0, 180);
+    }
+
+    if ($ip !== '' && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+        $geo = fetchJsonShortTimeout(
+            'http://ip-api.com/json/' . rawurlencode($ip) . '?fields=status,city,regionName,country',
+            2
+        );
+        if (is_array($geo) && ($geo['status'] ?? '') === 'success') {
+            $city = trim((string)($geo['city'] ?? ''));
+            $region = trim((string)($geo['regionName'] ?? ''));
+            $country = trim((string)($geo['country'] ?? ''));
+            $parts = array_values(array_filter([$city, $region ?: $country], fn($v) => $v !== ''));
+            if ($parts) {
+                return mb_substr(implode(', ', $parts) . ' (IP)', 0, 180);
+            }
+        }
+    }
+
+    return '';
 }
 
 try {
     $pdo = getDb();
-    ensureSoftDeleteColumn($pdo);
+    ensureLeadsColumns($pdo);
 
     // PUBLIC: Capture incoming booking form, WhatsApp click, or Call click
     if ($method === 'POST') {
@@ -28,8 +152,10 @@ try {
             sendJson(['ok' => false, 'error' => 'Invalid payload'], 400);
         }
 
+        $clientIp = getRealClientIp();
+
         // Per-IP spam flood protection (max 25 lead records per 10 minutes)
-        $ipKey = hash('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+        $ipKey = hash('sha256', $clientIp !== '' ? $clientIp : (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
         $floodFile = sys_get_temp_dir() . '/rajvee_lead_' . $ipKey . '.json';
         $now = time();
         $hits = [];
@@ -48,6 +174,13 @@ try {
         $allowedSources = ['Form', 'WhatsApp', 'Call'];
         $source = in_array($in['leadSource'] ?? '', $allowedSources, true) ? $in['leadSource'] : 'Form';
 
+        $rawLat = trim((string)($in['userLat'] ?? ''));
+        $rawLng = trim((string)($in['userLng'] ?? ''));
+        $cleanLat = is_numeric($rawLat) ? mb_substr(number_format((float)$rawLat, 5, '.', ''), 0, 30) : '';
+        $cleanLng = is_numeric($rawLng) ? mb_substr(number_format((float)$rawLng, 5, '.', ''), 0, 30) : '';
+        $clientLoc = trim((string)($in['userLocation'] ?? ''));
+        $resolvedLoc = resolveUserLocationLabel($clientLoc, $cleanLat, $cleanLng, $clientIp);
+
         $lead = [
             'lead_source' => $source,
             'trip_type' => mb_substr(trim((string)($in['tripType'] ?? 'One Way')), 0, 100),
@@ -59,14 +192,18 @@ try {
             'page_url' => mb_substr(trim((string)($in['pageUrl'] ?? '')), 0, 400),
             'utm_source' => mb_substr(trim((string)($in['utmSource'] ?? 'direct')), 0, 120),
             'client_timestamp' => mb_substr(trim((string)($in['timestamp'] ?? '')), 0, 80),
-            'ip_hash' => hash('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? '')),
+            'user_location' => $resolvedLoc,
+            'user_lat' => $cleanLat,
+            'user_lng' => $cleanLng,
+            'ip_hash' => $ipKey,
         ];
 
         $stmt = $pdo->prepare(
             'INSERT INTO leads (
                 lead_source, trip_type, car_type, pickup, drop_location,
-                travel_date, contact_no, page_url, utm_source, client_timestamp, ip_hash
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                travel_date, contact_no, page_url, utm_source, client_timestamp,
+                user_location, user_lat, user_lng, ip_hash
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
         );
         $stmt->execute([
             $lead['lead_source'],
@@ -79,16 +216,30 @@ try {
             $lead['page_url'],
             $lead['utm_source'],
             $lead['client_timestamp'],
+            $lead['user_location'],
+            $lead['user_lat'],
+            $lead['user_lng'],
             $lead['ip_hash'],
         ]);
 
+        $leadId = (int)$pdo->lastInsertId();
+        sendLeadWebPushNotification($pdo, $lead, $leadId);
         notifyNewLead($lead);
-        sendJson(['ok' => true, 'id' => (int)$pdo->lastInsertId()], 201);
+        sendJson(['ok' => true, 'id' => $leadId, 'userLocation' => $lead['user_location']], 201);
     }
 
     // ADMIN ONLY: List leads & dashboard KPIs
     if ($method === 'GET') {
-        requireAdminAuth();
+        requirePersistentAdminAuth($pdo);
+
+        $sinceId = (int)($_GET['since_id'] ?? 0);
+        if ($sinceId > 0) {
+            $newStmt = $pdo->prepare('SELECT * FROM leads WHERE deleted_at IS NULL AND id > ? ORDER BY id DESC LIMIT 20');
+            $newStmt->execute([$sinceId]);
+            $newRows = $newStmt->fetchAll();
+            $maxId = (int)$pdo->query('SELECT COALESCE(MAX(id), 0) FROM leads WHERE deleted_at IS NULL')->fetchColumn();
+            sendJson(['ok' => true, 'newLeads' => $newRows, 'latestId' => $maxId]);
+        }
 
         $status = trim((string)($_GET['status'] ?? ''));
         $source = trim((string)($_GET['source'] ?? ''));
@@ -107,9 +258,9 @@ try {
             $params[] = $source;
         }
         if ($search !== '') {
-            $where[] = '(pickup LIKE ? OR drop_location LIKE ? OR travel_date LIKE ? OR contact_no LIKE ? OR driver_name LIKE ? OR page_url LIKE ?)';
+            $where[] = '(pickup LIKE ? OR drop_location LIKE ? OR travel_date LIKE ? OR contact_no LIKE ? OR driver_name LIKE ? OR page_url LIKE ? OR user_location LIKE ?)';
             $like = '%' . $search . '%';
-            array_push($params, $like, $like, $like, $like, $like, $like);
+            array_push($params, $like, $like, $like, $like, $like, $like, $like);
         }
 
         $sql = 'SELECT * FROM leads WHERE ' . implode(' AND ', $where) . ' ORDER BY id DESC LIMIT ' . $limit;
@@ -128,7 +279,8 @@ try {
                 SUM(deleted_at IS NULL AND lead_source = 'Form') AS form_count,
                 SUM(deleted_at IS NULL AND lead_source = 'WhatsApp') AS whatsapp_count,
                 SUM(deleted_at IS NULL AND lead_source = 'Call') AS call_count,
-                SUM(deleted_at IS NOT NULL) AS deleted_count
+                SUM(deleted_at IS NOT NULL) AS deleted_count,
+                COALESCE(MAX(CASE WHEN deleted_at IS NULL THEN id ELSE 0 END), 0) AS latest_id
              FROM leads"
         )->fetch();
 
@@ -137,7 +289,7 @@ try {
 
     // ADMIN ONLY: Update lead route, travel date, status, driver, fare quote, notes, or restore soft-deleted lead
     if ($method === 'PATCH') {
-        requireAdminAuth();
+        requirePersistentAdminAuth($pdo);
         $in = readJsonInput();
         $id = (int)($in['id'] ?? 0);
         if ($id <= 0) {
@@ -189,7 +341,7 @@ try {
 
     // ADMIN ONLY: Soft-delete lead (keeps row preserved in MySQL with deleted_at timestamp)
     if ($method === 'DELETE') {
-        requireAdminAuth();
+        requirePersistentAdminAuth($pdo);
         $id = (int)($_GET['id'] ?? (readJsonInput()['id'] ?? 0));
         if ($id <= 0) {
             sendJson(['ok' => false, 'error' => 'Invalid lead ID'], 400);
