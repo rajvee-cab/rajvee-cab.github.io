@@ -5,6 +5,7 @@ import { Send, MapPin, Navigation, Calendar, Clock, Car, Phone, ShieldCheck, Zap
 import { formatWhatsAppBooking, combineDateAndTime } from '@/utils/whatsapp';
 import { trackLeadSubmission } from '@/utils/analytics';
 import { recordLeadToGoogleSheet } from '@/utils/leads';
+import { getCachedUserGeo, requestUserGeo } from '@/utils/geo';
 
 export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop = 'Ahmedabad' } = {}) {
   const [carType, setCarType] = useState('Swift Dzire (Sedan 4+1)');
@@ -16,6 +17,7 @@ export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop 
   const [contactNo, setContactNo] = useState('');
 
   const [canPickContact, setCanPickContact] = useState(false);
+  const [geoStatus, setGeoStatus] = useState('');
 
   useEffect(() => {
     try {
@@ -25,7 +27,21 @@ export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop 
     if (typeof navigator !== 'undefined' && 'contacts' in navigator && 'ContactsManager' in window) {
       setCanPickContact(true);
     }
+    const existing = getCachedUserGeo();
+    if (existing && existing.lat) {
+      setGeoStatus(existing.locationLabel ? `📍 ${existing.locationLabel}` : '📍 GPS Ready');
+    }
   }, []);
+
+  const handleEnableGps = async () => {
+    setGeoStatus('Detecting...');
+    const res = await requestUserGeo({ force: true, resolveCity: true });
+    if (res && res.lat) {
+      setGeoStatus(res.locationLabel ? `📍 ${res.locationLabel}` : '📍 GPS Ready');
+    } else {
+      setGeoStatus('');
+    }
+  };
 
   const handlePickContact = async () => {
     try {
@@ -149,9 +165,19 @@ export default function BookingBoxRenax({ defaultPickup = 'Rajkot', defaultDrop 
         <div className="relative space-y-2.5 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-3">
           {/* Pickup Input */}
           <div>
-            <label htmlFor="bookingPickup" className="block text-[10px] sm:text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
-              Pickup City / Area
-            </label>
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <label htmlFor="bookingPickup" className="text-[10px] sm:text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+                Pickup City / Area
+              </label>
+              <button
+                type="button"
+                onClick={handleEnableGps}
+                className="text-[10px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded border border-emerald-200 transition cursor-pointer truncate max-w-[130px]"
+                title="Share your current GPS / city location"
+              >
+                {geoStatus || '📍 Use GPS'}
+              </button>
+            </div>
             <div className="relative">
               <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-amber-500" />
               <input
