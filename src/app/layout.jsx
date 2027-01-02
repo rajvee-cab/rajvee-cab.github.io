@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import MobileStickyBar from '@/components/MobileStickyBar';
 import GlobalWhatsAppTracker from '@/components/GlobalWhatsAppTracker';
 import AiCabAssistant from '@/components/AiCabAssistant';
+import { AppDownloadSection, AppDownloadPopup } from '@/components/AppDownloadExperience';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -275,8 +276,10 @@ export default function RootLayout({ children }) {
         <GlobalWhatsAppTracker />
         <Navbar />
         <main className="flex-grow pt-[68px] sm:pt-[76px]">{children}</main>
+        <AppDownloadSection />
         <Footer />
         <AiCabAssistant />
+        <AppDownloadPopup />
         <MobileStickyBar />
       </body>
     </html>

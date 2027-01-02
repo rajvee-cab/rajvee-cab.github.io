@@ -120,6 +120,8 @@ export function initGeoCaptureOnInteraction() {
     return () => {};
   }
 
+  // Only capture silently if user has ALREADY granted location permission in this browser.
+  // Never trigger an unexpected browser permission popup on random clicks (improves trust & Lighthouse score).
   try {
     if (navigator.permissions && typeof navigator.permissions.query === 'function') {
       navigator.permissions
@@ -133,26 +135,5 @@ export function initGeoCaptureOnInteraction() {
     }
   } catch (_) {}
 
-  let prompted = false;
-  try {
-    prompted = window.sessionStorage.getItem(GEO_PROMPTED_KEY) === '1';
-  } catch (_) {}
-  if (prompted) {
-    return () => {};
-  }
-
-  const triggerOnce = () => {
-    cleanup();
-    requestUserGeo({ force: false });
-  };
-
-  const cleanup = () => {
-    document.removeEventListener('pointerdown', triggerOnce, true);
-    document.removeEventListener('focusin', triggerOnce, true);
-  };
-
-  document.addEventListener('pointerdown', triggerOnce, { capture: true, passive: true });
-  document.addEventListener('focusin', triggerOnce, { capture: true, passive: true });
-
-  return cleanup;
+  return () => {};
 }
